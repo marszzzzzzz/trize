@@ -53,7 +53,7 @@ def shot(p, name, full=True):
     if TAKE_SHOTS:
         p.screenshot(path=f'{SHOTS}/{name}.png', full_page=full)
 
-VPS = {'wide': {'width': 1752, 'height': 1000}, 'desktop': {'width': 1440, 'height': 900}, 'laptop': {'width': 1280, 'height': 800}, 'small-laptop': {'width': 1200, 'height': 760}, 'tablet': {'width': 834, 'height': 1112}, 'mobile': {'width': 390, 'height': 844}, 'small': {'width': 360, 'height': 740}}
+VPS = {'wide': {'width': 1752, 'height': 1000}, 'desktop': {'width': 1440, 'height': 900}, 'laptop': {'width': 1280, 'height': 800}, 'small-laptop': {'width': 1200, 'height': 760}, 'panel': {'width': 1100, 'height': 760}, 'xga': {'width': 1024, 'height': 768}, 'tablet': {'width': 834, 'height': 1112}, 'mobile': {'width': 390, 'height': 844}, 'small': {'width': 360, 'height': 740}}
 
 with sync_playwright() as pw:
     b = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
