@@ -72,6 +72,7 @@ for lang, out in (('en', 'intro.html'), ('zh', 'intro-zh.html')):
     s = open(dst, encoding='utf-8').read()
     assert s.count('</head>') == 1
     s = s.replace('</head>', LOOK)
+    s = s.replace("fill=&#x27;%23111315&#x27;/%3E%3Ctext", "fill=&#x27;%23E9EDF0&#x27;/%3E%3Ctext").replace("fill=&#x27;%232A3036&#x27;%3Et%3C", "fill=&#x27;%23111315&#x27;%3Et%3C")  # light tab icon
     s, n1 = re.subn(r'<a href="((?:index|intro|intro-zh)\.html[^"]*)" target="_blank" rel="noopener">', r'<a data-href="\1" href="\1">', s)
     cnt = iter(range(1, 20))
     def logo(_):
