@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+/* opt-in intro: /?intro=1 opens the globe intro; plain / is unchanged */
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get("intro") !== "1") return;
+  q.delete("intro");
+  var zh = q.get("lang") === "zh";
+  if (!q.get("lang")) { try { zh = localStorage.getItem("trize.lang") === '"zh"'; } catch (e) {} }
+  var rest = q.toString();
+  location.replace((zh ? "intro-zh.html" : "intro.html") + (rest ? "?" + rest : "") + location.hash);
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trize Company | Global curation and brand incubator, Hong Kong</title>
+<meta name="claude:search" content="Bilingual (English and Traditional Chinese) MVP website for Trize Company, a Hong Kong brand incubator that takes athletic-wellness hardware from Kickstarter to Asian markets. A misty silver brand page with the Trize ecosystem, a four-phase incubation timeline and a partner form; a dark graphite product page for the Wellscare IASO and IASO ULTRA cold-laser wearables with glass product cards, spec chips, a body-zone guide, comparison table, kit chooser and HKD or USD cart. Ethereal tech-editorial look with liquid chrome, frosted glass and an uppercase serif.">
+<meta name="description" content="Trize Company curates athletic wellness hardware and incubates brands from Kickstarter to Asian and international markets from Hong Kong. Shop Wellscare IASO.">
+<meta name="theme-color" content="#E9ECEF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A1D21'/%3E%3Cellipse cx='25' cy='32' rx='12' ry='18' fill='none' stroke='%23D5DAE0' stroke-width='4'/%3E%3Cellipse cx='39' cy='32' rx='12' ry='18' fill='none' stroke='%23D5DAE0' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="img/light-hero.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/noto-serif-display.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Noto Serif Display";src:url(fonts/noto-serif-display.woff2) format("woff2");font-weight:100 900;font-stretch:62.5% 100%;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(fonts/inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* --u = one pixel of the 1752-px reference designs, scaled to the window (JS sets it exactly; this is the fallback) */
+:root{--u:calc(min(100vw,1752px)/1752);color-scheme:light;--serif:"Noto Serif Display","Noto Serif TC","Noto Serif CJK TC","Songti TC",Georgia,serif;--sans:"Inter Tight","Noto Sans TC","Noto Sans CJK HK","PingFang HK","Microsoft JhengHei",system-ui,sans-serif;--red:#FF2A3B;--green:#22E584;--ease:cubic-bezier(.22,1,.36,1)}
+body[data-view=brand]{--ink:#111315;--ink2:#3F4750;--muted:#56606B;--glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.8);--gline:rgba(255,255,255,.9);--line:rgba(17,19,21,.13);--navbg:rgba(232,236,240,.6);--focus:#111315;--page:#ECEFF2}
+body[data-view=lab]{--ink:#FFFFFF;--ink2:#C9D0D7;--muted:#A3ADB8;--glass:rgba(48,55,63,.42);--glass2:rgba(66,74,84,.62);--gline:rgba(255,255,255,.24);--line:rgba(255,255,255,.14);--navbg:rgba(26,30,36,.55);--focus:#FFFFFF;--page:#1E2328;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--u)*190)}
+body{margin:0;background:var(--page);color:var(--ink);font:400 max(15px,22_u)/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+p{text-wrap:pretty}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:6px}
+.frame{position:relative;width:min(100%,1752px);margin-inline:auto;padding-inline:146_u}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;z-index:100;background:#111315;color:#fff;padding:10px 14px;border-radius:10px}
+.skip:focus{top:12px}
+.enter{animation:enter .45s var(--ease) both}
+@keyframes enter{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-view="brand">
+<a class="skip" href="#main" id="skipLink" data-t="a.skip">Skip to content</a>
+
+<!-- ================= NAV ================= -->
+<style>
+.nav{position:fixed;z-index:40;left:0;right:0;top:48_u;pointer-events:none}
+.nav .bar{pointer-events:auto;position:relative;width:calc(min(100%,1752px) - 292_u);margin-inline:auto;height:96_u;display:flex;align-items:center;gap:36_u;padding:0 12_u 0 22_u;border-radius:26_u;background:var(--navbg);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);border:2px solid var(--gline);box-shadow:0 12_u 36_u rgba(17,19,21,.10),inset 0 1px 0 rgba(255,255,255,.7);color:var(--ink);transition:background-color .45s var(--ease)}
+body[data-view=lab] .nav{top:62_u}
+body[data-view=lab] .nav .bar{width:calc(min(100%,1752px) - 200_u);height:102_u;border-radius:28_u;padding:0 40_u 0 28_u;box-shadow:0 16_u 40_u rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.22)}
+.logo{display:flex;align-items:center;flex:none;text-decoration:none;min-height:44px}
+.logo svg{height:46_u;filter:drop-shadow(0 1px 0 rgba(255,255,255,.7));width:auto;min-height:30px}
+.links{list-style:none;margin:0 0 0 -3_u;padding:0;display:flex;gap:2_u;flex:none}
+.links li{flex:none}
+body[data-view=lab] .logo svg{height:56_u}
+body[data-view=lab] .links{margin-left:71_u}
+body[data-view=lab] .links a{font-size:max(12px,20.5_u);padding:0 22_u}
+.links a,.navlink{display:flex;align-items:center;min-height:44px;padding:0 17_u;border-radius:10px;text-decoration:none;font:500 max(12px,18.2_u)/1 var(--sans);letter-spacing:0;flex:none;text-transform:uppercase;white-space:nowrap}
+.links a:hover,.navlink:hover,.tbtn:hover{background:rgba(127,127,127,.14)}
+.tools{display:flex;align-items:center;gap:6_u;margin-left:auto;flex:none}
+.divider{width:2px;height:44_u;background:var(--line);margin:0}
+.tbtn{display:inline-flex;align-items:center;gap:10_u;min-height:44px;min-width:44px;justify-content:center;padding:0 12_u;background:none;border:0;border-radius:10px;font:500 max(12px,18.2_u)/1 var(--sans);cursor:pointer;white-space:nowrap}
+body[data-view=lab] .tbtn{font-size:max(12px,20.5_u)}
+.tbtn svg{width:max(16px,26_u);height:auto}
+.lang b{font-weight:700}.lang span.off{color:var(--muted)}
+.lang .lbl{color:var(--muted);font-weight:500}
+body[data-view=brand] .lang{font-size:max(12px,16.5_u)}
+.menuBtn{display:none}
+@media (max-width:1279px){.eco .gcard p{font-size:max(11.5px,20_u)}.lang .lbl{display:none}.links a,.navlink,.tbtn{font-size:max(11px,18.2_u)}body[data-view=lab] .links a,body[data-view=lab] .tbtn{font-size:max(11px,20.5_u)}}
+body[data-view=lab] .menuBtn{display:inline-flex}
+.menu{position:absolute;right:0;top:calc(100% + 12px);width:min(360px,calc(100vw - 24px));padding:12px;border-radius:20px;background:var(--navbg);-webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%);border:1.5px solid var(--gline);box-shadow:0 24px 60px rgba(0,0,0,.28);display:grid;gap:2px;pointer-events:auto}
+body[data-view=brand] .menu{background:rgba(240,243,246,.92)}
+body[data-view=lab] .menu{background:rgba(30,34,40,.9)}
+.menu a,.menu button{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:12px;text-decoration:none;font:500 15px/1.2 var(--sans);letter-spacing:.04em;text-transform:uppercase;background:none;border:0;cursor:pointer;text-align:left}
+.menu a:hover,.menu button:hover{background:rgba(127,127,127,.16)}
+.menu hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+</style>
+<header class="nav" id="nav">
+  <nav class="bar" aria-label="Primary">
+    <a class="logo" href="#" id="logoLink" aria-label="Trize home">
+      <svg viewBox="0 0 196 56" aria-hidden="true"><defs><linearGradient id="chr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D0D7"/><stop offset=".45" stop-color="#7C8691"/><stop offset=".55" stop-color="#B3BBC4"/><stop offset="1" stop-color="#58626C"/></linearGradient><linearGradient id="chr2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C2C9D0"/><stop offset=".5" stop-color="#6B7580"/><stop offset="1" stop-color="#AEB6BF"/></linearGradient></defs>
+        <rect x="3" y="5" width="46" height="46" rx="9" fill="none" stroke="url(#chr2)" stroke-width="2.4"/><ellipse cx="19.5" cy="28" rx="10.5" ry="18.5" fill="none" stroke="url(#chr2)" stroke-width="3"/><ellipse cx="32.5" cy="28" rx="10.5" ry="18.5" fill="none" stroke="url(#chr2)" stroke-width="3"/>
+        <text x="60" y="43" font-family="Inter,system-ui,sans-serif" font-weight="700" font-size="46" letter-spacing="-1.5" fill="url(#chr)" stroke="rgba(60,66,72,.35)" stroke-width=".8">trize</text></svg>
+    </a>
+    <ul class="links" id="navlinks"></ul>
+    <div class="tools" id="tools">
+      <span class="divider" id="navDivider" aria-hidden="true"></span>
+      <a class="navlink" id="navPartner" href="#partner" data-t="nav.partner">PARTNER WITH US →</a>
+      <button class="tbtn lang" id="langBtn" type="button"><span class="lbl" id="langLbl">Language:</span> <span data-l="en">EN</span> / <span data-l="zh">繁</span></button>
+      <button class="tbtn" id="cartBtn" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4h2.2l2.3 11h10.8l2-8H6.3"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span class="clbl" data-t="nav.cart">Cart</span> <span id="cartCount">(0)</span></button>
+      <button class="tbtn menuBtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="mlbl" data-t="nav.menu">Menu</span></button>
+    </div>
+    <div class="menu" id="menuPanel" hidden></div>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+<!-- ================= BRAND (light) ================= -->
+<div class="view" id="viewBrand">
+<style>
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:12_u;height:max(44px,66_u);padding:0 30_u;border-radius:999px;font:600 max(13px,20.5_u)/1 var(--sans);letter-spacing:.01em;text-transform:uppercase;text-decoration:none;color:#111315;background:linear-gradient(180deg,#FFFFFF 0%,#F4F6F8 45%,#E1E5EA 100%);border:2px solid #fff;box-shadow:0 0 0 1.5px rgba(17,19,21,.16),0 9_u 22_u rgba(17,19,21,.18),inset 0 2px 1px #fff,inset 0 -5_u 9_u rgba(17,19,21,.10);cursor:pointer;white-space:nowrap;transition:transform .2s var(--ease),box-shadow .2s}
+.pill:hover{box-shadow:0 0 0 1px rgba(17,19,21,.16),0 12_u 28_u rgba(17,19,21,.22),inset 0 -4_u 10_u rgba(17,19,21,.05)}
+.pill.ghost{color:#fff;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.pill.ghost:hover{background:rgba(255,255,255,.16)}
+.pill.sm{height:max(40px,52_u);padding:0 22_u;font-size:max(12px,17_u)}
+.pill[disabled]{opacity:.45;cursor:not-allowed}
+.hero{position:relative;background:#E9EDF0 url(img/light-hero.webp) top center/100% auto no-repeat;height:1086_u}
+.hero .frame{height:100%}
+.eyebrow{position:absolute;left:146_u;top:332_u;display:inline-flex;align-items:center;gap:16_u;height:42_u;padding:0 20_u;border-radius:999px;background:rgba(255,255,255,.6);border:2px solid rgba(255,255,255,.95);box-shadow:0 4_u 14_u rgba(17,19,21,.07);font:600 max(11px,19.5_u)/1 var(--sans);letter-spacing:.02em;color:#2E353C;text-transform:uppercase;white-space:nowrap}
+.eyebrow i{width:6_u;height:6_u;background:#2E353C;display:inline-block}
+.hero-b h1{position:absolute;left:146_u;top:401_u;font:620 78_u/1.026 var(--serif);font-stretch:62.5%;letter-spacing:-.034em;text-transform:uppercase;color:#0E1012;white-space:nowrap}
+.hero-b .lede{position:absolute;left:146_u;top:668_u;width:840_u;font:400 25.5_u/1.41 var(--sans);color:#22272C}
+.hero-b .ctas{position:absolute;left:146_u;top:830_u;display:flex;gap:30_u}
+.hero-b .ctas .pill{height:64_u;padding:0 26_u}
+:lang(zh-HK) .hero-b h1{font-size:76_u;line-height:1.22;letter-spacing:.02em;font-weight:600}
+:lang(zh-HK) .hero-b .lede{top:690_u;line-height:1.7}
+</style>
+<section class="hero hero-b" id="top" aria-labelledby="bH1">
+  <div class="frame">
+    <p class="eyebrow"><span data-t="b.eyebrow1">TRIZE COMPANY</span><i aria-hidden="true"></i><span data-t="b.eyebrow2">GLOBAL CURATION &amp; BRAND INCUBATOR</span></p>
+    <h1 id="bH1" data-t="b.h1">EMPOWERING GLOBAL INNOVATION.<br>ROOTED IN HONG KONG,<br>ACCELERATING THE FUTURE.</h1>
+    <p class="lede" data-t="b.lede">Trize curates the world's most advanced athletic wellness &amp; lifestyle breakthroughs—incubating next-generation brands from global Kickstarter discovery to Asian and international markets from our hub in Hong Kong.</p>
+    <div class="ctas"><a class="pill" href="#launch" data-t="b.cta1">EXPLORE OUR PORTFOLIO</a><a class="pill" href="#process" data-t="b.cta2">HOW WE INCUBATE →</a></div>
+  </div>
+</section>
+
+<style>
+.idx{font:600 max(15px,26_u)/1.2 var(--sans);letter-spacing:-.01em;text-transform:uppercase;color:var(--ink)}
+.idx span{color:var(--muted);font-weight:500}
+.idxrow{display:flex;align-items:baseline;justify-content:space-between;gap:24px}
+.pidx{font:400 max(12px,19_u)/1.2 var(--sans);color:var(--muted);letter-spacing:.04em;white-space:nowrap}
+.gcard{position:relative;border-radius:28_u;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,0) 45%),var(--glass);border:2px solid var(--gline);-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%);box-shadow:0 0 0 1px rgba(17,19,21,.07),0 16_u 40_u rgba(17,19,21,.10),inset 0 2px 2px #fff,inset 0 -10_u 24_u rgba(17,19,21,.04)}
+body[data-view=lab] .gcard{box-shadow:0 18_u 44_u rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.06)}
+body[data-view=lab] .dcard{--gline:rgba(255,255,255,.34)}
+.eco{padding-top:84_u}
+.eco .idx{margin-bottom:36_u;line-height:1;padding-top:2_u}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34_u}
+.eco .gcard{height:466_u;padding:0 32_u}
+.eco .gcard img{position:absolute;top:-4_u;height:270_u;width:auto;pointer-events:none}
+.eco h3{position:absolute;left:32_u;right:20_u;top:303_u;font:600 max(15px,25.5_u)/1.15 var(--sans);letter-spacing:-.01em;white-space:nowrap;text-transform:uppercase;letter-spacing:.005em;color:#14171A}
+.eco .gcard p{position:absolute;left:32_u;right:30_u;top:346_u;font:400 max(13px,20_u)/1.38 var(--sans);color:#262B31}
+.feat{padding-top:92_u}
+.fcard{display:block;position:relative;height:362_u;border-radius:28_u;overflow:hidden;text-decoration:none;color:#111315;background:#F3F5F7 url(img/launch-card.webp) center/cover no-repeat;border:2px solid rgba(255,255,255,.95);box-shadow:0 14_u 40_u rgba(17,19,21,.10);transition:transform .3s var(--ease),box-shadow .3s}
+.fcard:hover{transform:translateY(-3px);box-shadow:0 20_u 50_u rgba(17,19,21,.16)}
+.fcard .ft{position:absolute;left:32_u;top:240_u;font:600 max(15px,26.5_u)/1 var(--sans);text-transform:uppercase;letter-spacing:.005em}
+.fcard .tag{position:absolute;left:32_u;top:282_u;display:inline-flex;align-items:center;gap:12_u;height:40_u;padding:0 14_u;border-radius:8_u;background:rgba(255,255,255,.55);border:1.5px solid rgba(17,19,21,.16);font:400 max(12px,19_u)/1 var(--sans);white-space:nowrap}
+.led{display:inline-block;width:10_u;height:10_u;min-width:7px;min-height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px rgba(34,229,132,.6);flex:none;animation:breathe 2.8s ease-in-out infinite}
+.led.off{background:#9AA4AF;box-shadow:none;animation:none}
+@keyframes breathe{50%{box-shadow:0 0 3px rgba(34,229,132,.3)}}
+.fcard .go{position:absolute;right:28_u;bottom:26_u;display:inline-flex;align-items:center;height:48_u;padding:0 20_u;border-radius:999px;background:rgba(17,19,21,.82);color:#fff;font:600 max(12px,17_u)/1 var(--sans);letter-spacing:.03em;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s var(--ease)}
+.fcard:hover .go,.fcard:focus-visible .go{opacity:1;transform:none}
+</style>
+<section class="eco" id="ecosystem" aria-labelledby="ecoH">
+  <div class="frame">
+    <h2 class="idx" id="ecoH"><span>01 /</span> <b data-t="e.h">THE TRIZE ECOSYSTEM</b></h2>
+    <div class="cards3">
+      <article class="gcard"><img src="img/icon-globe.webp" alt="" width="310" height="270" style="left:84_u"><h3 data-t="e.1t">GLOBAL CURATION</h3><p data-t="e.1d">Scouring the world for breakthrough athletic wellness &amp; tech-forward innovations, from lab-tested prototypes to Kickstarter icons.</p></article>
+      <article class="gcard"><img src="img/icon-rocket.webp" alt="" width="290" height="270" style="left:88_u"><h3 data-t="e.2t">INCUBATION &amp; CROWDFUNDING</h3><p data-t="e.2d">Comprehensive incubation, market entry, global Kickstarter campaign mentorship, and localized brand engineering.</p></article>
+      <article class="gcard"><img src="img/icon-hk.webp" alt="" width="380" height="270" style="left:40_u"><h3 data-t="e.3t">HONG KONG HUB TO THE WORLD</h3><p data-t="e.3d">Using Hong Kong as our strategic springboard to scale, launch, and market cutting-edge brands across Asia and global markets.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="feat" id="launch" aria-label="Featured launch">
+  <div class="frame">
+    <a class="fcard" href="#iaso"><span class="ft" data-t="f.title">FEATURED LAUNCH: IASO</span><span class="tag"><span class="led" aria-hidden="true"></span><span data-t="f.tag">NOW SCALING: Wellscare IASO Wearable Cold Laser</span></span><span class="go" data-t="f.go">ENTER TRIZE × IASO →</span></a>
+  </div>
+</section>
+
+<style>
+.proc{padding-top:150_u}
+.proc .idx{margin-bottom:16_u}
+.proc .note{color:var(--muted);font-size:max(14px,20_u);margin-bottom:36_u;max-width:60em}
+.phases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30_u}
+.phase{padding:30_u 30_u 32_u;display:grid;align-content:start;gap:14_u}
+.phase .num{font:300 max(40px,72_u)/.9 var(--serif);letter-spacing:-.02em;color:#2A3036}
+.phase h3{font:600 max(15px,26_u)/1.15 var(--sans);text-transform:uppercase}
+.phase .sub{font-size:max(13px,18_u);color:var(--muted);margin-top:-6_u}
+.phase .dur{font:600 max(13px,18.5_u)/1 var(--sans);text-transform:uppercase;letter-spacing:.04em;margin-top:6_u}
+.ticks{display:flex;gap:6_u;height:26_u;min-height:18px}
+.tick{width:8_u;min-width:5px;border-radius:2px;background:#2A3036}
+.tick.range{background:transparent;box-shadow:inset 0 0 0 1.5px #6A747E}
+.runoff{height:26_u;min-height:18px;display:flex;align-items:center}
+.runoff::before{content:"";height:2px;flex:1;background:linear-gradient(90deg,#2A3036,rgba(42,48,54,0))}
+.phase ul{margin:4_u 0 0;padding:0;list-style:none;display:grid;gap:8_u;font-size:max(13px,18.5_u);color:#2E353C}
+.phase li{padding-left:18_u;position:relative;text-wrap:balance}
+.phase li::before{content:"";position:absolute;left:0;top:.72em;width:8_u;height:1.5px;background:#6A747E}
+.phase .done{margin-top:6_u;padding-top:14_u;border-top:1px solid var(--line);font-size:max(13px,18.5_u)}
+.phase .done b{display:block;font:600 max(11px,15_u)/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4_u}
+.partner{padding:150_u 0 0}
+.partner .pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:34_u;margin-top:36_u}
+.partner .intro{display:grid;gap:20_u;align-content:start;padding-top:8_u}
+.partner .intro h3{font:500 max(30px,58_u)/1 var(--serif);text-transform:uppercase;letter-spacing:-.01em}
+:lang(zh-HK) .partner .intro h3{font-weight:600;line-height:1.25}
+.partner .intro p{color:#2E353C;max-width:28em}
+.partner form{padding:36_u;display:grid;gap:22_u}
+.field{display:grid;gap:8px}
+.field label,.field legend{font:600 max(12px,16_u)/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#2E353C}
+.field .optl{font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)}
+input,select,textarea{font:400 16px/1.4 var(--sans);color:#111315;background:rgba(255,255,255,.78);border:1.5px solid rgba(17,19,21,.16);border-radius:14px;min-height:50px;padding:12px 16px;width:100%}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#111315 50%),linear-gradient(135deg,#111315 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 17px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:44px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #111315;outline-offset:1px}
+[aria-invalid=true]{border-color:#B3261E}
+.err{color:#B3261E;font-size:14.5px}.err:empty{display:none}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:max(14px,18_u);cursor:pointer}
+.check input{width:20px;height:20px;min-height:0;margin:0;accent-color:#111315;flex:none}
+.note2{font-size:max(13px,16.5_u);color:var(--muted)}
+.result{display:grid;gap:12px;padding:16px;border-radius:14px;background:rgba(255,255,255,.7);border:1px solid var(--line)}
+.result textarea{min-height:150px;font-size:14.5px}
+.bfoot{margin-top:120_u}
+.bfoot .frame{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 32px;border-top:2px solid rgba(17,19,21,.13);margin-inline:146_u;padding:30_u 0 48_u;width:auto}
+@media (min-width:1753px){.bfoot .frame{margin-inline:auto;width:calc(1752px - 292px)}}
+.bfoot p,.bfoot nav{font:400 max(12px,18.5_u)/1.3 var(--sans);text-transform:uppercase;color:#2E353C;letter-spacing:.005em}
+.bfoot i{font-style:normal;margin:0 10_u;opacity:.7}
+.bfoot nav{display:flex;align-items:center;flex-wrap:wrap}
+.bfoot nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.bfoot nav a:hover{text-decoration:underline}
+</style>
+<section class="proc" id="process" aria-labelledby="procH">
+  <div class="frame">
+    <h2 class="idx" id="procH"><span>02 /</span> <b data-t="p.h">FROM KICKSTARTER TO GLOBAL SCALE</b></h2>
+    <p class="note" data-t="p.note">Four phases, in order. Durations are typical and depend on the product.</p>
+    <ol class="phases" id="phases"></ol>
+  </div>
+</section>
+
+<section class="partner" id="partner" aria-labelledby="partnerH">
+  <div class="frame">
+    <h2 class="idx" id="partnerH"><span>03 /</span> <b data-t="pf.h">PARTNER WITH US</b></h2>
+    <div class="pgrid">
+      <div class="intro">
+        <h3 data-t="pf.h3">BRING US<br>A PRODUCT.</h3>
+        <p data-t="pf.p">Tell us what you've built and how far along it is. It takes about two minutes.</p>
+      </div>
+      <form class="gcard" id="pform" novalidate>
+        <div class="field"><label for="pfBrand" data-t="f.brand">Brand or product name</label><input id="pfBrand" name="brand" autocomplete="organization" required aria-describedby="pfBrandErr"><p class="err" id="pfBrandErr"></p></div>
+        <div class="field"><label for="pfName" data-t="f.name">Your name</label><input id="pfName" name="name" autocomplete="name" required aria-describedby="pfNameErr"><p class="err" id="pfNameErr"></p></div>
+        <div class="field"><label for="pfEmail" data-t="f.email">Email</label><input id="pfEmail" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="pfEmailErr"><p class="err" id="pfEmailErr"></p></div>
+        <div class="field"><label for="pfStage" data-t="f.stage">Stage</label>
+          <select id="pfStage" name="stage"><option value="prototype" data-t="f.s1">Working prototype</option><option value="ready" data-t="f.s2">Ready to crowdfund</option><option value="funded" data-t="f.s3">Funded, preparing to ship</option><option value="selling" data-t="f.s4">Already selling</option></select></div>
+        <fieldset class="field"><legend data-t="f.needs">What do you need?</legend>
+          <div class="checks">
+            <label class="check"><input type="checkbox" name="needs" value="kickstarter"><span data-t="f.n1">Kickstarter launch</span></label>
+            <label class="check"><input type="checkbox" name="needs" value="distribution"><span data-t="f.n2">Hong Kong distribution</span></label>
+            <label class="check"><input type="checkbox" name="needs" value="brand"><span data-t="f.n3">Brand and visuals</span></label>
+            <label class="check"><input type="checkbox" name="needs" value="partnerships"><span data-t="f.n4">Athlete and creator partnerships</span></label>
+          </div></fieldset>
+        <div class="field"><label for="pfLink"><span data-t="f.link">Link to deck or video</span> <span class="optl" data-t="f.optional">(optional)</span></label><input id="pfLink" name="link" inputmode="url" autocomplete="url" placeholder="https://"></div>
+        <p class="note2" data-t="f.pdpo">We use these details only to reply about this application, under Hong Kong's Personal Data (Privacy) Ordinance.</p>
+        <p class="note2" id="pfOffline"></p>
+        <div><button class="pill" type="submit" id="pfSubmit" data-t="f.submit">COPY APPLICATION</button></div>
+        <div class="result" id="pfResult" hidden><p id="pfResultMsg" role="status"></p><label class="vh" for="pfText" data-t="f.textLabel">Your application</label><textarea id="pfText" readonly></textarea></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="bfoot">
+  <div class="frame">
+    <p><span data-t="ft.1">© 2026 TRIZE COMPANY</span><i>•</i><span data-t="ft.2">GLOBAL BRAND INCUBATOR</span><i>•</i><span data-t="ft.3">HONG KONG HUB</span><i>•</i><span data-t="ft.4">KICKSTARTER TO WORLD</span></p>
+    <nav aria-label="Footer" id="brandFootNav"><a id="introLink" href="intro.html" data-t="ft.intro">01 / INTRO</a><i>•</i><a href="#partner" data-t="ft.journey">START YOUR JOURNEY ↓</a></nav>
+  </div>
+</footer>
+</div>
+
+<!-- ================= LAB (dark) ================= -->
+<div class="view" id="viewLab" hidden>
+<style>
+#viewLab{position:relative;background:var(--page)}
+.vlines{position:absolute;inset:0;pointer-events:none;z-index:3}
+.vlines div{position:relative;height:100%;width:min(100%,1752px);margin-inline:auto}
+.vlines i{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.075)}
+.hero-l{background:#2A3036 url(img/dark-hero.webp) top center/100% auto no-repeat;height:1166_u;border-bottom:1px solid rgba(255,255,255,.16)}
+.hero-l .kicker{position:absolute;left:146_u;top:355_u;font:500 max(12px,30_u)/1 var(--sans);letter-spacing:.04em;color:#C8CED5}
+.hero-l h1{position:absolute;left:146_u;top:410_u;font:560 94.5_u/.9556 var(--serif);font-stretch:78%;letter-spacing:-.005em;text-transform:uppercase;color:#fff;white-space:nowrap}
+.hero-l .lede{position:absolute;left:146_u;top:799_u;width:640_u;font:400 27_u/1.34 var(--sans);color:#D3D9DF}
+.hero-l .ctas{position:absolute;left:146_u;top:910_u;display:flex;gap:24_u}
+.hero-l .ctas .pill{height:66_u;width:240_u;padding:0}
+.hero-l .pageidx{position:absolute;left:146_u;top:1100_u;font:400 max(12px,21_u)/1 var(--sans);letter-spacing:.04em;color:#A9B2BB}
+:lang(zh-HK) .hero-l h1{font-size:84_u;line-height:1.2;font-weight:600;letter-spacing:.02em}
+:lang(zh-HK) .hero-l .lede{top:740_u}
+.labbody{position:relative;background:#2A3036 url(img/dark-lower.webp) top center/100% auto no-repeat}
+.labbody::after{content:"";position:absolute;left:0;right:0;top:1100_u;bottom:0;background:linear-gradient(180deg,rgba(30,35,40,0) 0,#22272C 160_u,#1A1D21 100%);z-index:0}
+.labbody>section,.labbody>footer{position:relative;z-index:4}
+.devs{padding-top:80_u}
+.devs .idxrow{margin-bottom:32_u}
+.status{display:inline-flex;align-items:center;gap:12_u;padding:9_u 18_u;border-radius:999px;background:rgba(18,21,25,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);font:500 max(12px,18.5_u)/1.2 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:#F2F4F6}
+.status .pidx{color:#C9D0D7;text-shadow:none}
+.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38_u}
+.dcard{height:540_u;padding:26_u}
+.dcard img{width:100%;height:308_u;object-fit:cover;border-radius:20_u}
+.dcard .txt{position:absolute;left:38_u;top:360_u;right:44_u;display:grid;gap:0}
+.dcard h3{font:600 max(20px,41_u)/1 var(--sans);letter-spacing:.005em;color:#fff}
+.dcard .sub{margin-top:8_u;font:400 max(12px,21_u)/1 var(--sans);text-transform:uppercase;letter-spacing:.01em;color:#B7C0C9}
+.dcard .l{margin-top:10_u;font:400 max(13px,21_u)/1.55 var(--sans);color:#E9EDF1}
+.dcard .buy{position:absolute;right:30_u;bottom:30_u;display:grid;justify-items:end;gap:14_u}
+.dcard .price{font:400 max(18px,34_u)/1 var(--serif);color:#fff;font-variant-numeric:lining-nums tabular-nums}
+.dcard .acts{display:flex;gap:12_u}
+.specs{padding-top:76_u}
+.specs .idxrow{margin-bottom:30_u}
+.specs{padding-top:80_u}
+.pidx{color:#E4E8EC;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.chips{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30_u}
+.chip{height:114_u;border-radius:18_u;padding:10_u 28_u 6_u;display:flex;flex-direction:column;justify-content:center;gap:11_u}
+.chip dd{margin:0;order:1;font:600 max(16px,30_u)/1 var(--sans);color:#fff;white-space:nowrap;letter-spacing:-.005em}
+.chip dt{order:2;font:400 max(11px,20_u)/1.15 var(--sans);text-transform:uppercase;color:#AEB7C0;letter-spacing:.01em}
+</style>
+<div class="vlines" aria-hidden="true"><div><i style="left:101_u"></i><i style="left:488_u"></i><i style="left:875_u"></i><i style="left:1263_u"></i><i style="left:1650_u"></i></div></div>
+<section class="hero hero-l" id="iaso" aria-labelledby="iH1">
+  <div class="frame">
+    <p class="kicker" data-t="i.kicker">TRIZE × IASO</p>
+    <h1 id="iH1" data-t="i.h1">THE NEW<br>ARCHITECTURE<br>OF ATHLETIC<br>RECOVERY.</h1>
+    <p class="lede" data-t="i.lede">Low-level laser therapy,<br>miniaturized into a 28g wearable.</p>
+    <div class="ctas"><a class="pill" href="#devices" data-t="i.cta1">DISCOVER IASO</a><button class="pill ghost" type="button" id="howBtn"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" style="width:max(11px,17_u);height:auto"><path d="M0 0l14 8-14 8z" fill="currentColor"/></svg><span data-t="i.cta2">WATCH FILM</span></button></div>
+    <p class="pageidx" aria-hidden="true">00 / 04</p>
+  </div>
+</section>
+<div class="labbody">
+<section class="devs" id="devices" aria-labelledby="devH">
+  <div class="frame">
+    <div class="idxrow"><h2 class="idx" id="devH"><span>01 /</span> <b data-t="d.h">THE DEVICES</b></h2><p class="status"><span class="led" id="statusLed" aria-hidden="true"></span><span id="statusText">IN STOCK • SHIPS FROM HK IN 24–48H</span><span class="pidx" aria-hidden="true" style="margin-left:24_u">01 / 04</span></p></div>
+    <div class="cards2" id="devgrid"></div>
+  </div>
+</section>
+<section class="specs" id="specs" aria-labelledby="specH">
+  <div class="frame">
+    <div class="idxrow"><h2 class="idx" id="specH"><span>02 /</span> <b data-t="s.h">BIOMODULATION SPECS</b></h2><span class="pidx" aria-hidden="true">02 / 04</span></div>
+    <dl class="chips">
+      <div class="gcard chip"><dt data-t="s.1s">FEATHERWEIGHT RECOVERY</dt><dd>28g</dd></div>
+      <div class="gcard chip"><dt data-t="s.2s">DUAL WAVELENGTH LASER</dt><dd>650nm + 830nm LLLT</dd></div>
+      <div class="gcard chip"><dt data-t="s.3s">AUTO-OFF SESSION</dt><dd data-t="s.3v">30 MIN</dd></div>
+      <div class="gcard chip"><dt data-t="s.4s">BIO-ADHESIVE WEAR</dt><dd data-t="s.4v">ZERO FRICTION</dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+.zones,.compare{padding-top:150_u}
+.zones .idxrow,.compare .idxrow{margin-bottom:34_u}
+.zcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40_u;padding:44_u}
+.figs{display:flex;gap:48_u;justify-content:center;align-items:end}
+.fig{width:min(42%,230px);display:grid;gap:12px;justify-items:center}
+.fig .box{position:relative;width:100%;aspect-ratio:120/300}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;--fig:#4A525B}
+.fig .fb{fill:var(--fig)}.fig .nk{stroke:var(--fig);stroke-width:12;stroke-linecap:round}.fig .lb{fill:none;stroke:var(--fig);stroke-width:13;stroke-linecap:round;stroke-linejoin:round}.fig .sp{stroke:#2A3036;stroke-width:1.5}
+.fig span{font:500 max(12px,16_u)/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;padding:0;background:none;border-radius:50%;cursor:pointer}
+.hot::before{content:"";position:absolute;inset:14px;border-radius:50%;background:#1E2328;border:2px solid #fff;transition:background-color .2s,border-color .2s,box-shadow .2s}
+.hot:hover::before{border-color:var(--red)}
+.hot[aria-pressed=true]::before{background:var(--red);border-color:var(--red);box-shadow:0 0 0 6px rgba(255,42,59,.18),0 0 28px rgba(255,42,59,.55)}
+.zright{display:grid;align-content:start;gap:26_u}
+.ztabs{display:flex;flex-wrap:wrap;gap:8px}
+.ztab{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#C9D0D7;font:500 max(12px,16.5_u)/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.ztab:hover{border-color:rgba(255,255,255,.5);color:#fff}
+.ztab[aria-pressed=true]{background:#F0F2F5;color:#111315;border-color:#F0F2F5}
+.zdetail{display:grid;gap:18_u}
+.zdetail h3{font:500 max(26px,46_u)/1.05 var(--serif);text-transform:uppercase;letter-spacing:-.01em}
+:lang(zh-HK) .zdetail h3{font-weight:600}
+.zdetail dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);border-top:1px solid var(--line)}
+.zdetail dt,.zdetail dd{margin:0;padding:14_u 0;border-bottom:1px solid var(--line);font-size:max(14px,19.5_u)}
+.zdetail dt{color:var(--muted);padding-right:28_u;text-transform:uppercase;letter-spacing:.05em;font-size:max(11px,15.5_u);font-weight:600;padding-top:18_u}
+.zdetail .zp{font-size:max(12px,16_u);color:var(--muted)}
+.ccard{padding:16_u 40_u 30_u;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:max(14px,19.5_u)}
+th,td{text-align:left;vertical-align:top;padding:16_u 24_u 16_u 0;border-bottom:1px solid var(--line)}
+thead th{font:600 max(16px,28_u)/1.2 var(--sans);border-bottom:1.5px solid rgba(255,255,255,.3);padding-top:22_u}
+tbody th{font:600 max(11px,15.5_u)/1.4 var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);width:22%;padding-top:20_u}
+td{width:39%;color:#E9EDF1}
+.src{margin-top:18_u;font-size:max(12px,16_u);color:var(--muted)}
+.legal{padding:90_u 0 0}
+.legal details{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.legal summary{min-height:60px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font:600 max(12px,17_u)/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;list-style:none}
+.legal summary::-webkit-details-marker{display:none}
+.legal summary::after{content:"+";font:300 26px/1 var(--sans)}
+.legal details[open] summary::after{content:"–"}
+.legal p{padding:0 0 24px;color:#BFC7CF;font-size:max(13px,17.5_u);max-width:70em}
+.lfoot{padding:40_u 0 220_u}
+.lfoot .frame{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font:400 max(12px,17.5_u)/1.3 var(--sans);text-transform:uppercase;color:#AEB7C0}
+.lfoot a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;margin-left:20_u}
+.lfoot a:hover{text-decoration:underline}
+</style>
+<section class="zones" id="zones" aria-labelledby="zoneH">
+  <div class="frame">
+    <div class="idxrow"><h2 class="idx" id="zoneH"><span>03 /</span> <b data-t="z.h">TARGETED RECOVERY ZONES</b></h2><span class="pidx" aria-hidden="true">03 / 04</span></div>
+    <div class="gcard zcard">
+      <div class="figs" id="figs"></div>
+      <div class="zright">
+        <div class="ztabs" id="ztabs" role="group" aria-label="Body areas" data-ta="aria-label:z.group"></div>
+        <div class="zdetail" id="zdetail" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="compare" id="compare" aria-labelledby="cmpH">
+  <div class="frame">
+    <div class="idxrow"><h2 class="idx" id="cmpH"><span>04 /</span> <b data-t="c.h">COMPARE THE SYSTEM</b></h2><span class="pidx" aria-hidden="true">04 / 04</span></div>
+    <div class="gcard ccard" id="cmpTable"></div>
+    <p class="src" data-t="c.src">Specs as published by Wellscare and its retailers. Prices are Trize's Hong Kong retail prices.</p>
+  </div>
+</section>
+<section class="legal" aria-label="Safety">
+  <div class="frame">
+    <details open><summary data-t="g.title">SAFETY AND INTENDED USE</summary><p data-t="g.text">Wellscare IASO and IASO ULTRA are general athletic wellness and recovery devices utilizing low-level laser therapy (LLLT). They are not intended to diagnose, treat, cure, or prevent any disease or medical condition. Results may vary by individual. Do not direct laser light into eyes. Consult a qualified healthcare professional before use if you are pregnant, have a pacemaker, active malignancy, or underlying medical conditions.</p></details>
+  </div>
+</section>
+<footer class="lfoot">
+  <div class="frame"><p data-t="i.foot">© 2026 TRIZE COMPANY • IASO IS MADE BY WELLSCARE</p><nav aria-label="Footer"><a href="#" data-t="nav.back">TRIZE COMPANY</a><a href="#partner" data-t="nav.partner2">PARTNER WITH US</a><a id="introLink2" href="intro.html" data-t="ft.intro2">WATCH THE INTRO</a></nav></div>
+</footer>
+</div>
+</div>
+</main>
+
+<!-- ================= floating bar, toast, dialogs ================= -->
+<style>
+.pbar{position:fixed;left:50%;bottom:76_u;z-index:30;transform:translate(-50%,0);height:max(52px,74_u);display:flex;align-items:center;gap:14_u;padding:0 34_u;border-radius:999px;background:rgba(48,55,63,.55);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border:2px solid rgba(255,255,255,.3);box-shadow:0 18_u 40_u rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.2);color:#fff;font:600 max(13px,23.5_u)/1 var(--sans);letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:transform .35s var(--ease),opacity .35s var(--ease)}
+.pbar:hover{background:rgba(66,74,84,.7)}
+.pbar i{font-style:normal;opacity:.55;margin:0 4_u}
+.pbar .short{display:none}
+.pbar.off{transform:translate(-50%,150%);opacity:0;pointer-events:none}
+.toast{position:fixed;left:50%;top:180_u;z-index:60;transform:translate(-50%,-8px);background:#111315;color:#fff;padding:12px 20px;border-radius:999px;font:500 15px/1.2 var(--sans);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+dialog{color:#fff;background:rgba(30,35,41,.9);-webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%);border:1.5px solid rgba(255,255,255,.2);padding:0;max-width:none;max-height:none;--ink:#fff;--muted:#A3ADB8;--line:rgba(255,255,255,.14)}
+dialog::backdrop{background:rgba(8,10,12,.55)}
+.dlg{width:min(600px,calc(100vw - 24px));max-height:min(88dvh,900px);border-radius:28px;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.dlg .in{padding:26px clamp(20px,4vw,34px) 30px;display:grid;gap:22px}
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.dhead h2{font:500 clamp(26px,3vw,34px)/1.05 var(--serif);text-transform:uppercase}
+:lang(zh-HK) .dhead h2{font-weight:600}
+.x{width:44px;height:44px;display:grid;place-items:center;border:0;background:rgba(255,255,255,.06);color:inherit;border-radius:50%;cursor:pointer;flex:none}
+.x:hover{background:rgba(255,255,255,.14)}
+.opts{display:grid;gap:10px;border:0;margin:0;padding:0}
+.opts legend{font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#A3ADB8;margin-bottom:10px}
+.opt{display:flex;align-items:center;gap:14px;padding:12px 16px;border:1.5px solid rgba(255,255,255,.18);border-radius:16px;cursor:pointer;min-height:60px;background:rgba(255,255,255,.03)}
+.opt:has(input:checked){border-color:#fff;background:rgba(255,255,255,.08)}
+.opt:has(input:focus-visible){outline:2px solid #fff;outline-offset:2px}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt img{width:68px;height:44px;object-fit:cover;border-radius:8px;flex:none}
+.opt .t{flex:1;display:grid;gap:3px}
+.opt .t b{font-weight:600;letter-spacing:.02em}
+.opt .t small{font-size:14px;color:#AEB7C0}
+.opt .p{font-variant-numeric:tabular-nums;white-space:nowrap}
+.addon{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.06);cursor:pointer}
+.addon input{width:20px;height:20px;margin:2px 0 0;accent-color:#fff;flex:none}
+.addon small{display:block;color:#AEB7C0;font-size:14px;margin-top:2px}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(255,255,255,.14);padding-top:16px;font:600 14px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.total b{font:400 30px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;letter-spacing:0}
+.wide{width:100%}
+dialog .pill{height:56px;font-size:15px}
+@media (max-width:599px){.dlg{width:100vw;max-height:92dvh;margin:auto 0 0;border-radius:24px 24px 0 0;border-bottom:0}}
+.sheet{margin:0 0 0 auto;height:100dvh;width:min(460px,100vw);border-radius:28px 0 0 28px;border-right:0}
+.sheet[open]{display:flex;flex-direction:column}
+.sheet .in{padding:22px clamp(20px,4vw,30px);display:flex;flex-direction:column;gap:20px;height:100%;overflow:auto}
+.seg{display:inline-flex;border:1.5px solid rgba(255,255,255,.22);border-radius:999px;padding:3px;gap:3px}
+.seg button{min-height:38px;min-width:66px;border:0;border-radius:999px;background:none;font:600 14px/1 var(--sans);letter-spacing:.04em;cursor:pointer}
+.seg button[aria-pressed=true]{background:#F0F2F5;color:#111315}
+.curRow{display:flex;align-items:center;justify-content:space-between;gap:12px;font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#A3ADB8}
+.ship{display:grid;gap:8px;font-size:15px}
+.meter{height:4px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#C9D0D7,#fff);transition:width .3s var(--ease)}
+.items{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.14)}
+.item{display:grid;grid-template-columns:68px minmax(0,1fr) auto;gap:6px 14px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.14);align-items:start}
+.item img,.item .ph{width:68px;height:46px;border-radius:8px;object-fit:cover;grid-row:1/3}
+.item .ph{background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:12px;color:#AEB7C0}
+.item b{font-weight:500}
+.item .amt{font-variant-numeric:tabular-nums;text-align:right}
+.qty{display:flex;align-items:center;gap:4px;grid-column:2/4}
+.qty button{width:40px;height:40px;border:1.5px solid rgba(255,255,255,.22);background:none;border-radius:50%;font:400 20px/1 var(--sans);cursor:pointer}
+.qty output{min-width:28px;text-align:center;font-variant-numeric:tabular-nums}
+.qty button.link{margin-left:auto;width:auto;height:40px;border:0;border-radius:8px;padding:0 6px;font-size:14px;color:#AEB7C0;text-decoration:underline;text-underline-offset:4px}
+.upsell{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.06);font-size:15px}
+.upsell p{flex:1}.upsell small{display:block;color:#AEB7C0}
+.sub{display:flex;justify-content:space-between;font-size:17px;margin-top:auto;padding-top:8px}
+.sub b{font-variant-numeric:tabular-nums;font-weight:600}
+.empty{display:grid;gap:16px;justify-items:start;padding:24px 0}
+.note{font-size:14.5px;color:#AEB7C0}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:18px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px}
+.steps li::before{counter-increment:s;content:"0" counter(s);font:300 30px/1 var(--serif);grid-row:1/3;color:#C9D0D7}
+.steps b{font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.steps p{color:#BFC7CF;font-size:15.5px}
+.warn{display:flex;gap:10px;align-items:flex-start;font-size:15px;padding:12px 14px;border-radius:14px;background:rgba(255,42,59,.10);border:1px solid rgba(255,42,59,.35)}
+.howimg{width:100%;aspect-ratio:660/308;object-fit:cover;border-radius:18px}
+</style>
+<button class="pbar off" id="pbar" type="button" hidden><span class="long" id="pbarLong">TRIZE LABS <i>•</i> WELLSCARE IASO <i>•</i> SECURE THE RECOVERY SYSTEM →</span><span class="short" id="pbarShort">IASO <i>•</i> SECURE NOW →</span></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="quick" class="dlg" aria-labelledby="quickH"><div class="in"><div class="dhead"><h2 id="quickH" data-t="q.title">Choose your kit</h2><button class="x" type="button" data-close aria-label="Close" data-ta="aria-label:nav.close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="quickBody"></div></div></dialog>
+<dialog id="drawer" class="sheet" aria-labelledby="drawerH"><div class="in"><div class="dhead"><h2 id="drawerH" data-t="k.title">Cart</h2><button class="x" type="button" data-close aria-label="Close" data-ta="aria-label:nav.close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="curRow"><span id="curLabel" data-t="k.currency">Currency</span><div class="seg" role="group" aria-labelledby="curLabel"><button type="button" data-cur="HKD">HKD</button><button type="button" data-cur="USD">USD</button></div></div><div id="cartBody" style="display:flex;flex-direction:column;gap:20px;flex:1"></div></div></dialog>
+<dialog id="how" class="dlg" aria-labelledby="howH"><div class="in"><div class="dhead"><h2 id="howH" data-t="h.title">IASO in 30 seconds</h2><button class="x" type="button" data-close aria-label="Close" data-ta="aria-label:nav.close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><img class="howimg" src="img/iaso.webp" width="660" height="308" loading="lazy" alt=""><p class="note" data-t="h.film">The product film is in production. Here is how a session works.</p><ol class="steps"><li><b data-t="h.1t">Charge it</b><p data-t="h.1d">About 45 minutes from empty. A full charge lasts about three light-only sessions.</p></li><li><b data-t="h.2t">Put it on</b><p data-t="h.2d">Stick it to clean, dry skin with an adhesive pad, or hold it in place with the elastic strap.</p></li><li><b data-t="h.3t">Press once</b><p data-t="h.3d">Pick light only, light with vibration, or light with rhythmic vibration. It stops after 30 minutes.</p></li></ol><p class="warn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><span data-t="h.safety">Never look into the laser or point it at anyone's eyes.</span></p><button class="pill wide" type="button" data-kit data-t="q.open">CHOOSE YOUR KIT</button></div></dialog>
+
+<!-- ================= compact layout: tablets and phones ================= -->
+<style>
+@media (max-width:1023px){
+html{scroll-padding-top:90px}
+body{font-size:16px}
+.frame{padding-inline:clamp(20px,4vw,40px)}
+.nav,body[data-view=lab] .nav{top:10px}
+.nav .bar,body[data-view=lab] .nav .bar{width:calc(100% - 20px);height:62px;border-radius:20px;padding:0 6px 0 14px;gap:8px}
+.logo svg{height:34px}
+.links,.divider,#navPartner,.lang .lbl{display:none}
+.menuBtn,body[data-view=lab] .menuBtn{display:inline-flex}
+.tbtn{font-size:14px;padding:0 8px;gap:6px}
+.tbtn svg{width:20px}
+.hero{height:auto;min-height:min(100svh,920px);display:flex;align-items:flex-end;padding:0 0 48px;background-size:cover}
+.hero-b{background-position:76% 0;background-size:cover}
+.hero-b::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(236,239,242,0) 30%,rgba(236,239,242,.9) 62%,#ECEFF2 100%)}
+.hero .frame{height:auto;width:100%;display:grid;gap:18px;justify-items:start;padding-top:120px}
+.eyebrow,.hero-b h1,.hero-b .lede,.hero-b .ctas,.hero-l .kicker,.hero-l h1,.hero-l .lede,.hero-l .ctas,.hero-l .pageidx{position:static;width:auto}
+.eyebrow{height:auto;min-height:34px;padding:8px 14px;font-size:clamp(9.5px,2.75vw,12px);letter-spacing:0;white-space:nowrap;gap:8px}
+.eyebrow i{width:5px;height:5px}
+.hero-b h1{font-size:clamp(30px,7.4vw,58px);white-space:normal;line-height:.98}
+.hero-b .lede{font-size:16px;max-width:36em}
+.hero-b .ctas,.hero-l .ctas{flex-wrap:wrap;gap:12px}
+.hero-b .ctas .pill,.hero-l .ctas .pill{height:50px;width:auto;padding:0 22px;font-size:14px}
+:lang(zh-HK) .hero-b h1{font-size:clamp(30px,7.2vw,54px)}
+.hero-l{background-position:46% 18%;height:auto}
+.hero-l::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,23,27,.25) 0,rgba(20,23,27,0) 30%,rgba(20,23,27,.72) 62%,#1E2328 100%)}
+.hero-l .kicker{font-size:14px}
+.hero-l h1{font-size:clamp(40px,10vw,72px);white-space:normal;line-height:.95}
+:lang(zh-HK) .hero-l h1{font-size:clamp(34px,8.4vw,60px)}
+.hero-l .lede{font-size:17px}
+.hero-l .pageidx{font-size:12px}
+.idx{font-size:16px}
+.pidx,.status{font-size:12px}
+.idxrow{flex-wrap:wrap}
+.eco{padding-top:64px}
+.eco .idx{margin-bottom:20px}
+.cards3{grid-template-columns:1fr;gap:16px}
+.eco .gcard{height:auto;padding:0 22px 26px;display:grid}
+.eco .gcard img{position:static;height:170px;margin:0 auto}
+.eco .gcard img[style]{left:auto!important}
+.eco h3,.eco .gcard p{position:static}
+.eco h3{font-size:17px;margin-top:-6px}
+.eco .gcard p{font-size:15px;margin-top:8px}
+.feat{padding-top:24px}
+.fcard{height:auto;aspect-ratio:auto;min-height:250px;background-position:78% 50%;background-size:cover}
+.fcard .ft{left:20px;top:auto;bottom:74px;font-size:17px}
+.fcard .tag{left:20px;top:auto;bottom:22px;height:auto;min-height:32px;padding:6px 10px;font-size:12.5px;white-space:normal;right:20px;width:fit-content;max-width:calc(100% - 40px)}
+.fcard .go{display:none}
+.proc,.partner{padding-top:72px}
+.phases{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.phase{padding:20px}
+.partner .pgrid{grid-template-columns:1fr;gap:20px}
+.partner form{padding:22px}
+.bfoot{margin-top:56px}
+.bfoot .frame{margin-inline:clamp(20px,4vw,40px);padding:22px 0 36px;font-size:12px}
+.bfoot p,.bfoot nav{font-size:12px}
+.vlines{display:none}
+.labbody{background-size:auto 900px;background-position:70% 0}
+.labbody::after{top:700px;background:linear-gradient(180deg,rgba(30,35,40,0) 0,#22272C 140px,#1A1D21 100%)}
+.devs{padding-top:56px}
+.devs .idxrow{margin-bottom:18px}
+.cards2{grid-template-columns:1fr;gap:16px}
+.dcard{height:auto;padding:14px 14px 18px;display:grid;gap:14px}
+.dcard img{height:auto;aspect-ratio:660/308;border-radius:14px}
+.dcard .txt,.dcard .buy{position:static}
+.dcard .txt{padding:0 6px}
+.dcard h3{font-size:24px}.dcard .sub{font-size:13px;margin-top:8px}.dcard .l{font-size:15px;margin-top:12px}
+.dcard .buy{justify-items:stretch;grid-template-columns:1fr auto;align-items:center;padding:0 6px}
+.dcard .price{font-size:24px}
+.specs{padding-top:48px}
+.chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chip{height:auto;min-height:92px;padding:16px;border-radius:16px}
+.chip dd{font-size:clamp(15px,4.2vw,20px);white-space:normal}
+.chip dt{font-size:11.5px}
+.zones,.compare{padding-top:72px}
+.zcard{grid-template-columns:1fr;padding:22px;gap:26px}
+.figs{gap:24px}
+.ztab{font-size:12.5px;padding:0 12px}
+.zdetail h3{font-size:28px}
+.zdetail dt{font-size:11.5px}.zdetail dd{font-size:15px}
+.ccard{padding:4px 18px 16px}
+table{font-size:14.5px}
+thead th{font-size:17px}
+tbody th{font-size:11.5px}
+.legal{padding-top:56px}
+.lfoot{padding-bottom:130px}
+.pbar{bottom:14px;height:52px;padding:0 22px;font-size:13.5px;max-width:calc(100vw - 24px)}
+.toast{top:84px}
+}
+@media (max-width:639px){
+.pbar .long{display:none}.pbar .short{display:inline}
+.pbar{height:48px}
+.tbtn .clbl,.tbtn .mlbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.phases{grid-template-columns:1fr}
+.checks{grid-template-columns:1fr}
+.chips{gap:10px}
+.compare table,.compare tbody,.compare thead{display:block}
+.compare tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;border-bottom:1px solid var(--line);padding:12px 0}
+.compare thead tr{padding-top:12px}
+.compare thead td{display:none}
+.compare th,.compare td{border:0;padding:2px 0;width:auto}
+.compare tbody th{grid-column:1/3;margin-bottom:4px}
+.dcard .buy{grid-template-columns:1fr}
+.dcard .acts .pill{flex:1}
+}
+</style>
+
+<script type="application/ld+json">
+[{"@context":"https://schema.org","@type":"Product","name":"Wellscare IASO","brand":{"@type":"Brand","name":"Wellscare"},"weight":"28 g","offers":{"@type":"Offer","priceCurrency":"HKD","price":"1899","availability":"https://schema.org/InStock"}},
+{"@context":"https://schema.org","@type":"Product","name":"Wellscare IASO ULTRA","brand":{"@type":"Brand","name":"Wellscare"},"weight":"215 g","offers":{"@type":"Offer","priceCurrency":"HKD","price":"5999","availability":"https://schema.org/InStock"}}]
+</script>
+<script>
+{
+/* ---------- Config: change these, not the UI code ---------- */
+const CONFIG = {
+  salesMode: 'IN_STOCK',              // 'IN_STOCK' | 'PRE_ORDER' | 'KICKSTARTER'
+  preorderShip: {en: 'MARCH 2027', zh: '2027 年 3 月'},
+  kickstarterUrl: '',                 // Kickstarter project URL; empty disables the button in KICKSTARTER mode
+  partnerEmail: 'partners@trize.hk',  // unconfirmed address from the blueprint
+  partnerEndpoint: '',                // POST URL for applications; empty = copy-and-email fallback
+  freeShip: {HKD: 1000, USD: 250},
+  social: {instagram: '', linkedin: '', youtube: '', kickstarter: ''}
+};
+const SKU = {
+  'IASO-SGL':  {dev: 'iaso',  kit: 'single', HKD: 1899,  USD: 245},
+  'IASO-DBL':  {dev: 'iaso',  kit: 'double', HKD: 3499,  USD: 449},
+  'ULTRA-SGL': {dev: 'ultra', kit: 'single', HKD: 5999,  USD: 659},
+  'ULTRA-DBL': {dev: 'ultra', kit: 'double', HKD: 10999, USD: 1249},
+  'PAD-40':    {dev: null,    kit: 'pads',   HKD: 189,   USD: 24, addOn: {HKD: 149, USD: 19}}
+};
+const IMG = {iaso: 'img/iaso.webp', ultra: 'img/ultra.webp'};
+
+/* ---------- Copy (\n = line break) ---------- */
+const T = {
+en: {
+ 'a.skip':'Skip to content','nav.about':'ABOUT TRIZE','nav.curation':'GLOBAL CURATION','nav.incubation':'KICKSTARTER & INCUBATION','nav.hub':'HONG KONG HUB','nav.partner':'PARTNER WITH US →','nav.partner2':'PARTNER WITH US','nav.collection':'COLLECTION','nav.system':'THE IASO SYSTEM','nav.science':'SCIENCE & RECOVERY','nav.lab':'TRIZE LAB','nav.compare':'COMPARE THE SYSTEM','nav.how':'IASO IN 30 SECONDS','nav.back':'TRIZE COMPANY','nav.cart':'Cart','nav.menu':'Menu','nav.close':'Close','nav.home':'Trize home','lang.lbl':'Language:','lang.to':'切換至繁體中文',
+ 'b.eyebrow1':'TRIZE COMPANY','b.eyebrow2':'GLOBAL CURATION & BRAND INCUBATOR','b.h1':'EMPOWERING GLOBAL INNOVATION.\nROOTED IN HONG KONG,\nACCELERATING THE FUTURE.','b.lede':"Trize curates the world's most advanced athletic wellness & lifestyle breakthroughs—incubating next-generation brands from global Kickstarter discovery to Asian and international markets from our hub in Hong Kong.",'b.cta1':'EXPLORE OUR PORTFOLIO','b.cta2':'HOW WE INCUBATE →',
+ 'e.h':'THE TRIZE ECOSYSTEM','e.1t':'GLOBAL CURATION','e.1d':'Scouring the world for breakthrough athletic wellness & tech-forward innovations, from lab-tested prototypes to Kickstarter icons.','e.2t':'INCUBATION & CROWDFUNDING','e.2d':'Comprehensive incubation, market entry, global Kickstarter campaign mentorship, and localized brand engineering.','e.3t':'HONG KONG HUB TO THE WORLD','e.3d':'Using Hong Kong as our strategic springboard to scale, launch, and market cutting-edge brands across Asia and global markets.',
+ 'f.title':'FEATURED LAUNCH: IASO','f.tag':'NOW SCALING: Wellscare IASO Wearable Cold Laser','f.go':'ENTER TRIZE × IASO →',
+ 'p.h':'FROM KICKSTARTER TO GLOBAL SCALE','p.note':'Four phases, in order. Durations are typical and depend on the product.','p.doneLabel':'Milestone','p.weeks':'{a}–{b} WEEKS','p.open':'Ongoing',
+ 'pf.h':'PARTNER WITH US','pf.h3':'BRING US\nA PRODUCT.','pf.p':"Tell us what you've built and how far along it is. It takes about two minutes.",
+ 'f.brand':'Brand or product name','f.name':'Your name','f.email':'Email','f.stage':'Stage','f.s1':'Working prototype','f.s2':'Ready to crowdfund','f.s3':'Funded, preparing to ship','f.s4':'Already selling','f.needs':'What do you need?','f.n1':'Kickstarter launch','f.n2':'Hong Kong distribution','f.n3':'Brand and visuals','f.n4':'Athlete and creator partnerships','f.link':'Link to deck or video','f.optional':'(optional)','f.pdpo':"We use these details only to reply about this application, under Hong Kong's Personal Data (Privacy) Ordinance.",'f.offline':"Online submission isn't switched on yet. Copy your application and email it to {email}.",'f.submit':'COPY APPLICATION','f.send':'SEND APPLICATION','f.sending':'SENDING…','f.sent':'Application sent to Trize.','f.sendFail':"Couldn't send. Copy your application and email it to {email}.",'f.copied':'Copied. Paste it into an email to {email}.','f.copyFail':"Copy didn't work in this browser. Select the text below and copy it, then email it to {email}.",'f.req':'Fill in {field}.','f.bad':'Enter an email address like name@brand.com.','f.textLabel':'Your application','f.subject':'Partner application',
+ 'ft.1':'© 2026 TRIZE COMPANY','ft.2':'GLOBAL BRAND INCUBATOR','ft.3':'HONG KONG HUB','ft.4':'KICKSTARTER TO WORLD','ft.intro':'01 / INTRO','ft.journey':'START YOUR JOURNEY ↓','ft.intro2':'WATCH THE INTRO',
+ 'i.kicker':'TRIZE × IASO','i.h1':'THE NEW\nARCHITECTURE\nOF ATHLETIC\nRECOVERY.','i.lede':'Low-level laser therapy,\nminiaturized into a 28g wearable.','i.cta1':'DISCOVER IASO','i.cta2':'WATCH FILM','i.foot':'© 2026 TRIZE COMPANY • IASO IS MADE BY WELLSCARE',
+ 'st.IN_STOCK':'IN STOCK • SHIPS FROM HK IN 24–48H','st.PRE_ORDER':'BATCH 02 PRE-ORDER • EST. SHIP {date}','st.KICKSTARTER':'LIVE ON KICKSTARTER • EARLY BIRD','st.ksMissing':'KICKSTARTER LINK COMING SOON',
+ 'd.h':'THE DEVICES','d.iaso.sub':'WEARABLE COLD LASER','d.iaso.l':'28g Ultra-Lightweight\n650nm + 830nm LLLT','d.ultra.sub':'DEEP TISSUE','d.ultra.l':'Triple Wavelength LLLT\nTargeted Recovery','d.from':'FROM {price}','d.specs':'VIEW SPECS','d.add':'QUICK ADD','d.addPre':'PRE-ORDER','d.addKs':'BACK IT',
+ 's.h':'BIOMODULATION SPECS','s.1s':'FEATHERWEIGHT RECOVERY','s.2s':'DUAL WAVELENGTH LASER','s.3s':'AUTO-OFF SESSION','s.3v':'30 MIN','s.4s':'BIO-ADHESIVE WEAR','s.4v':'ZERO FRICTION',
+ 'z.h':'TARGETED RECOVERY ZONES','z.group':'Body areas','z.front':'Front','z.back':'Back','z.device':'Suggested device','z.session':'Session','z.light':'Light used','z.wear':'How to wear','z.note':'General guidance for training recovery, not medical advice.',
+ 'c.h':'COMPARE THE SYSTEM','c.src':"Specs as published by Wellscare and its retailers. Prices are Trize's Hong Kong retail prices.",'c.price':'Price','c.single':'Single kit','c.double':'Double kit',
+ 'g.title':'SAFETY AND INTENDED USE','g.text':'Wellscare IASO and IASO ULTRA are general athletic wellness and recovery devices utilizing low-level laser therapy (LLLT). They are not intended to diagnose, treat, cure, or prevent any disease or medical condition. Results may vary by individual. Do not direct laser light into eyes. Consult a qualified healthcare professional before use if you are pregnant, have a pacemaker, active malignancy, or underlying medical conditions.',
+ 'q.title':'CHOOSE YOUR KIT','q.open':'CHOOSE YOUR KIT','q.device':'Device','q.kit':'Kit','q.single':'Single','q.double':'Double','q.save':'Save {amount}','q.pads':'Add 40 adhesive pads for {price}','q.padsNote':'Usually {price}. Each pad lasts 1–3 uses.','q.total':'Total','q.add':'ADD & VIEW CART','q.addPre':'PRE-ORDER & VIEW CART',
+ 'k.title':'CART','k.currency':'Currency','k.empty':'Your cart is empty.','k.freeHK':'Add {amount} more for free Hong Kong delivery.','k.freeHKDone':'Hong Kong delivery is free on this order.','k.freeIntl':'Add {amount} more for free international shipping.','k.freeIntlDone':'International shipping is free on this order.','k.upsell':'+ Add 40-pack adhesive pads','k.upsellPrice':'{price} (save {save})','k.add':'+ ADD','k.subtotal':'Subtotal','k.checkout':'PROCEED TO CHECKOUT','k.remove':'Remove','k.dec':'One fewer {name}','k.inc':'One more {name}','k.notLive':"Checkout isn't connected in this preview yet. Your cart stays saved on this device.",'k.preorder':'Pre-order. Ships {date}. Cancel free any time before it ships.','k.added':'Added to cart','k.qty':'Quantity',
+ 'n.IASO-SGL':'IASO, single kit','n.IASO-DBL':'IASO, double kit','n.ULTRA-SGL':'IASO ULTRA, single kit','n.ULTRA-DBL':'IASO ULTRA, double kit','n.PAD-40':'Adhesive pads, 40-pack',
+ 'bar.long':'TRIZE LABS • WELLSCARE IASO • SECURE THE RECOVERY SYSTEM →','bar.short':'IASO • SECURE NOW →','bar.cart':'TRIZE LABS • CART ({n}) • PROCEED TO CHECKOUT →','bar.cartShort':'CART ({n}) • CHECKOUT →','bar.ks':'TRIZE LABS • WELLSCARE IASO • BACK IT ON KICKSTARTER →','bar.ksShort':'IASO • KICKSTARTER →',
+ 'h.title':'IASO IN 30 SECONDS','h.film':'The product film is in production. Here is how a session works.','h.1t':'Charge it','h.1d':'About 45 minutes from empty. A full charge lasts about three light-only sessions.','h.2t':'Put it on','h.2d':'Stick it to clean, dry skin with an adhesive pad, or hold it in place with the elastic strap.','h.3t':'Press once','h.3d':'Pick light only, light with vibration, or light with rhythmic vibration. It stops after 30 minutes.','h.safety':"Never look into the laser or point it at anyone's eyes.",
+ 'title.brand':'Trize Company | Global curation and brand incubator, Hong Kong','title.lab':'Trize × IASO | Wellscare cold-laser wearables'
+},
+zh: {
+ 'a.skip':'跳至主要內容','nav.about':'關於 TRIZE','nav.curation':'全球策展','nav.incubation':'眾籌與孵化','nav.hub':'香港樞紐','nav.partner':'合作申請 →','nav.partner2':'合作申請','nav.collection':'產品系列','nav.system':'IASO 系統','nav.science':'科學與修復','nav.lab':'TRIZE 主站','nav.compare':'規格比較','nav.how':'30 秒認識 IASO','nav.back':'TRIZE 主站','nav.cart':'購物車','nav.menu':'選單','nav.close':'關閉','nav.home':'Trize 主頁','lang.lbl':'語言：','lang.to':'Switch to English',
+ 'b.eyebrow1':'TRIZE COMPANY','b.eyebrow2':'全球策展與品牌孵化','b.h1':'匯聚全球前沿創新。\n立足香港，\n加速未來品牌起飛。','b.lede':'Trize 策展全球領先的運動健康與生活科技突破，由 Kickstarter 全球發掘開始，以香港為樞紐，把新一代品牌孵化並推向亞洲及國際市場。','b.cta1':'探索策展品牌','b.cta2':'了解孵化流程 →',
+ 'e.h':'TRIZE 生態系','e.1t':'全球策展','e.1d':'在全球搜羅運動健康與科技前沿的突破產品，由實驗室驗證原型到 Kickstarter 人氣之作。','e.2t':'孵化與眾籌','e.2d':'全面孵化、市場進入、全球 Kickstarter 眾籌指導，以及在地化品牌建構。','e.3t':'由香港走向世界','e.3d':'以香港為策略跳板，把前沿品牌推向亞洲及全球市場。',
+ 'f.title':'首發旗艦：IASO','f.tag':'現正擴展：Wellscare IASO 穿戴式冷激光','f.go':'進入 TRIZE × IASO →',
+ 'p.h':'由 KICKSTARTER 到全球規模','p.note':'四個階段依次進行。所需時間為一般情況，視乎產品而定。','p.doneLabel':'階段里程碑','p.weeks':'{a}–{b} 星期','p.open':'持續進行',
+ 'pf.h':'合作申請','pf.h3':'帶產品\n來找我們。','pf.p':'告訴我們你的產品及目前進度，約需兩分鐘。',
+ 'f.brand':'品牌或產品名稱','f.name':'你的名字','f.email':'電郵','f.stage':'目前階段','f.s1':'可運作原型','f.s2':'準備眾籌','f.s3':'已完成眾籌，準備出貨','f.s4':'已在銷售','f.needs':'需要哪些支援？','f.n1':'Kickstarter 上線','f.n2':'香港分銷','f.n3':'品牌與視覺','f.n4':'運動員及創作人合作','f.link':'簡報或影片連結','f.optional':'（選填）','f.pdpo':'你的資料只會用作回覆是次申請，並按香港《個人資料（私隱）條例》處理。','f.offline':'網上提交功能尚未啟用。請複製申請內容，電郵至 {email}。','f.submit':'複製申請內容','f.send':'提交申請','f.sending':'提交中…','f.sent':'申請已送交 Trize。','f.sendFail':'未能提交。請複製申請內容，電郵至 {email}。','f.copied':'已複製。請貼上並電郵至 {email}。','f.copyFail':'此瀏覽器未能自動複製。請選取下方文字複製，再電郵至 {email}。','f.req':'請填寫{field}。','f.bad':'請輸入有效電郵，例如 name@brand.com。','f.textLabel':'你的申請內容','f.subject':'合作申請',
+ 'ft.1':'© 2026 TRIZE COMPANY','ft.2':'全球品牌孵化','ft.3':'香港樞紐','ft.4':'由 KICKSTARTER 走向世界','ft.intro':'01 / 簡介','ft.journey':'開始合作 ↓','ft.intro2':'觀看簡介',
+ 'i.kicker':'TRIZE × IASO','i.h1':'重塑運動修復\n的全新結構。','i.lede':'低能量激光技術，\n微縮成僅 28 克的穿戴式裝置。','i.cta1':'探索 IASO','i.cta2':'觀看影片','i.foot':'© 2026 TRIZE COMPANY • IASO 由 WELLSCARE 製造',
+ 'st.IN_STOCK':'現貨 • 香港 24–48 小時內發貨','st.PRE_ORDER':'第二批預購 • 預計 {date} 發貨','st.KICKSTARTER':'KICKSTARTER 進行中 • 早鳥價','st.ksMissing':'KICKSTARTER 連結即將公佈',
+ 'd.h':'產品','d.iaso.sub':'穿戴式冷激光','d.iaso.l':'28 克超輕量\n650nm + 830nm LLLT','d.ultra.sub':'深層組織','d.ultra.l':'三波長 LLLT\n針對性修復','d.from':'{price} 起','d.specs':'查看規格','d.add':'快速加購','d.addPre':'預購','d.addKs':'支持',
+ 's.h':'光生物調節規格','s.1s':'輕盈修復','s.2s':'雙波長激光','s.3s':'自動關機','s.3v':'30 分鐘','s.4s':'親膚黏貼佩戴','s.4v':'零摩擦',
+ 'z.h':'針對性修復部位','z.group':'身體部位','z.front':'正面','z.back':'背面','z.device':'建議裝置','z.session':'使用時間','z.light':'使用光波','z.wear':'佩戴方法','z.note':'此為訓練後修復的一般建議，並非醫療意見。',
+ 'c.h':'規格比較','c.src':'規格資料來自 Wellscare 及其零售商公佈的資料。價錢為 Trize 香港零售價。','c.price':'價錢','c.single':'單機套裝','c.double':'雙機套裝',
+ 'g.title':'安全及使用須知','g.text':'Wellscare IASO 及 IASO ULTRA 為採用低能量冷激光技術（LLLT）之一般運動健康與舒緩修復產品，並非設計用作診斷、治療、治癒或預防任何疾病或醫學症狀，實際體驗因人而異。使用時切勿將激光直射眼睛。如正值懷孕、體內裝有心臟起搏器、患有惡性腫瘤或任何嚴重健康狀況，使用前請先諮詢註冊醫生或專業醫護人員意見。',
+ 'q.title':'選擇你的套裝','q.open':'選擇套裝','q.device':'裝置','q.kit':'套裝','q.single':'單機','q.double':'雙機','q.save':'節省 {amount}','q.pads':'加購 40 片黏貼片，只需 {price}','q.padsNote':'原價 {price}，每片可用 1–3 次。','q.total':'合計','q.add':'加入並查看購物車','q.addPre':'預購並查看購物車',
+ 'k.title':'購物車','k.currency':'貨幣','k.empty':'購物車是空的。','k.freeHK':'再買 {amount} 即享香港免費送貨。','k.freeHKDone':'此訂單享香港免費送貨。','k.freeIntl':'再買 {amount} 即享國際免運費。','k.freeIntlDone':'此訂單享國際免運費。','k.upsell':'+ 加購 40 片黏貼片','k.upsellPrice':'{price}（節省 {save}）','k.add':'+ 加入','k.subtotal':'小計','k.checkout':'前往結帳','k.remove':'移除','k.dec':'減少一件{name}','k.inc':'增加一件{name}','k.notLive':'此預覽版本尚未連接結帳系統，購物車內容會保存在此裝置。','k.preorder':'預購貨品，預計 {date} 發貨，發貨前可隨時免費取消。','k.added':'已加入購物車','k.qty':'數量',
+ 'n.IASO-SGL':'IASO 單機套裝','n.IASO-DBL':'IASO 雙機套裝','n.ULTRA-SGL':'IASO ULTRA 單機套裝','n.ULTRA-DBL':'IASO ULTRA 雙機套裝','n.PAD-40':'黏貼片（40 片裝）',
+ 'bar.long':'TRIZE LABS • WELLSCARE IASO • 立即入手修復系統 →','bar.short':'IASO • 立即入手 →','bar.cart':'TRIZE LABS • 購物車 ({n}) • 前往結帳 →','bar.cartShort':'購物車 ({n}) • 結帳 →','bar.ks':'TRIZE LABS • WELLSCARE IASO • 前往 KICKSTARTER 支持 →','bar.ksShort':'IASO • KICKSTARTER →',
+ 'h.title':'30 秒認識 IASO','h.film':'產品影片製作中。以下是使用方法。','h.1t':'充電','h.1d':'由零充至滿約 45 分鐘，滿電可用約三次純光模式。','h.2t':'佩戴','h.2d':'以黏貼片貼於清潔乾爽的皮膚，或用彈性綁帶固定。','h.3t':'按一下','h.3d':'選擇純光、光加震動，或光加節奏震動模式，30 分鐘後自動停止。','h.safety':'切勿直視激光，亦不要將激光對準任何人的眼睛。',
+ 'title.brand':'Trize Company｜全球策展與品牌孵化・香港','title.lab':'Trize × IASO｜Wellscare 冷激光穿戴裝置'
+}};
+
+const PHASES = [
+ {id:'scout',min:2,max:3,name:{en:'SCOUT',zh:'發掘'},sub:{en:'Global discovery & due diligence',zh:'全球發掘與盡職驗證'},items:{en:['Hands-on hardware test report','Hong Kong & Asia pricing and margin model','Audience validation','Exclusive or regional incubation agreement'],zh:['硬件技術實測報告','香港／亞太定價與毛利模型','目標受眾驗證','獨家或區域孵化協議']},done:{en:'Product assessed, business model locked.',zh:'完成產品評估並鎖定商業模式。'}},
+ {id:'launch-phase',min:6,max:8,name:{en:'LAUNCH',zh:'引爆'},sub:{en:'Kickstarter campaign',zh:'Kickstarter 眾籌引爆'},items:{en:['Brand refresh, editorial photography and film','Pre-launch ads to build a waitlist','Kickstarter page live, 30-day campaign run'],zh:['品牌視覺重塑、迷霧編輯風攝影與形象片','Pre-launch 集客廣告','Kickstarter 專頁上線與 30 天運營']},done:{en:'Funding goal reached, first community in place.',zh:'達成眾籌目標並累積首批種子社群。'}},
+ {id:'localize',min:3,max:4,name:{en:'LOCALIZE',zh:'落地'},sub:{en:'Hong Kong hub & compliance',zh:'香港樞紐落地與合規'},items:{en:['Duty-free Hong Kong warehousing','SF Express and DHL cross-border shipping','Bilingual packaging and compliance review','Trize D2C store goes live'],zh:['香港免稅倉儲','順豐／DHL 跨境物流對接','雙語包裝與香港合規審核','Trize D2C 獨立站上線']},done:{en:'First production run in stock and on sale.',zh:'完成首批量產入倉與全流程開賣。'}},
+ {id:'scale',open:true,dur:{en:'3–12 MONTHS+',zh:'3–12 個月以上'},name:{en:'SCALE',zh:'擴張'},sub:{en:'Asia-Pacific & global channels',zh:'亞太與全球全渠道擴張'},items:{en:['Hong Kong concept stores and sports retail','Athlete and creator partnerships','Cross-border e-commerce: Japan, Korea, Taiwan, Singapore, Europe, US'],zh:['香港高端概念店與運動渠道進駐','運動員／KOL 聯名推廣','日韓台新加坡及歐美跨境電商擴容']},done:{en:'Steady monthly growth and repeat orders in several markets.',zh:'穩定月營收成長與多國市場複購。'}}
+];
+const DEVICES = [{id:'iaso',name:'IASO',from:'IASO-SGL'},{id:'ultra',name:'IASO ULTRA',from:'ULTRA-SGL'}];
+const ZONES = [
+ {id:'shoulder',fig:'front',x:84,y:63,name:{en:'Shoulder & neck',zh:'肩頸'},device:{en:'IASO. For a wider area, IASO ULTRA.',zh:'IASO；範圍較大可選 IASO ULTRA。'},session:{en:'30 min, once or twice a day',zh:'每次 30 分鐘，每日 1–2 次'},light:{en:'650 nm red, 830 nm near-infrared',zh:'650 nm 紅光、830 nm 近紅外光'},wear:{en:'Adhesive pad on the upper trapezius or the shoulder. Nothing pulls when you move.',zh:'以黏貼片貼於上斜方肌或肩膀，活動時不會拉扯。'}},
+ {id:'wrist',fig:'front',x:26,y:146,name:{en:'Wrist & forearm',zh:'手腕及前臂'},device:{en:'IASO',zh:'IASO'},session:{en:'30 min, once or twice a day',zh:'每次 30 分鐘，每日 1–2 次'},light:{en:'650 nm red, 830 nm near-infrared',zh:'650 nm 紅光、830 nm 近紅外光'},wear:{en:'Elastic strap around the wrist or forearm. Useful after grip-heavy training or long days at a keyboard.',zh:'以彈性綁帶環繞手腕或前臂，適合握力訓練或長時間使用鍵盤之後。'}},
+ {id:'knee',fig:'front',x:46,y:214,name:{en:'Knee',zh:'膝蓋'},device:{en:'IASO double kit, one each side, or IASO ULTRA',zh:'IASO 雙機套裝（內外側各一）或 IASO ULTRA'},session:{en:'30 min, once or twice a day',zh:'每次 30 分鐘，每日 1–2 次'},light:{en:'650 and 830 nm; ULTRA adds 905 nm',zh:'650 及 830 nm；ULTRA 另加 905 nm'},wear:{en:'One device on the inner side of the knee and one on the outer side, held with pads or the strap.',zh:'裝置分別置於膝蓋內外兩側，以黏貼片或綁帶固定。'}},
+ {id:'back',fig:'back',x:60,y:130,name:{en:'Lower back',zh:'下背'},device:{en:'IASO ULTRA',zh:'IASO ULTRA'},session:{en:'30 min, up to three times a day',zh:'每次 30 分鐘，每日最多 3 次'},light:{en:'650, 830 and 905 nm laser, 453 nm blue light',zh:'650、830、905 nm 激光及 453 nm 藍光'},wear:{en:'Long hook-and-loop band around the waist. Use the remote to add heat or vibration.',zh:'以長魔術貼腰帶固定，用遙控器加入溫熱或震動。'}},
+ {id:'ankle',fig:'back',x:74,y:264,name:{en:'Ankle & Achilles',zh:'腳踝及跟腱'},device:{en:'IASO',zh:'IASO'},session:{en:'30 min, once or twice a day',zh:'每次 30 分鐘，每日 1–2 次'},light:{en:'650 nm red, 830 nm near-infrared',zh:'650 nm 紅光、830 nm 近紅外光'},wear:{en:'Elastic strap around the ankle, over the Achilles or either side of the joint.',zh:'以彈性綁帶固定於跟腱或腳踝兩側。'}}
+];
+const COMPARE = [
+ [{en:'Best for',zh:'適合'},{en:'Running, cycling, racket sports, golf, desk days',zh:'跑步、單車、球拍運動、高爾夫、辦公日常'},{en:'Marathon and triathlon training, heavy lifting, lower back',zh:'馬拉松及三項鐵人訓練、重量訓練、下背'}],
+ [{en:'Weight',zh:'重量'},'28 g','215 g'],
+ [{en:'Size',zh:'尺寸'},'48 × 48 × 13 mm','144 × 84 × 26 mm'],
+ [{en:'Laser',zh:'激光波長'},'650, 830 nm','650, 830, 905 nm'],
+ [{en:'Other light',zh:'其他光源'},{en:'None',zh:'無'},{en:'453 nm blue LED',zh:'453 nm 藍光 LED'}],
+ [{en:'Laser class',zh:'激光級別'},{en:'3R, max 5 mW',zh:'3R，最高 5 mW'},{en:'3B, max 20 mW',zh:'3B，最高 20 mW'}],
+ [{en:'Modes',zh:'模式'},{en:'Light; light + vibration; light + rhythmic vibration',zh:'純光；光＋震動；光＋節奏震動'},{en:'Light + blue light; add vibration; add heat up to 48 °C',zh:'激光＋藍光；加震動；加最高 48°C 溫熱'}],
+ [{en:'Session',zh:'每次使用'},{en:'30 min, auto-off',zh:'30 分鐘，自動關機'},{en:'30 min (±10%), auto-off',zh:'30 分鐘（±10%），自動關機'}],
+ [{en:'Battery',zh:'電池'},{en:'About 90 min per charge in light-only mode; about 45 min to charge',zh:'純光模式每次充電約用 90 分鐘；充電約 45 分鐘'},{en:'3,000 mAh, about 80 min of use; USB-C 5 V/2 A',zh:'3,000 mAh，可用約 80 分鐘；USB-C 5V/2A 充電'}],
+ [{en:'Attaches with',zh:'固定方式'},{en:'Adhesive pads or elastic strap',zh:'黏貼片或彈性綁帶'},{en:'Wide hook-and-loop bands',zh:'寬幅魔術貼'}],
+ [{en:'Single kit',zh:'單機套裝'},{en:'Device, starter pads, elastic strap, USB cable',zh:'主機、體驗裝黏貼片、彈性綁帶、USB 線'},{en:'Device, 3 bands, wireless remote, USB-C cable',zh:'主機、3 條固定帶、無線遙控器、USB-C 線'}],
+ [{en:'Double kit',zh:'雙機套裝'},{en:'2 devices, 2 boxes of pads, straps, charging accessories',zh:'主機 2 部、黏貼片 2 盒、綁帶、充電配件'},{en:'2 devices, 5 bands, 2 remotes, dual charging dock',zh:'主機 2 部、固定帶 5 條、遙控器 2 個、雙槽充電座'}]
+];
+const KIT_ROWS = {single: 10, double: 11};
+
+/* ---------- State ---------- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('trize.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('trize.' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const prefersZh = () => (navigator.languages || [navigator.language || '']).some(l => /^zh-(hk|tw|mo|hant)/i.test(l));
+const qLang = new URLSearchParams(location.search).get('lang');
+if (qLang === 'zh' || qLang === 'en') store.set('lang', qLang);
+const state = {
+  lang: store.get('lang', prefersZh() ? 'zh' : 'en'),
+  cur: null, curManual: store.get('curManual', false),
+  cart: (store.get('cart', []) || []).filter(i => i && SKU[i.sku] && Number.isInteger(i.qty) && i.qty > 0),
+  zone: 'shoulder', view: 'brand', qb: {dev: 'iaso', kit: 'single', pads: false}
+};
+if (state.lang !== 'en' && state.lang !== 'zh') state.lang = 'en';
+state.cur = state.curManual ? store.get('cur', 'HKD') : (state.lang === 'zh' ? 'HKD' : 'USD');
+if (state.cur !== 'HKD' && state.cur !== 'USD') state.cur = 'HKD';
+
+/* ---------- Helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const br = s => esc(s).split('\n').join('<br>');
+const L = o => typeof o === 'string' ? o : (o[state.lang] ?? o.en);
+const t = (k, v) => { let s = T[state.lang][k] ?? T.en[k] ?? k; if (v) for (const [a, b] of Object.entries(v)) s = s.split('{' + a + '}').join(b); return s; };
+const money = (n, cur = state.cur) => (cur === 'HKD' ? 'HK$' : 'US$') + n.toLocaleString('en-US');
+const hasIaso = () => state.cart.some(i => SKU[i.sku].dev === 'iaso');
+const unit = sku => { const s = SKU[sku]; return (sku === 'PAD-40' && hasIaso()) ? s.addOn[state.cur] : s[state.cur]; };
+const count = () => state.cart.reduce((a, i) => a + i.qty, 0);
+const subtotal = () => state.cart.reduce((a, i) => a + unit(i.sku) * i.qty, 0);
+const skuFor = (dev, kit) => (dev === 'iaso' ? 'IASO' : 'ULTRA') + (kit === 'double' ? '-DBL' : '-SGL');
+const save = () => store.set('cart', state.cart);
+const dots = s => br(s).replace(/ • /g, ' <i>•</i> ');
+const setU = () => document.documentElement.style.setProperty('--u', (Math.min(document.documentElement.clientWidth, 1752) / 1752) + 'px');
+setU(); window.addEventListener('resize', setU);
+
+/* ---------- Language ---------- */
+let cjkLoaded = false;
+function loadCJK() {
+  if (cjkLoaded) return; cjkLoaded = true;
+  const l = document.createElement('link'); l.rel = 'stylesheet';
+  l.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600&display=swap';
+  document.head.appendChild(l);
+}
+function applyLang() {
+  document.documentElement.lang = state.lang === 'zh' ? 'zh-HK' : 'en';
+  if (state.lang === 'zh') loadCJK();
+  $$('[data-t]').forEach(el => { const s = t(el.dataset.t); if (s.includes('\n')) el.innerHTML = br(s); else el.textContent = s; });
+  $$('[data-ta]').forEach(el => el.dataset.ta.split(';').forEach(p => { const [a, k] = p.split(':'); el.setAttribute(a, t(k)); }));
+  $$('#langBtn [data-l]').forEach(s => { s.classList.toggle('off', s.dataset.l !== state.lang); s.style.fontWeight = s.dataset.l === state.lang ? '700' : '500'; });
+  $('#langLbl').textContent = t('lang.lbl');
+  $('#langBtn').setAttribute('aria-label', (state.view === 'brand' && innerWidth >= 1280 ? t('lang.lbl') + ' ' : '') + 'EN / 繁. ' + t('lang.to'));
+  $('#logoLink').setAttribute('aria-label', t('nav.home'));
+  const intro = state.lang === 'zh' ? 'intro-zh.html' : 'intro.html';
+  $('#introLink').href = intro; $('#introLink2').href = intro;
+  document.title = t(state.view === 'lab' ? 'title.lab' : 'title.brand');
+  renderAll();
+}
+
+/* ---------- Renderers ---------- */
+const NAV = {
+  brand: [['ecosystem','nav.about'],['launch','nav.curation'],['process','nav.incubation'],['localize','nav.hub']],
+  lab: [['devices','nav.collection'],['specs','nav.system'],['zones','nav.science'],['','nav.lab']]
+};
+const MENU = {
+  brand: [['ecosystem','nav.about'],['launch','nav.curation'],['process','nav.incubation'],['localize','nav.hub'],['partner','nav.partner2'],['iaso','nav.system']],
+  lab: [['devices','nav.collection'],['specs','nav.system'],['zones','nav.science'],['compare','nav.compare'],['#how','nav.how'],['','nav.lab'],['partner','nav.partner2']]
+};
+function renderNav() {
+  const v = state.view;
+  $('#navlinks').innerHTML = NAV[v].map(([id, k]) => `<li><a href="#${id}">${esc(t(k))}</a></li>`).join('');
+  $('#menuPanel').innerHTML = MENU[v].map(([id, k]) => id === '#how' ? `<button type="button" data-how>${esc(t(k))}</button>` : `<a href="#${id}">${esc(t(k))}</a>`).join('');
+  $('#navPartner').hidden = v !== 'brand'; $('#navDivider').hidden = v !== 'brand';
+  $('#langLbl').hidden = v !== 'brand';
+  const n = count();
+  $('#cartCount').textContent = `(${n})`;
+  $('#cartBtn').hidden = CONFIG.salesMode === 'KICKSTARTER' || (v === 'brand' && n === 0);
+}
+function renderProcess() {
+  $('#phases').innerHTML = PHASES.map((p, i) => {
+    const dur = p.open ? L(p.dur) : t('p.weeks', {a: p.min, b: p.max});
+    const viz = p.open ? `<div class="runoff" role="img" aria-label="${esc(dur)}"></div>`
+      : `<div class="ticks" role="img" aria-label="${esc(dur)}">${'<span class="tick"></span>'.repeat(p.min)}${'<span class="tick range"></span>'.repeat(p.max - p.min)}</div>`;
+    return `<li class="gcard phase" id="${p.id}"><span class="num" aria-hidden="true">0${i + 1}</span><h3>${esc(L(p.name))}</h3><p class="sub">${esc(L(p.sub))}</p><p class="dur">${esc(dur)}</p>${viz}<ul>${L(p.items).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="done"><b>${esc(t('p.doneLabel'))}</b>${esc(L(p.done))}</p></li>`;
+  }).join('');
+}
+const addLabel = () => CONFIG.salesMode === 'PRE_ORDER' ? t('d.addPre') : CONFIG.salesMode === 'KICKSTARTER' ? t('d.addKs') : t('d.add');
+function renderDevices() {
+  $('#devgrid').innerHTML = DEVICES.map(d => `<article class="gcard dcard" aria-labelledby="dev-${d.id}">
+    <img src="${IMG[d.id]}" width="660" height="308" alt="${esc(d.name)}">
+    <div class="txt"><h3 id="dev-${d.id}">${esc(d.name)}</h3><p class="sub">${esc(t('d.' + d.id + '.sub'))}</p><p class="l">${br(t('d.' + d.id + '.l'))}</p></div>
+    <div class="buy"><p class="price">${esc(t('d.from', {price: money(SKU[d.from][state.cur])}))}</p>
+      <div class="acts"><a class="pill sm ghost" href="#compare">${esc(t('d.specs'))}</a><button class="pill sm" type="button" data-kit="${d.id}" ${CONFIG.salesMode === 'KICKSTARTER' && !CONFIG.kickstarterUrl ? 'disabled' : ''}>${esc(addLabel())}</button></div></div>
+  </article>`).join('');
+}
+function figure(kind) {
+  const spine = kind === 'back' ? '<path class="sp" d="M60 66 V150"/>' : '';
+  return `<svg viewBox="0 0 120 300" aria-hidden="true"><circle class="fb" cx="60" cy="27" r="14"/><path class="nk" d="M60 38 V56"/><path class="fb" d="M36 61 C46 54 74 54 84 61 L80 124 C79 140 80 150 82 160 L38 160 C40 150 41 140 40 124 Z"/><path class="lb" d="M39 66 L30 116 L25 170"/><path class="lb" d="M81 66 L90 116 L95 170"/><path class="lb" d="M50 158 L47 214 L46 276 L42 284"/><path class="lb" d="M70 158 L73 214 L74 276 L78 284"/>${spine}</svg>`;
+}
+function renderZones() {
+  const z = ZONES.find(z => z.id === state.zone) || ZONES[0];
+  $('#figs').innerHTML = ['front', 'back'].map(f => `<div class="fig"><div class="box">${figure(f)}${ZONES.filter(q => q.fig === f).map(q => `<button class="hot" type="button" data-zone="${q.id}" aria-pressed="${q.id === z.id}" aria-label="${esc(L(q.name))}" style="left:${(q.x / 120 * 100).toFixed(2)}%;top:${(q.y / 300 * 100).toFixed(2)}%"></button>`).join('')}</div><span>${esc(t('z.' + f))}</span></div>`).join('');
+  $('#ztabs').innerHTML = ZONES.map(q => `<button class="ztab" type="button" data-zone="${q.id}" aria-pressed="${q.id === z.id}">${esc(L(q.name))}</button>`).join('');
+  $('#zdetail').innerHTML = `<h3>${esc(L(z.name))}</h3><dl><dt>${esc(t('z.device'))}</dt><dd>${esc(L(z.device))}</dd><dt>${esc(t('z.session'))}</dt><dd>${esc(L(z.session))}</dd><dt>${esc(t('z.light'))}</dt><dd>${esc(L(z.light))}</dd><dt>${esc(t('z.wear'))}</dt><dd>${esc(L(z.wear))}</dd></dl><p class="zp">${esc(t('z.note'))}</p>`;
+}
+function renderCompare() {
+  const priceCell = dev => `${esc(t('c.single'))}: ${esc(money(SKU[skuFor(dev, 'single')][state.cur]))}<br>${esc(t('c.double'))}: ${esc(money(SKU[skuFor(dev, 'double')][state.cur]))}`;
+  $('#cmpTable').innerHTML = `<table><thead><tr><td></td><th scope="col">IASO</th><th scope="col">IASO ULTRA</th></tr></thead><tbody>${COMPARE.map(([l, a, b]) => `<tr><th scope="row">${esc(L(l))}</th><td>${esc(L(a))}</td><td>${esc(L(b))}</td></tr>`).join('')}<tr><th scope="row">${esc(t('c.price'))}</th><td>${priceCell('iaso')}</td><td>${priceCell('ultra')}</td></tr></tbody></table>`;
+}
+function renderStatus() {
+  const m = CONFIG.salesMode;
+  let s = t('st.' + m, {date: L(CONFIG.preorderShip)});
+  if (m === 'KICKSTARTER' && !CONFIG.kickstarterUrl) s = t('st.ksMissing');
+  $('#statusText').textContent = s;
+  $('#statusLed').classList.toggle('off', m === 'KICKSTARTER' && !CONFIG.kickstarterUrl);
+}
+function renderQuick() {
+  const q = state.qb, pre = CONFIG.salesMode === 'PRE_ORDER';
+  const sku = skuFor(q.dev, q.kit), padOn = q.dev === 'iaso' && q.pads;
+  const total = SKU[sku][state.cur] + (padOn ? SKU['PAD-40'].addOn[state.cur] : 0);
+  const devOpt = d => `<label class="opt"><input type="radio" name="qdev" value="${d.id}" ${q.dev === d.id ? 'checked' : ''}><img src="${IMG[d.id]}" alt="" width="68" height="44"><span class="t"><b>${esc(d.name)}</b><small>${esc(t('d.from', {price: money(SKU[d.from][state.cur])}))}</small></span></label>`;
+  const kitOpt = k => { const s = skuFor(q.dev, k), single = SKU[skuFor(q.dev, 'single')][state.cur]; const saving = k === 'double' ? single * 2 - SKU[s][state.cur] : 0;
+    return `<label class="opt"><input type="radio" name="qkit" value="${k}" ${q.kit === k ? 'checked' : ''}><span class="t"><b>${esc(t('q.' + k))}</b><small>${esc(L(COMPARE[KIT_ROWS[k]][q.dev === 'iaso' ? 1 : 2]))}${saving ? '. ' + esc(t('q.save', {amount: money(saving)})) : ''}</small></span><span class="p">${esc(money(SKU[s][state.cur]))}</span></label>`; };
+  $('#quickBody').innerHTML = `<div style="display:grid;gap:22px">
+    <fieldset class="opts"><legend>${esc(t('q.device'))}</legend>${DEVICES.map(devOpt).join('')}</fieldset>
+    <fieldset class="opts"><legend>${esc(t('q.kit'))}</legend>${kitOpt('single')}${kitOpt('double')}</fieldset>
+    ${q.dev === 'iaso' ? `<label class="addon"><input type="checkbox" id="qpads" ${q.pads ? 'checked' : ''}><span>${esc(t('q.pads', {price: money(SKU['PAD-40'].addOn[state.cur])}))}<small>${esc(t('q.padsNote', {price: money(SKU['PAD-40'][state.cur])}))}</small></span></label>` : ''}
+    <div class="total"><span>${esc(t('q.total'))}</span><b>${esc(money(total))}</b></div>
+    <button class="pill wide" type="button" id="qadd">${esc(pre ? t('q.addPre') : t('q.add'))}</button></div>`;
+}
+function renderCart() {
+  $$('#drawer [data-cur]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cur === state.cur)));
+  const body = $('#cartBody');
+  if (!state.cart.length) { body.innerHTML = `<div class="empty"><p>${esc(t('k.empty'))}</p><button class="pill" type="button" data-kit>${esc(t('q.open'))}</button></div>`; return; }
+  const sub = subtotal(), th = CONFIG.freeShip[state.cur], left = Math.max(0, th - sub), hk = state.cur === 'HKD';
+  const shipMsg = left > 0 ? t(hk ? 'k.freeHK' : 'k.freeIntl', {amount: money(left)}) : t(hk ? 'k.freeHKDone' : 'k.freeIntlDone');
+  const pct = Math.min(100, Math.round(sub / th * 100));
+  const items = state.cart.map(i => { const s = SKU[i.sku], name = t('n.' + i.sku);
+    const pic = s.dev ? `<img src="${IMG[s.dev]}" alt="" width="68" height="46">` : `<span class="ph" aria-hidden="true">40×</span>`;
+    return `<li class="item">${pic}<b>${esc(name)}</b><span class="amt">${esc(money(unit(i.sku) * i.qty))}</span><div class="qty"><button type="button" data-dec="${i.sku}" aria-label="${esc(t('k.dec', {name}))}">−</button><output aria-label="${esc(t('k.qty'))}">${i.qty}</output><button type="button" data-inc="${i.sku}" aria-label="${esc(t('k.inc', {name}))}">+</button><button class="link" type="button" data-rm="${i.sku}">${esc(t('k.remove'))}</button></div></li>`; }).join('');
+  const pad = SKU['PAD-40'];
+  const upsell = hasIaso() && !state.cart.some(i => i.sku === 'PAD-40') ? `<div class="upsell"><p>${esc(t('k.upsell'))}<small>${esc(t('k.upsellPrice', {price: money(pad.addOn[state.cur]), save: money(pad[state.cur] - pad.addOn[state.cur])}))}</small></p><button class="pill sm" type="button" data-add="PAD-40">${esc(t('k.add'))}</button></div>` : '';
+  body.innerHTML = `<div class="ship"><p>${esc(shipMsg)}</p><div class="meter" role="progressbar" aria-label="${esc(shipMsg)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div></div><ul class="items">${items}</ul>${upsell}${CONFIG.salesMode === 'PRE_ORDER' ? `<p class="note">${esc(t('k.preorder', {date: L(CONFIG.preorderShip)}))}</p>` : ''}<div class="sub"><span>${esc(t('k.subtotal'))}</span><b>${esc(money(sub))}</b></div><button class="pill wide" type="button" id="checkout">${esc(t('k.checkout'))}</button><p class="note" id="checkoutMsg" role="status"></p>`;
+}
+function renderBar() {
+  const bar = $('#pbar'), n = count(), ks = CONFIG.salesMode === 'KICKSTARTER';
+  bar.hidden = state.view !== 'lab' || (ks && !CONFIG.kickstarterUrl);
+  $('#pbarLong').innerHTML = dots(n && !ks ? t('bar.cart', {n}) : t(ks ? 'bar.ks' : 'bar.long'));
+  $('#pbarShort').innerHTML = dots(n && !ks ? t('bar.cartShort', {n}) : t(ks ? 'bar.ksShort' : 'bar.short'));
+}
+function renderPartner() {
+  const live = !!CONFIG.partnerEndpoint;
+  $('#pfOffline').textContent = live ? '' : t('f.offline', {email: CONFIG.partnerEmail});
+  $('#pfOffline').hidden = live;
+  $('#pfSubmit').textContent = live ? t('f.send') : t('f.submit');
+}
+function renderAll() { renderNav(); renderProcess(); renderDevices(); renderZones(); renderCompare(); renderStatus(); renderCart(); renderBar(); renderPartner(); if ($('#quick').open) renderQuick(); }
+
+/* ---------- Cart ---------- */
+let toastTimer;
+function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('on'), 2200); }
+function refresh() { save(); renderNav(); renderCart(); renderBar(); }
+function add(sku, qty = 1) { const it = state.cart.find(i => i.sku === sku); if (it) it.qty = Math.min(20, it.qty + qty); else state.cart.push({sku, qty}); refresh(); }
+function setQty(sku, d) { const it = state.cart.find(i => i.sku === sku); if (!it) return; it.qty = Math.min(20, it.qty + d); if (it.qty <= 0) state.cart = state.cart.filter(i => i !== it); refresh(); }
+
+/* ---------- Dialogs ---------- */
+const opener = new Map();
+function openDlg(id, from) {
+  const d = document.getElementById(id); if (d.open) return;
+  opener.set(id, from || document.activeElement); closeMenu();
+  try { d.showModal(); } catch (e) { d.setAttribute('open', ''); }
+  const f = d.querySelector('[data-close]'); if (f) f.focus();
+}
+function closeDlg(id) { const d = document.getElementById(id); if (d.open) d.close(); }
+$$('dialog').forEach(d => {
+  d.addEventListener('close', () => { const o = opener.get(d.id); if (o && o.isConnected && o.offsetParent !== null) o.focus(); });
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+});
+function openKit(dev, from) {
+  if (CONFIG.salesMode === 'KICKSTARTER') { if (CONFIG.kickstarterUrl) { const u = new URL(CONFIG.kickstarterUrl); u.searchParams.set('utm_source', 'trize'); u.searchParams.set('utm_medium', 'site'); u.searchParams.set('utm_campaign', 'iaso'); const a = document.createElement('a'); a.href = u.href; a.target = '_blank'; a.rel = 'noopener'; a.click(); } return; }
+  if (dev === 'iaso' || dev === 'ultra') { state.qb.dev = dev; state.qb.kit = 'single'; state.qb.pads = false; }
+  closeDlg('how'); closeDlg('drawer'); renderQuick(); openDlg('quick', from);
+}
+
+/* ---------- Menu ---------- */
+const menuOpen = () => !$('#menuPanel').hidden;
+function closeMenu() { $('#menuPanel').hidden = true; $('#menuBtn').setAttribute('aria-expanded', 'false'); }
+$('#menuBtn').addEventListener('click', () => { const o = !menuOpen(); $('#menuPanel').hidden = !o; $('#menuBtn').setAttribute('aria-expanded', String(o)); if (o) { const f = $('#menuPanel a, #menuPanel button'); if (f) f.focus(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuOpen()) { closeMenu(); $('#menuBtn').focus(); } });
+document.addEventListener('click', e => { if (menuOpen() && !e.target.closest('.bar')) closeMenu(); });
+
+/* ---------- Routing (#iaso etc. open the dark product page) ---------- */
+const LAB_IDS = new Set(['iaso', 'devices', 'specs', 'zones', 'compare']);
+let heroObs;
+function observeHero() {
+  if (heroObs) heroObs.disconnect();
+  const bar = $('#pbar');
+  if (state.view !== 'lab' || !('IntersectionObserver' in window)) { bar.classList.toggle('off', state.view !== 'lab'); return; }
+  heroObs = new IntersectionObserver(([e]) => bar.classList.toggle('off', e.isIntersecting), {rootMargin: '-55% 0px 0px 0px'});
+  heroObs.observe($('#iaso'));
+}
+function setView(v, animate) {
+  if (state.view === v) return false;
+  state.view = v; document.body.dataset.view = v;
+  document.querySelector('meta[name=theme-color]').content = v === 'lab' ? '#1E2328' : '#E9ECEF';
+  const show = v === 'lab' ? $('#viewLab') : $('#viewBrand'), hide = v === 'lab' ? $('#viewBrand') : $('#viewLab');
+  hide.hidden = true; show.hidden = false;
+  if (animate) { show.classList.remove('enter'); void show.offsetWidth; show.classList.add('enter'); }
+  document.title = t(v === 'lab' ? 'title.lab' : 'title.brand');
+  renderNav(); renderBar(); observeHero();
+  return true;
+}
+function route(animate = true) {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const changed = setView(LAB_IDS.has(id) ? 'lab' : 'brand', animate);
+  closeMenu();
+  const el = id && id !== 'iaso' ? document.getElementById(id) : null;
+  if (el && !el.closest('[hidden]')) el.scrollIntoView({block: 'start'});
+  else if (changed || !id || id === 'iaso') window.scrollTo(0, 0);
+  $$('#navlinks a').forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + id && id !== '')));
+}
+window.addEventListener('hashchange', () => route(true));
+
+/* ---------- Partner form ---------- */
+function formText(f) {
+  const v = n => f.elements[n].value.trim();
+  const needs = $$('input[name=needs]:checked', f).map(c => c.nextElementSibling.textContent);
+  return [`${t('f.subject')}: ${v('brand')}`, '', `${t('f.brand')}: ${v('brand')}`, `${t('f.name')}: ${v('name')}`, `${t('f.email')}: ${v('email')}`, `${t('f.stage')}: ${f.elements.stage.selectedOptions[0].textContent}`, `${t('f.needs')} ${needs.join(', ') || '-'}`, `${t('f.link')}: ${v('link') || '-'}`].join('\n');
+}
+$('#pform').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.currentTarget; let firstBad = null;
+  for (const [id, k] of [['pfBrand', 'f.brand'], ['pfName', 'f.name'], ['pfEmail', 'f.email']]) {
+    const el = document.getElementById(id), err = document.getElementById(id + 'Err'), val = el.value.trim();
+    let msg = '';
+    if (!val) msg = t('f.req', {field: t(k)});
+    else if (id === 'pfEmail' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val)) msg = t('f.bad');
+    err.textContent = msg; el.setAttribute('aria-invalid', String(!!msg));
+    if (msg && !firstBad) firstBad = el;
+  }
+  if (firstBad) { firstBad.focus(); return; }
+  const text = formText(f), res = $('#pfResult'), msg = $('#pfResultMsg'), ta = $('#pfText');
+  res.hidden = false; ta.value = text;
+  if (CONFIG.partnerEndpoint) {
+    const btn = $('#pfSubmit'); btn.disabled = true; btn.textContent = t('f.sending');
+    try { const r = await fetch(CONFIG.partnerEndpoint, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(Object.fromEntries(new FormData(f)))}); if (!r.ok) throw new Error(r.status); msg.textContent = t('f.sent'); ta.hidden = true; }
+    catch (err) { msg.textContent = t('f.sendFail', {email: CONFIG.partnerEmail}); ta.hidden = false; }
+    btn.disabled = false; btn.textContent = t('f.send'); return;
+  }
+  try { await navigator.clipboard.writeText(text); msg.textContent = t('f.copied', {email: CONFIG.partnerEmail}); }
+  catch (err) { msg.textContent = t('f.copyFail', {email: CONFIG.partnerEmail}); ta.focus(); ta.select(); }
+});
+$$('#pform input').forEach(el => el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') { el.setAttribute('aria-invalid', 'false'); const er = document.getElementById(el.id + 'Err'); if (er) er.textContent = ''; } }));
+
+/* ---------- Global events ---------- */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (a) {
+    const h = a.getAttribute('href');
+    if (h === '#' || h === '#' + decodeURIComponent(location.hash.slice(1))) {
+      e.preventDefault();
+      if (h === '#') { if (location.hash) location.hash = ''; else { closeMenu(); window.scrollTo(0, 0); } }
+      else route(false);
+    }
+    return;
+  }
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.hasAttribute('data-close')) { b.closest('dialog').close(); return; }
+  if (b.hasAttribute('data-kit')) { openKit(b.dataset.kit, b); return; }
+  if (b.hasAttribute('data-how')) { closeMenu(); openDlg('how', $('#menuBtn')); return; }
+  if (b.dataset.zone) { state.zone = b.dataset.zone; const was = b.dataset.zone, cls = b.classList[0]; renderZones(); const again = $(`.${cls}[data-zone="${was}"]`); if (again) again.focus(); return; }
+  if (b.dataset.cur) { state.cur = b.dataset.cur; state.curManual = true; store.set('cur', state.cur); store.set('curManual', true); renderAll(); return; }
+  if (b.dataset.inc) { setQty(b.dataset.inc, 1); const n = $(`[data-inc="${b.dataset.inc}"]`); if (n) n.focus(); return; }
+  if (b.dataset.dec) { const sku = b.dataset.dec; setQty(sku, -1); ($(`[data-dec="${sku}"]`) || $('#drawer [data-close]')).focus(); return; }
+  if (b.dataset.rm) { state.cart = state.cart.filter(i => i.sku !== b.dataset.rm); refresh(); $('#drawer [data-close]').focus(); return; }
+  if (b.dataset.add) { const sku = b.dataset.add; add(sku); toast(t('k.added')); ($(`[data-inc="${sku}"]`) || $('#drawer [data-close]')).focus(); return; }
+  if (b.id === 'qadd') { const q = state.qb; add(skuFor(q.dev, q.kit)); if (q.dev === 'iaso' && q.pads) add('PAD-40'); const from = opener.get('quick'); closeDlg('quick'); state.qb.pads = false; toast(t('k.added')); openDlg('drawer', from); return; }
+  if (b.id === 'checkout') { $('#checkoutMsg').textContent = t('k.notLive'); return; }
+  if (b.id === 'cartBtn') { renderCart(); openDlg('drawer', b); return; }
+  if (b.id === 'pbar') { if (CONFIG.salesMode === 'KICKSTARTER') openKit(null, b); else if (count()) { renderCart(); openDlg('drawer', b); } else openKit(null, b); return; }
+  if (b.id === 'howBtn') { openDlg('how', b); return; }
+  if (b.id === 'langBtn') { state.lang = state.lang === 'en' ? 'zh' : 'en'; store.set('lang', state.lang); if (!state.curManual) state.cur = state.lang === 'zh' ? 'HKD' : 'USD'; applyLang(); return; }
+});
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.name === 'qdev') { state.qb.dev = el.value; if (el.value !== 'iaso') state.qb.pads = false; renderQuick(); $(`#quick input[name=qdev][value="${el.value}"]`).focus(); }
+  else if (el.name === 'qkit') { state.qb.kit = el.value; renderQuick(); $(`#quick input[name=qkit][value="${el.value}"]`).focus(); }
+  else if (el.id === 'qpads') { state.qb.pads = el.checked; renderQuick(); $('#qpads').focus(); }
+});
+$('#skipLink').addEventListener('click', e => { e.preventDefault(); const m = $('#main'); m.focus(); m.scrollIntoView(); });
+
+/* ---------- Boot ---------- */
+if (qLang) { const u = new URL(location.href); u.searchParams.delete('lang'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
+const startId = decodeURIComponent(location.hash.slice(1));
+if (LAB_IDS.has(startId)) setView('lab', false);
+applyLang();
+route(false);
+observeHero();
+}
+</script>
+</body>
+</html>

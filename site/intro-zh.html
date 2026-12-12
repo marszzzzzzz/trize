@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<!--
+  Trize｜由 Kickstarter 到亞洲貨架  /intro.html
+  Built by the globe-story-intro skill (scripts/build_intro.py) from a config file. Edit the config and rebuild;
+  hand edits here are lost on the next build.
+
+  How it is reached (opt-in): the site's front page sends /?intro=1 here; a plain / is unchanged; /intro.html opens
+  directly. Every link out of this page goes to the app WITHOUT the intro parameter, so the redirect cannot loop.
+  Stack: Three.js 0.169.0 (import map), GSAP 3.12.5 + ScrollTrigger, Lenis 1.1.13, pinned.
+  ?debug sets window.__intro = { progress, chapter, chapters, goto(i), globeRect(), fps }.
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trize｜由 Kickstarter 到亞洲貨架</title>
+<meta name="description" content="Trize 及早發掘運動健康硬件，主理 Kickstarter 上線，再以香港為基地推出市場。">
+<meta name="theme-color" content="#1E2328">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 64 64&#x27;%3E%3Crect width=&#x27;64&#x27; height=&#x27;64&#x27; rx=&#x27;12&#x27; fill=&#x27;%2314171A&#x27;/%3E%3Ctext x=&#x27;32&#x27; y=&#x27;45&#x27; font-family=&#x27;Georgia%2Cserif&#x27; font-size=&#x27;38&#x27; text-anchor=&#x27;middle&#x27; fill=&#x27;%23D5DAE0&#x27;%3Et%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="fonts-zh.css" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js" } }</script>
+<style>
+:root{
+  --ink:#1E2328;
+  --ink2:#2A3036;
+  --panel:#14171A;
+  --line-dark:#2F343A;
+  --paper:#E8EBEE;
+  --line:#C9CED4;
+  --accent:#D5DAE0;
+  --accent-text:#4A535C;
+  --accent-light:#AEB6BF;
+  --highlight:#F2F4F6;
+  --stone:#4A535C;
+  --stone-light:#8D96A0;
+  --mist:#AEB6BF;
+  --warn:#FF8A7A;
+  --accent-hover:#DADEE4;
+  --accent-line:rgba(174,182,191,0.55);
+  --accent-wash:rgba(213,218,224,0.16);
+  --label-bg:rgba(30,35,40,0.82);
+  --glow:#2E3237;
+  --shade-90:rgba(18,21,24,0.9);
+  --highlight-18:rgba(242,244,246,0.18);
+  --highlight-20:rgba(242,244,246,0.2);
+  --ink-55:rgba(30,35,40,0.55);
+  --ink-60:rgba(30,35,40,0.6);
+  --ink-78:rgba(30,35,40,0.78);
+  --ink-85:rgba(30,35,40,0.85);
+  --ink-86:rgba(30,35,40,0.86);
+  --ink-90:rgba(30,35,40,0.9);
+  --ink-94:rgba(30,35,40,0.94);
+  --sans:"Inter Tight","Noto Sans TC","Noto Sans CJK HK","PingFang HK","Microsoft JhengHei",sans-serif;
+  --latin:"Noto Serif Display","Noto Serif TC","Noto Serif CJK TC",Georgia,serif;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;background:var(--ink)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;font:16px/1.6 var(--sans);color:var(--paper);background:radial-gradient(80% 60% at 78% 38%,var(--glow) 0%,transparent 70%),var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent-light);outline-offset:3px}
+.num{font-family:var(--latin);font-variant-numeric:lining-nums tabular-nums}
+h1,h2,h3{margin:0;font-weight:500;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:3px;font-size:16px;font-weight:500;text-decoration:none;white-space:nowrap;transition:background-color .2s,box-shadow .2s}
+.btn-main{background:var(--accent);color:var(--ink)}
+.btn-main:hover{background:var(--accent-hover)}
+.btn-line{color:var(--highlight);box-shadow:inset 0 0 0 1px var(--accent-line)}
+.btn-line:hover{box-shadow:inset 0 0 0 1px var(--accent-light);background:var(--accent-wash)}
+
+/* ---- stage: the globe canvas sits behind everything ---- */
+#gl{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;display:block;z-index:0;pointer-events:none}
+.no-gl #gl{display:none}
+.no-gl body{background:radial-gradient(80% 60% at 70% 40%,var(--glow) 0%,transparent 70%),var(--ink)}
+.labels{position:fixed;inset:0;z-index:1;pointer-events:none}
+.mk{position:absolute;left:0;top:0;transform:translate(-50%,-140%);white-space:nowrap;font-size:12.5px;line-height:1.3;color:var(--highlight);background:var(--label-bg);border:1px solid var(--accent-line);border-radius:2px;padding:3px 8px;opacity:0;will-change:transform,opacity}
+.mk.hub{font-size:13.5px;color:var(--ink);background:var(--accent-light);border-color:var(--accent-light)}
+
+/* ---- loader ---- */
+.loader{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--ink);transition:opacity .7s ease,visibility .7s}
+.loader.out{opacity:0;visibility:hidden}
+.loader .wm{font-family:var(--latin);font-weight:300;font-size:30px;letter-spacing:.5em;margin-right:-.5em;color:var(--accent-light)}
+.loader .bar{width:120px;height:1px;background:var(--line-dark);overflow:hidden}
+.loader .bar i{display:block;height:100%;width:40%;background:var(--accent-light);animation:load 1.1s ease-in-out infinite}
+.loader p{margin:0;font-size:13px;color:var(--stone-light)}
+@keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+
+/* ---- nav ---- */
+.nav{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;gap:24px;padding:calc(16px + env(safe-area-inset-top)) var(--pad) 16px;background:linear-gradient(to bottom,var(--ink-85),transparent);transition:background-color .3s}
+.nav.solid{background:var(--ink)}
+.nav.solid .chapters{visibility:hidden}
+.brand{display:flex;align-items:baseline;gap:12px;text-decoration:none;white-space:nowrap;flex:none}
+.brand .wm{font-family:var(--latin);font-weight:300;font-size:22px;letter-spacing:.42em;margin-right:-.42em;color:var(--accent-light)}
+.brand .zh{font-size:13px;letter-spacing:.28em;color:var(--mist)}
+.chapters{flex:1;display:flex;justify-content:center;gap:6px}
+.chapters button{border:0;background:none;padding:10px 4px;cursor:pointer;color:var(--stone-light);font:inherit;font-size:12.5px;display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:64px}
+.chapters button i{display:block;height:2px;background:var(--highlight-18);overflow:hidden}
+.chapters button i b{display:block;height:100%;background:var(--accent-light);transform-origin:left;transform:scaleX(0)}
+.chapters button.on{color:var(--highlight)}
+.skip{flex:none;min-height:42px;padding:0 18px;font-size:14.5px}
+
+/* ---- chapters: fixed overlays over the canvas ---- */
+.track{position:relative;height:500vh;z-index:0}
+.chap{position:fixed;inset:0;z-index:2;display:flex;align-items:center;justify-content:flex-start;padding:96px var(--pad) 64px;pointer-events:none;visibility:hidden}
+.chap-in{max-width:520px;pointer-events:auto;position:relative}
+.chap::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to right,var(--ink-86) 0%,var(--ink-60) 34%,transparent 58%);pointer-events:none}
+.chap-last::before{display:none}
+#c0{visibility:visible}
+.status{display:inline-flex;align-items:center;gap:10px;margin:0 0 24px;font-size:14px;color:var(--mist)}
+.status[hidden]{display:none}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-wash);flex:none}
+.status.shut i{background:var(--stone-light);box-shadow:none}
+.chap h1{font-size:clamp(44px,6.4vw,84px);line-height:1.12;letter-spacing:.02em}
+.chap h2{font-size:clamp(36px,4.6vw,62px);line-height:1.16;letter-spacing:.02em}
+.chap .ch-n{display:block;font-family:var(--latin);font-weight:300;font-size:15px;letter-spacing:.2em;color:var(--accent-light);margin-bottom:18px}
+.chap p{margin:22px 0 0;font-size:18px;line-height:1.8;color:var(--mist);max-width:28em}
+.hint{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:2;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12.5px;color:var(--stone-light);pointer-events:none}
+.hint i{width:1px;height:36px;background:linear-gradient(var(--accent-light),transparent);animation:drip 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+/* facts are information, not buttons: no box, a small mark before each */
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:22px 0 0;padding:0;list-style:none}
+.facts li{font-size:14.5px;color:var(--highlight);display:flex;align-items:center;gap:8px}
+.facts li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent-light);flex:none}
+.chap-last p.brief{display:none}
+
+/* last chapter: the offer */
+.chap-last{justify-content:center}
+.chap-last .chap-in{max-width:1120px;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;background:linear-gradient(to right,var(--ink-90),var(--ink-55));border:1px solid var(--line-dark);border-radius:4px;padding:44px}
+.chap-last .chap-in.no-tiles{grid-template-columns:minmax(0,1fr);max-width:640px}
+.cd{margin-top:28px;padding-top:20px;border-top:1px solid var(--line-dark)}
+.cd[hidden]{display:none}
+.cd-l{display:block;font-size:13.5px;color:var(--stone-light);margin-bottom:6px}
+.cd-n{font-family:var(--latin);font-weight:300;font-size:40px;line-height:1;color:var(--highlight);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cd-n small{font-family:var(--sans);font-size:13px;color:var(--stone-light);margin:0 8px 0 3px}
+.cd-n i{font-style:normal;color:var(--stone)}
+.cd.soon .cd-n{color:var(--warn)}
+.cta{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:28px}
+.tiles-wrap{min-width:0}
+.tiles-wrap[hidden]{display:none}
+.tiles{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.tiles::-webkit-scrollbar{display:none}
+.tiles .tile{flex:0 0 calc(50% - 6px);scroll-snap-align:start}
+.tiles-nav{display:flex;align-items:center;gap:8px;margin-top:14px}
+.tiles-nav[hidden]{display:none}
+.tiles-n{flex:1;font-size:13px;color:var(--stone-light)}
+.tiles-nav button{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;padding:0;border-radius:50%;border:1px solid var(--accent-line);background:var(--ink-60);color:var(--highlight);cursor:pointer}
+.tiles-nav button:hover:not(:disabled){border-color:var(--accent-light)}
+.tiles-nav button:disabled{opacity:.3;cursor:default}
+.tiles-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:none){.tiles-nav button{display:none}}
+.tile{position:relative;display:block;aspect-ratio:4/3;border-radius:3px;overflow:hidden;background:var(--ink2);text-decoration:none;color:var(--paper);container-type:inline-size}
+.tile img,.tile .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-repeat:no-repeat}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,var(--shade-90))}
+.tile-cap{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline}
+.tile-cap b{font-size:14.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile-cap .pr{font-family:var(--latin);font-size:16px;color:var(--accent-light);white-space:nowrap}
+.tile-cap .pr small{font-family:var(--sans);font-size:11.5px;color:var(--mist)}
+.meter{grid-column:1/-1;display:block;height:2px;margin-top:6px;background:var(--highlight-20);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent-light);transform-origin:left;transform:scaleX(var(--p,0))}
+.tile-cap .mt{grid-column:1/-1;font-size:12px;color:var(--mist)}
+@container (max-width:240px){.tile-cap{grid-template-columns:1fr}.tile-cap b{font-size:13.5px}}
+
+/* ---- after the story: steps, questions, closing call (covers the canvas) ---- */
+.after{position:relative;z-index:5;background:var(--paper);color:var(--panel)}
+.after .wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+.how{padding:104px 0 88px}
+.how-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 64px;align-items:end;margin-bottom:48px}
+.how-h h2{font-size:clamp(30px,3.6vw,44px);line-height:1.2}
+.how-h p{margin:0;color:var(--stone);font-size:16.5px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;position:relative}
+.steps::before{content:"";position:absolute;left:24px;right:calc(100% / 4 - 54px);top:24px;height:1px;background:var(--accent)}
+.steps li{position:relative}
+.sn{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 1px var(--accent);font-family:var(--latin);font-weight:300;font-size:20px;color:var(--accent-text);position:relative}
+.steps h3{margin-top:26px;font-size:20px}
+.steps p{margin:10px 0 0;color:var(--stone);font-size:15.5px;line-height:1.75}
+.faq{padding:0 0 104px}
+.faq:first-child{padding-top:104px}
+.faq h2{font-size:clamp(30px,3.6vw,44px);line-height:1.2;margin-bottom:28px}
+.qa-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px}
+.qa{border-top:1px solid var(--line);padding:22px 0 24px}
+.qa h3{font-size:18px;line-height:1.45}
+.qa p{margin:8px 0 0;color:var(--stone);font-size:15.5px;line-height:1.75}
+.qa a{color:var(--accent-text);text-decoration:underline;text-underline-offset:3px}
+.end{background:var(--ink);color:var(--paper);padding:96px 0 calc(48px + env(safe-area-inset-bottom))}
+.end h2{font-size:clamp(32px,4.4vw,54px);line-height:1.2;max-width:14em;text-wrap:balance}
+.end .cta{margin-top:36px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;margin-top:88px;padding-top:28px;border-top:1px solid var(--line-dark);font-size:13.5px;color:var(--stone-light)}
+.foot a{text-decoration:none;color:var(--mist)}
+.foot nav{display:flex;flex-wrap:wrap;gap:10px 24px}
+
+/* ---- without GSAP (CDN failed): plain stacked page ---- */
+.static .chap{position:relative;inset:auto;visibility:visible;min-height:90vh}
+.static .track{height:auto}
+.static .loader,.static .hint,.static .chapters{display:none}
+
+/* ---- breakpoints: keep these strings in step with COMPACT_Q / SHORT_Q in the module script ---- */
+@media (max-width:899px){
+  .chapters button{min-width:0;flex:1;font-size:0;gap:0;padding:14px 2px;max-width:44px}
+  .skip .long{display:none}
+}
+@media (max-width:599px),(max-aspect-ratio:19/20){
+  .chap{align-items:flex-end;padding:96px 20px calc(36px + env(safe-area-inset-bottom))}
+  .chap::before{background:linear-gradient(to bottom,transparent 38%,var(--ink-78) 62%,var(--ink-94))}
+  .chap-last::before{display:block}
+  .hint{display:none}
+  .chap-in{max-width:none}
+  .chap h1{font-size:clamp(38px,10.6vw,56px)}
+  .chap h2{font-size:clamp(32px,9vw,46px)}
+  .chap p{font-size:16px;margin-top:14px}
+  .status{margin-bottom:14px;font-size:13.5px}
+  .chap .ch-n{margin-bottom:10px}
+  .chap-last{align-items:flex-end}
+  .chap-last .chap-in{grid-template-columns:1fr;gap:20px;padding:0;background:none;border:0}
+  .chap-last p{display:none}
+  .chap-last p.brief{display:block;margin-top:10px;font-size:15px;line-height:1.65}
+  .chap .facts{margin-top:16px}
+  .cd{margin-top:16px;padding-top:14px}
+  .cd-n{font-size:32px}
+  .cta{margin-top:18px}
+  .cta .btn{flex:1}
+  .tiles-wrap{order:-1}
+  .tiles{margin:0 -20px;padding:0 20px;gap:10px}
+  .tiles-nav{display:none!important}
+  .tiles .tile{flex:0 0 62%;scroll-snap-align:start;scroll-margin-left:20px}
+  .how{padding:72px 0}
+  .how-h{grid-template-columns:1fr;margin-bottom:32px}
+  .steps{grid-template-columns:1fr;gap:0}
+  .steps::before{display:none}
+  .steps li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:0 20px;padding-bottom:32px}
+  .steps li:not(:last-child)::before{content:"";position:absolute;left:24px;top:48px;bottom:0;width:1px;background:var(--accent)}
+  .steps .sn{grid-row:span 2}
+  .steps h3{margin-top:10px;font-size:18px}
+  .steps p{margin-top:6px;font-size:15px}
+  .faq{padding-bottom:72px}
+  .faq:first-child{padding-top:72px}
+  .qa-list{grid-template-columns:1fr}
+  .end{padding-top:72px}
+  .end .btn{flex:1}
+  .foot{margin-top:64px}
+}
+@media (max-width:900px) and (min-width:600px) and (min-aspect-ratio:19/20){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps::before{display:none}
+}
+@media (max-height:560px) and (min-aspect-ratio:19/20){
+  .chap{padding-top:72px;padding-bottom:24px}
+  .chap h1{font-size:40px}.chap h2{font-size:34px}
+  .chap p{font-size:15px;margin-top:12px;line-height:1.65}
+  .status{margin-bottom:10px}
+  .chap-last .chap-in{padding:24px;gap:28px}
+  .chap-last p{display:none}
+  .cd{margin-top:12px;padding-top:10px}.cd-n{font-size:28px}
+  .cta{margin-top:14px}
+  .hint{display:none}
+  .tiles-nav{display:none!important}
+}
+@media (max-height:639px){.chap-last p.brief{display:none}}
+@media (max-width:359px){.brand .wm{font-size:18px}.brand .zh{display:none}}
+@media (prefers-reduced-motion:reduce){.hint i,.loader .bar i{animation:none}.btn{transition:none}}
+</style>
+<style id="trize-look">
+.chap h1,.chap h2,.how-h h2,.faq h2,.end h2{font-family:var(--latin);font-weight:560;font-stretch:78%;text-transform:uppercase;letter-spacing:-.005em;line-height:.98}
+:lang(zh-HK) .chap h1,:lang(zh-HK) .chap h2,:lang(zh-HK) .how-h h2,:lang(zh-HK) .faq h2,:lang(zh-HK) .end h2{font-weight:600;font-stretch:100%;letter-spacing:.02em;line-height:1.24}
+.brand .wm,.loader .wm{font-family:var(--sans);font-weight:700;letter-spacing:-.03em;margin-right:0;color:var(--highlight);text-transform:none}
+.btn{border-radius:999px;text-transform:uppercase;letter-spacing:.02em;font-weight:600}
+.btn-main{background:linear-gradient(180deg,#FFFFFF 0%,#F4F6F8 45%,#E1E5EA 100%);color:#111315;box-shadow:0 0 0 1.5px rgba(17,19,21,.16),0 8px 20px rgba(0,0,0,.25),inset 0 2px 1px #fff,inset 0 -4px 8px rgba(17,19,21,.1)}
+.btn-main:hover{background:linear-gradient(180deg,#FFFFFF 0%,#EEF1F4 100%)}
+.btn-line{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.chapters button{text-transform:uppercase;letter-spacing:.06em}
+.mk{border-radius:999px;padding:3px 10px}
+.facts li{text-transform:uppercase;letter-spacing:.04em}
+.skip .long{margin-right:.32em}
+.chap h1{font-size:clamp(38px,4.9vw,70px)}
+.chap h2{font-size:clamp(32px,3.9vw,56px)}
+:lang(zh-HK) .chap h1{font-size:clamp(30px,3.9vw,54px)}
+:lang(zh-HK) .chap h2{font-size:clamp(28px,3.4vw,46px)}
+</style>
+</head>
+<body>
+<canvas id="gl" role="img" aria-label="3D 地球：洛杉磯、南韓、日本、台灣、新加坡、歐洲及美國，連接 Trize 香港樞紐"></canvas>
+<div class="labels" id="labels" aria-hidden="true"></div>
+
+<div class="loader" id="loader" role="status"><span class="wm">trize</span><span class="bar"><i></i></span><p>載入中…</p></div>
+
+<header class="nav">
+  <a class="brand" data-href="index.html?lang=zh" href="index.html?lang=zh" aria-label="Trize：進入網站"><span class="wm">trize</span><span class="zh">品牌孵化</span></a>
+  <nav class="chapters" id="chapters" aria-label="簡介章節">
+    <button type="button" data-goto="0" aria-label="第 1 章：開場"><i><b></b></i>開場</button>
+    <button type="button" data-goto="1" aria-label="第 2 章：地點"><i><b></b></i>地點</button>
+    <button type="button" data-goto="2" aria-label="第 3 章：路線"><i><b></b></i>路線</button>
+    <button type="button" data-goto="3" aria-label="第 4 章：香港"><i><b></b></i>香港</button>
+    <button type="button" data-goto="4" aria-label="第 5 章：開始"><i><b></b></i>開始</button>
+  </nav>
+  <a class="btn btn-line skip" data-href="index.html?lang=zh" href="index.html?lang=zh" aria-label="略過簡介，進入 Trize 網站"><span class="long">略過簡介，</span>進入網站</a>
+</header>
+
+<main>
+  <div class="track" id="track" aria-hidden="true"></div>
+  <section class="chap" id="c0" aria-labelledby="c0h">
+    <div class="chap-in">
+      <p class="status rv" id="status"><i aria-hidden="true"></i><span id="statusText">現正擴展：Wellscare IASO</span></p>
+      <h1 id="c0h" class="rv">由 Kickstarter 專頁，<br>走到亞洲各地貨架。</h1>
+      <p class="rv">Trize 及早發掘運動健康硬件，主理 Kickstarter 上線，再以香港為基地推出市場。</p>
+      <ul class="facts rv" aria-label="重點"><li>全球策展</li><li>Kickstarter 上線</li><li>香港樞紐</li></ul>
+    </div>
+  </section>
+  <section class="chap" id="c1" aria-labelledby="c1h">
+    <div class="chap-in">
+      <span class="ch-n" aria-hidden="true">01</span>
+      <h2 id="c1h">產自海外，<br>銷售亞洲。</h2>
+      <p>IASO 來自洛杉磯的 Wellscare，於南韓製造。到第 4 階段，品牌會再推向日本、南韓、台灣、新加坡、歐洲及美國。</p>
+      <ul class="facts" aria-label="地點"><li>洛杉磯</li><li>南韓</li><li>日本</li><li>台灣</li><li>新加坡</li><li>歐洲</li><li>美國</li></ul>
+    </div>
+  </section>
+  <section class="chap" id="c2" aria-labelledby="c2h">
+    <div class="chap-in">
+      <span class="ch-n" aria-hidden="true">02</span>
+      <h2 id="c2h">每條路線<br>都經過香港。</h2>
+      <p>貨品先入香港免稅倉，再經順豐及 DHL 寄出。</p>
+      
+    </div>
+  </section>
+  <section class="chap" id="c3" aria-labelledby="c3h">
+    <div class="chap-in">
+      <span class="ch-n" aria-hidden="true">03</span>
+      <h2 id="c3h">香港樞紐</h2>
+      <p>雙語包裝、合規審核及品牌自家網店，三至四星期內完成設置。</p>
+      <ul class="facts" aria-label="香港樞紐"><li>免稅倉儲</li><li>順豐及 DHL</li><li>雙語包裝</li></ul>
+    </div>
+  </section>
+  <section class="chap chap-last" id="c4" aria-labelledby="cLastH">
+    <div class="chap-in no-tiles">
+      <div>
+        <span class="ch-n" aria-hidden="true">04</span>
+        <h2 id="cLastH">帶產品來找我們，<br>或認識 IASO。</h2>
+        <p>告訴我們你的產品及目前進度，表格約需兩分鐘。IASO 是我們目前推出的產品，有專屬介紹頁。</p>
+        <p class="brief">合作申請表格約需兩分鐘。</p>
+        
+        <div class="cd" id="cd" hidden><span class="cd-l">Closes in</span><span class="cd-n" aria-live="off"><span data-u="d">0</span><small>d</small><span data-u="h">00</span><i>:</i><span data-u="m">00</span><i>:</i><span data-u="s">00</span></span></div>
+        <div class="cta"><a class="btn btn-main" id="enter" data-href="index.html?lang=zh#partner" href="index.html?lang=zh#partner">提交合作申請</a><a class="btn btn-line" data-href="index.html?lang=zh#iaso" href="index.html?lang=zh#iaso">查看 IASO</a></div>
+      </div>
+      <div class="tiles-wrap" id="tilesWrap" hidden>
+        <div class="tiles" id="tiles" aria-label="This round"></div>
+        <div class="tiles-nav" id="tilesNav" hidden><span class="tiles-n" id="tilesN"></span><button type="button" id="tilesPrev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="tilesNext" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      </div>
+    </div>
+  </section>
+  <div class="hint" id="hint" aria-hidden="true"><span>向下捲動</span><i></i></div>
+
+  <div class="after">
+    <section class="how" aria-labelledby="howH">
+      <div class="wrap">
+        <div class="how-h"><h2 id="howH">由第一次會面到上架</h2><p>四個階段依次進行，所需時間為一般情況。</p></div>
+        <ol class="steps">
+          <li><span class="sn">1</span><h3>發掘與評估</h3><p>2–3 星期。親身測試產品、制定香港及亞洲定價，並簽訂協議。</p></li>
+          <li><span class="sn">2</span><h3>眾籌上線</h3><p>6–8 星期。品牌重塑、宣傳影片、預熱廣告及 30 天 Kickstarter。</p></li>
+          <li><span class="sn">3</span><h3>香港落地</h3><p>3–4 星期。香港倉儲、順豐及 DHL、雙語包裝及品牌網店。</p></li>
+          <li><span class="sn">4</span><h3>全球擴展</h3><p>3–12 個月，之後持續進行。概念店、運動員合作及跨境銷售。</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="faq" aria-labelledby="faqH">
+      <div class="wrap">
+        <h2 id="faqH">常見問題</h2>
+        <div class="qa-list">
+          <div class="qa"><h3>產品要去到甚麼階段？</h3><p>由可運作原型到已在銷售都可以，合作申請表格會問你目前的階段。</p></div>
+          <div class="qa"><h3>要多久才可以在香港開售？</h3><p>第 1 至第 3 階段一般合共 11 至 15 星期，視乎產品而定。</p></div>
+          <div class="qa"><h3>會在哪些地方銷售？</h3><p>先在香港，到第 4 階段再推向日本、南韓、台灣、新加坡、歐洲及美國。</p></div>
+          <div class="qa"><h3>IASO 從哪裡來？</h3><p>IASO 是洛杉磯 Wellscare 的產品，於南韓製造。</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="end" aria-labelledby="endH">
+      <div class="wrap">
+        <h2 id="endH">Trize Company，<br>香港。</h2>
+        <div class="cta"><a class="btn btn-main" data-href="index.html?lang=zh#partner" href="index.html?lang=zh#partner">提交合作申請</a><a class="btn btn-line" data-href="index.html?lang=zh#iaso" href="index.html?lang=zh#iaso">查看 IASO</a></div>
+        <div class="foot"><span>© 2026 Trize Company，香港。IASO 由 Wellscare 製造。</span><nav aria-label="頁尾"><a data-href="index.html?lang=zh" href="index.html?lang=zh">Trize 主頁</a><a data-href="intro.html" href="intro.html">English</a></nav></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script type="application/json" id="intro-config">{"chapterCount":5,"origins":[["洛杉磯",34.05,-118.24],["南韓",36.5,127.8,"l"],["日本",35.68,139.69],["台灣",25.03,121.56,"r"],["新加坡",1.35,103.82],["歐洲",48.5,9.0],["美國",39.8,-98.6]],"hub":{"lat":22.32,"lon":114.17,"label":"香港樞紐","side":"l"},"views":{"wide":[{"lon":96.17,"lat":14.0,"dist":3.2,"ox":0.36,"oy":0.0,"arc":0.0,"mark":0.0,"frost":0.35,"dim":0.0,"idle":1.0},{"lon":84.0,"lat":24.0,"dist":3.0,"ox":0.34,"oy":0.0,"arc":0.0,"mark":1.0,"frost":0.35,"dim":0.0,"idle":0.0},{"lon":124.17,"lat":-7.68,"dist":3.0,"ox":0.34,"oy":0.0,"arc":1.0,"mark":1.0,"frost":0.45,"dim":0.0,"idle":0.0},{"lon":114.17,"lat":22.32,"dist":2.45,"ox":0.3,"oy":0.0,"arc":1.0,"mark":1.0,"frost":1.0,"dim":0.0,"idle":0.0},{"lon":132.17,"lat":14.0,"dist":3.6,"ox":0.0,"oy":0.0,"arc":1.0,"mark":0.7,"frost":0.5,"dim":0.62,"idle":1.0}],"compact":[{"lon":96.17,"lat":14.0,"dist":3.9,"ox":0.0,"oy":0.2,"arc":0.0,"mark":0.0,"frost":0.35,"dim":0.0,"idle":1.0},{"lon":84.0,"lat":24.0,"dist":3.7,"ox":0.0,"oy":0.2,"arc":0.0,"mark":1.0,"frost":0.35,"dim":0.0,"idle":0.0},{"lon":124.17,"lat":-7.68,"dist":3.7,"ox":0.0,"oy":0.2,"arc":1.0,"mark":1.0,"frost":0.45,"dim":0.0,"idle":0.0},{"lon":114.17,"lat":22.32,"dist":2.55,"ox":0.0,"oy":0.14,"arc":1.0,"mark":1.0,"frost":1.0,"dim":0.0,"idle":0.0},{"lon":132.17,"lat":14.0,"dist":4.4,"ox":0.0,"oy":0.3,"arc":1.0,"mark":0.7,"frost":0.5,"dim":0.62,"idle":1.0}]},"colors":{"core":"#22272C","rim":"#D5DAE0","grid":"#D5DAE0","land":"#AEB6BF","marker":"#AEB6BF","route":"#AEB6BF","hub":"#F2F4F6","particles":"#AEB6BF"},"keepParams":[],"introParam":"intro","enterUrl":"index.html?lang=zh","contact":null,"text":{"tilesCount":"Swipe to see all {n}"}}</script>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+/* Optional live data for the last chapter. Defines window.introData; see references/integration.md. */
+
+</script>
+<script>
+/* Links out of the intro, kept query parameters, and the live data. Classic script: runs before the 3D module. */
+(() => {
+  const CFG = JSON.parse(document.getElementById("intro-config").textContent);
+  const T = CFG.text;
+  const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const fill = (tpl, o) => String(tpl).replace(/\{(\w+)\}/g, (m, k) => k in o ? o[k] : m);
+
+  // Parameters the app needs (an invite code, a campaign tag) are kept on every link out and taken off this
+  // page's address bar. Everything else, the intro parameter above all, is dropped, so the redirect cannot loop.
+  const qs = new URLSearchParams(location.search), keep = new URLSearchParams();
+  for (const k of CFG.keepParams || []) {
+    const v = (qs.get(k) || "").trim();
+    if (v && /^[\w.@+-]{1,64}$/.test(v)) keep.set(k, v);
+    qs.delete(k);
+  }
+  if (keep.toString()) history.replaceState(null, "", location.pathname + (qs.toString() ? `?${qs}` : "") + location.hash);
+  const link = target => {
+    const u = new URL(target, location.href);
+    keep.forEach((v, k) => u.searchParams.set(k, v));
+    u.searchParams.delete(CFG.introParam || "intro");
+    return u.origin === location.origin ? u.pathname + u.search + u.hash : u.href;
+  };
+  window.introLink = link;
+  window.introKept = Object.fromEntries(keep);
+  $$("[data-href]").forEach(a => { a.href = link(a.dataset.href); });
+  if (CFG.contact) {
+    const href = CFG.contact.url;
+    $$(".js-contact").forEach(a => { a.href = href; a.target = "_blank"; a.rel = "noopener"; });
+  }
+
+  // live data: status line, countdown and the item row in the last chapter
+  if (typeof window.introData !== "function") return;
+  let D = null, skew = 0, timer = 0;
+  const pad = n => String(n).padStart(2, "0");
+  const open = () => D && D.open !== false && (!D.deadline || Date.parse(D.deadline) > Date.now() + skew);
+  function tick(){
+    if (!D || !D.deadline) return;
+    const ms = Math.max(0, Date.parse(D.deadline) - (Date.now() + skew));
+    const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
+    const set = (u, v) => { const el = document.querySelector(`#cd [data-u="${u}"]`); if (el.textContent !== v) el.textContent = v; };
+    set("d", String(d)); set("h", pad(h)); set("m", pad(m)); set("s", pad(s));
+    $("#cd").classList.toggle("soon", ms > 0 && ms < 864e5);
+    if (!ms && !$("#cd").hidden) render();
+  }
+  function render(){
+    const isOpen = open();
+    if (D.status) {
+      $("#status").hidden = false;
+      $("#status").classList.toggle("shut", !isOpen);
+      $("#statusText").textContent = isOpen ? D.status.open || D.status : D.status.closed || D.status.open || D.status;
+    }
+    $("#cd").hidden = !(isOpen && D.deadline);
+    if (!isOpen && D.closedTitle) $("#cLastH").innerHTML = esc(D.closedTitle).replace(/\n/g, "<br>");
+    if (!isOpen && D.closedCta) { const b = $("#enter"); b.textContent = D.closedCta.label; b.href = D.closedCta.url; }
+    const items = Array.isArray(D.items) ? D.items : [];
+    $("#tilesWrap").hidden = !items.length;
+    $(".chap-last .chap-in").classList.toggle("no-tiles", !items.length);
+    $("#tilesN").textContent = fill(T.tilesCount, { n: items.length });
+    $("#tiles").innerHTML = items.map(it => `<a class="tile" href="${esc(it.href || link(CFG.enterUrl))}" aria-label="${esc(it.title)}${it.price ? `，${esc(it.price)}` : ""}">
+        ${it.image ? `<img src="${esc(it.image)}" alt="" loading="lazy" decoding="async">` : `<span class="ph" style="${esc(it.imageStyle || "")}"></span>`}
+        <span class="tile-cap"><b>${esc(it.title)}</b>${it.price ? `<span class="pr">${esc(it.price)}${it.unit ? `<small>／${esc(it.unit)}</small>` : ""}</span>` : ""}
+        ${it.meter != null ? `<span class="meter" aria-hidden="true"><i style="--p:${Math.min(1, Math.max(0, +it.meter || 0)).toFixed(3)}"></i></span>` : ""}${it.meterText ? `<span class="mt">${esc(it.meterText)}</span>` : ""}</span></a>`).join("");
+    syncTiles();
+  }
+  // arrows for the item row (touch screens just swipe)
+  const row = $("#tiles");
+  function syncTiles(){
+    const max = row.scrollWidth - row.clientWidth;
+    $("#tilesNav").hidden = max <= 4;
+    $("#tilesPrev").disabled = row.scrollLeft <= 4;
+    $("#tilesNext").disabled = row.scrollLeft >= max - 4;
+  }
+  const stepTiles = dir => {
+    const t = row.querySelector(".tile"), w = t ? t.getBoundingClientRect().width + 12 : row.clientWidth / 2;
+    row.scrollBy({ left: dir * w, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  $("#tilesPrev").addEventListener("click", () => stepTiles(-1));
+  $("#tilesNext").addEventListener("click", () => stepTiles(1));
+  row.addEventListener("scroll", syncTiles, { passive: true });
+  addEventListener("resize", syncTiles);
+
+  Promise.resolve().then(() => window.introData({ link, kept: window.introKept, config: CFG }))
+    .then(d => { if (!d) return; D = d; skew = d.now ? Date.parse(d.now) - Date.now() : 0; render(); if (d.deadline) { tick(); timer = setInterval(tick, 1000); } })
+    .catch(e => console.warn("intro data", e));   // the story still plays; the buttons still lead to the app
+})();
+</script>
+<script type="module">
+/* The globe and the scroll story. */
+const CFG = JSON.parse(document.getElementById("intro-config").textContent);
+const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
+const html = document.documentElement;
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// the same strings as the CSS breakpoints
+const COMPACT_Q = "(max-width: 599px), (max-aspect-ratio: 19/20)";
+const SHORT_Q = "(max-height: 560px) and (min-aspect-ratio: 19/20)";
+const mqCompact = matchMedia(COMPACT_Q), mqShort = matchMedia(SHORT_Q);
+const DEBUG = new URLSearchParams(location.search).has("debug");
+const D2R = Math.PI / 180, R = 1;
+const LAND = "AAAAAAAAABAAQkBIAAhJIQshJISEhIAUEBJCAkDAAJk6IQNgYAAMhJEDMjIADsTYgZk5Mmdr7srMuplpcfEsbk1YeGst7aWltbS0ltbS0lpaS1traWktLaWttbSWljtvf+ft/f+dt/v21v7+2lt5eztv9++tvN21t/L3Vsbu31t5Oysn5e+snJ2Xk3J3VmbO3Um5OSMr5+ak7JyR03JzQn7OzUmZOSMv5+aE7Jy70zNzQn7OzInZOTG3Z+bk/Jybk3NzRm7Pzen5OTU35+bk3Jyb03NzSm7Ozem5OTW35+bU3Jybk3Nzak7Pzek5OTUn5+T0nJyb03Nzam7Pzak5OTW35+bUnJybU3Nyam7Ozam5OTWn4+bUnJybUXNzakbGzak5OTGj5ubUnIybUXNyakbNzeg5OTOj5uTEjIqTkXN6akbFyYg5NSOj5+TEjIqREXNqTk7FyYkZNScmZ9SEnIqTE3NqRkzMyYk5FSMmZtSEmIiRE3NqRkzOqQk5FSMmZtSUmJyTE3JqRk7MqAk5ESOmZtSEjJ6RUzJiRkzNiAkZPSOmZvSEmJoREzJ6RkzN6AkZNSOmZNSEmJpREzJqRkzJ6Ak5NSOmZNSEmJLRUzJqTkzJqAkxJaemZNSEmJJRU3JqTkzJqSkxJaem5NSUmJJTUnJqSk3JKSkxJaem5JSUmJJTUGJKSknJKSkxJaek5NSUkpJTUGJKSknJKCklJaekxFSckpJTUGpKSknJKCglJaekxJSUkpJTUEpKSkmJKCklBaek1BSckgJTUEoKSkmpKCklBaeklBSckgJTUkoKSkmpKCklBaamlBSUkkJTUkoKSEmpoSklBaaklBSQmkJBUkoKTEmhqSA1BYaElFSQkkJBQEoqDAkpKSA1hYaklBSQkkJBQGoqDAmpKSAlhYaA1BQQkkJBQGoKCgGpKSAkhYaA1BQQglJBQEoKCwGpISAEhYKA1BQUglJCQGgKCQGpKSAUhYCA0BQWglJCQCgKCQGpKSAEpYCAUBQWAlJCQCgKCQEhICgEpYCAUBQSAlJQQAgKCQEhICQEpICAUBQSAlJAQQgKCQUhISQEpICCUFQSAkJCQQhoCQUhoCQEhISCUFASCkJCQShICQUhqCwEpISCUFASCkJAUQgICQUhoCwUpISCUFASCkJAUQgICQUhoCQUhICCEFASCkJAUSgISQUBoCQUlYCCEFASigJAQSgoQAUBoCQVFYCCAFAQCgJAQSgqQAUBoCAVFICCQFQACgJAQSgqAAWBqAAVBICCUFQACgJAQSgqAAWBqAAVBICiUFQACgJRASgoAAWBqAAVBKACUFQACgJRASoqAAWgqAAVBKICUFAACgJRESooAAWgqAAVFKICUFAACkBRASooBAWgoAgVFKIiUFQECkhRESooBAWkoAgUEIICUFQMCkhBESooBgXkoAgUEIICUFQMCkhBESogBgWkoAgUEIICUFAMCkhBESogBkWkoAgUEIICUECMCkhBESogBAWgoBgVkIIiUECICkhBESggBAWgoBAUkIICUEAMCkBBASggBAWggBAUkKICUEAICkBBASggBAWggBAUgIICUEAICkBBASggBQWggBAUgIIiUEAICkABISgCBQWggBAUgYICUAQKCkABISgKBUWgiBAUgIICUAQKCkARISgABUWgiBQUgCICUBQKCkARISgCBUWi+tb2/v/+/9/enkBRKSgCRUSgKBQUgCICUASKiEBRCCgCRQSgKBQQgaICUASKiEBRKCgCRQSgCBQRgaIQUASKiEBRKCICRUSgCBQRgaIQVASKiEARKCICRQGoCBQRgaJQVASKiFARKCICRQGoCBQRgSJQRASKglARKCICRaGoCBQBoSJQRASKglARKAICRaCICBQBoSJQBASKgBARKAJCRaAICBQBoSJQBASKgBERKAJCRaAICBQBISJQBASKQBERKAJCRaAICBQBIyJQBASKQBEQKAJCRKAICBQBIyBQBISIQBEQKAJGRKAICBQBIiBQBISIQBEQKAJGQKAICBABIiBQAISAQAEQIABEQKAACBGBIiBAAIiAQAEQIAAEQIAACAGBAiAAAAiAAAEQAAAEQIAAEAAAAiAAAAiAAAEQAAAEQIAAEAAAAiAAAAiEAAEgAAAEQgAAEAAAAgAAAAgEAAAgAAAEAAAAEAAAAEAAAAgAAAAgAAAEQAAAEAgAAEAAAACAAAAgEAAAgAAAEAAAAEAgAACAAAAgAAAAgEAAAAAAAEAAAAAAgQAgAAAAgAAAAAAAAEAAAAAAgQAAAAAAgAAAAAAAAEAAAAAAAQAAAAAAgAAAAAACAAAAAAAAAQAAAAAAgAEAAAACAAAAAAAAAQAAAAQAAAAAEAACAAAAAAAAAQAAAAQAAAAAAAAAAAAAAAAAAQAAAAQAAAAAAAAC", LAND_N = 16000;
+// [name, lat, lon, label side]: t above (default), b below, l left, r right
+const ORIGINS = CFG.origins;
+const HUB = CFG.hub;
+const LAST = CFG.chapterCount - 1;
+const ARC_STEP = 0.35 / Math.max(1, ORIGINS.length - 1);   // routes start one after another and all finish together
+const LABEL_SIDE = { t: "-50%, -150%", b: "-50%, 60%", l: "calc(-100% - 12px), -50%", r: "12px, -50%" };
+const C = CFG.colors;
+
+function makeGlobe(THREE, canvas){
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+  let pr = Math.min(window.devicePixelRatio || 1, 2);
+  renderer.setPixelRatio(pr);
+  renderer.setClearColor(0x000000, 0);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(36, 1, 0.05, 50);
+  const tanHalf = Math.tan(camera.fov * D2R / 2);
+  const group = new THREE.Group(); group.rotation.order = "XYZ"; scene.add(group);
+  const pos = (lat, lon, r = R) => new THREE.Vector3(Math.cos(lat * D2R) * Math.cos(lon * D2R) * r, Math.sin(lat * D2R) * r, -Math.cos(lat * D2R) * Math.sin(lon * D2R) * r);
+
+  // dark core: hides the far side of the dots
+  const core = new THREE.Mesh(new THREE.SphereGeometry(R * 0.992, 64, 48), new THREE.MeshBasicMaterial({ color: C.core }));
+  group.add(core);
+  // rim glow
+  const rim = new THREE.Mesh(new THREE.SphereGeometry(R * 1.16, 64, 48), new THREE.ShaderMaterial({
+    uniforms: { c: { value: new THREE.Color(C.rim) }, k: { value: 0.55 } },
+    vertexShader: "varying vec3 n; varying vec3 v; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); n = normalize(normalMatrix * normal); v = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }",
+    fragmentShader: "uniform vec3 c; uniform float k; varying vec3 n; varying vec3 v; void main(){ float f = pow(clamp(1.0 - abs(dot(n, v)), 0.0, 1.0), 2.6); float edge = 1.0 - smoothstep(0.86, 1.0, 1.0 - abs(dot(n, v))); gl_FragColor = vec4(c * f * k, f * k * edge); }",
+    blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, side: THREE.BackSide }));
+  scene.add(rim);
+
+  // land as dots, from a mask built off Natural Earth 1:110m (its all-sea tail is left off: missing bytes read as 0)
+  const bits = Uint8Array.from(atob(LAND), ch => ch.charCodeAt(0));
+  const GA = Math.PI * (3 - Math.sqrt(5)), dots = [];
+  for (let i = 0; i < LAND_N; i++) {
+    if (!(bits[i >> 3] & (1 << (i & 7)))) continue;
+    const y = 1 - (i + 0.5) * 2 / LAND_N, r = Math.sqrt(1 - y * y), t = i * GA;
+    const v = pos(Math.asin(y) / D2R, Math.atan2(Math.sin(t) * r, Math.cos(t) * r) / D2R, R * 1.001);
+    dots.push(v.x, v.y, v.z);
+  }
+  const dotTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d");
+    const gr = g.createRadialGradient(32, 32, 0, 32, 32, 30); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(.55, "rgba(255,255,255,.9)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = gr; g.beginPath(); g.arc(32, 32, 30, 0, Math.PI * 2); g.fill(); return new THREE.CanvasTexture(c); })();
+  const landGeo = new THREE.BufferGeometry(); landGeo.setAttribute("position", new THREE.Float32BufferAttribute(dots, 3));
+  const landMat = new THREE.PointsMaterial({ size: 0.022, map: dotTex, color: C.land, transparent: true, opacity: 0.92, depthWrite: false, sizeAttenuation: true });
+  group.add(new THREE.Points(landGeo, landMat));
+
+  // graticule
+  const gl = [];
+  for (let lat = -60; lat <= 60; lat += 30) for (let lon = 0; lon < 360; lon += 4) { gl.push(...pos(lat, lon, R * 1.002).toArray(), ...pos(lat, lon + 4, R * 1.002).toArray()); }
+  for (let lon = 0; lon < 360; lon += 30) for (let lat = -84; lat < 84; lat += 4) { gl.push(...pos(lat, lon, R * 1.002).toArray(), ...pos(lat + 4, lon, R * 1.002).toArray()); }
+  const gridGeo = new THREE.BufferGeometry(); gridGeo.setAttribute("position", new THREE.Float32BufferAttribute(gl, 3));
+  const gridMat = new THREE.LineBasicMaterial({ color: C.grid, transparent: true, opacity: 0.13, depthWrite: false });
+  group.add(new THREE.LineSegments(gridGeo, gridMat));
+
+  // markers
+  const ringGeo = new THREE.RingGeometry(0.018, 0.026, 40), dotGeo = new THREE.CircleGeometry(0.011, 24);
+  const markMat = new THREE.MeshBasicMaterial({ color: C.marker, transparent: true, side: THREE.DoubleSide, depthWrite: false });
+  const hubMat = new THREE.MeshBasicMaterial({ color: C.hub, transparent: true, side: THREE.DoubleSide, depthWrite: false });
+  const marker = (lat, lon, mat, s = 1) => { const m = new THREE.Group(); const p = pos(lat, lon, R * 1.004);
+    m.position.copy(p); m.lookAt(p.clone().multiplyScalar(2)); m.add(new THREE.Mesh(ringGeo, mat), new THREE.Mesh(dotGeo, mat)); m.scale.setScalar(s); m.userData.normal = p.clone().normalize(); group.add(m); return m; };
+  const marks = ORIGINS.map(([, la, lo]) => marker(la, lo, markMat));
+  const hubMark = marker(HUB.lat, HUB.lon, hubMat, 1.5);
+
+  // routes: each origin to the hub, lifted off the surface
+  const SEG = 96, hubV = pos(HUB.lat, HUB.lon);
+  const arcMat = new THREE.LineBasicMaterial({ color: C.route, transparent: true, opacity: 0.95, depthWrite: false });
+  const arcs = ORIGINS.map(([, la, lo]) => {
+    const a = pos(la, lo), ang = a.angleTo(hubV), lift = 0.06 + 0.16 * ang / Math.PI, pts = [];
+    for (let i = 0; i <= SEG; i++) { const t = i / SEG; const v = new THREE.Vector3().copy(a).lerp(hubV, t).normalize(); v.multiplyScalar(R * (1.006 + lift * Math.sin(Math.PI * t))); pts.push(v); }
+    const g = new THREE.BufferGeometry().setFromPoints(pts); g.setDrawRange(0, 0);
+    const line = new THREE.Line(g, arcMat); group.add(line);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.008, 12, 8), hubMat); head.visible = false; group.add(head);
+    return { g, pts, head };
+  });
+
+  // particles in the air (frost for a cold chain; dust, sparks or nothing for other stories: colors.particles)
+  const N_P = C.particles ? (mqCompact.matches ? 260 : 520) : 0, fr = [];
+  for (let i = 0; i < N_P; i++) { const v = new THREE.Vector3().randomDirection().multiplyScalar(1.25 + Math.random() * 1.9); fr.push(v.x, v.y, v.z); }
+  const frostGeo = new THREE.BufferGeometry(); frostGeo.setAttribute("position", new THREE.Float32BufferAttribute(fr, 3));
+  const frostMat = new THREE.PointsMaterial({ size: 0.02, map: dotTex, color: C.particles || 0xffffff, transparent: true, opacity: 0.25, depthWrite: false });
+  const frost = new THREE.Points(frostGeo, frostMat); scene.add(frost);
+
+  // html labels that follow the markers
+  const layer = $("#labels");
+  const labels = ORIGINS.map(([n]) => { const el = document.createElement("span"); el.className = "mk"; el.textContent = n; layer.appendChild(el); return el; });
+  const hubLabel = document.createElement("span"); hubLabel.className = "mk hub"; hubLabel.textContent = HUB.label; layer.appendChild(hubLabel);
+
+  let W = 1, H = 1;
+  function resize(){
+    W = innerWidth; H = innerHeight;
+    renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix();
+  }
+  // fps-driven quality: step the pixel ratio down, never below 1, never back up
+  let fpsAvg = 60, last = performance.now();
+  function adaptQuality(){
+    const now = performance.now(), dt = now - last; last = now;
+    if (dt > 0 && dt < 250) fpsAvg = fpsAvg * 0.95 + (1000 / dt) * 0.05;
+    if (fpsAvg < 48 && pr > 1) { pr = Math.max(1, pr - 0.25); renderer.setPixelRatio(pr); renderer.setSize(W, H, false); fpsAvg = 56; }
+  }
+  const tmp = new THREE.Vector3(), camDir = new THREE.Vector3(), nrm = new THREE.Vector3();
+  let view = { d: 3, fit: 3 };
+  function render(S, time){
+    const compact = mqCompact.matches, short = mqShort.matches;
+    // keep the whole globe on screen for the wide views; a close-up (dist under 2.5) may overflow on purpose
+    const fill = short ? 0.72 : 0.82;
+    const fitH = (R * 1.08) / (tanHalf * fill), fitW = (R * 1.08) / (tanHalf * camera.aspect * (compact ? 0.92 : 0.6));
+    const need = Math.max(fitH, fitW), wide = Math.min(1, Math.max(0, (S.dist - 2.5) / 0.5));
+    const d = Math.max(S.dist, need * wide + S.dist * (1 - wide));
+    view = { d, fit: need };
+    camera.position.set(0, 0, d); camera.lookAt(0, 0, 0);
+    const hh = d * tanHalf, hw = hh * camera.aspect;
+    group.position.set(S.ox * hw, S.oy * hh, 0); rim.position.copy(group.position);
+    const spin = REDUCED ? 0 : time * 0.6;   // degrees per second of idle drift
+    group.rotation.set(S.lat * D2R, -Math.PI / 2 - (S.lon + spin * S.idle) * D2R, 0);
+    const lit = 1 - S.dim * 0.65;
+    landMat.opacity = 0.92 * lit; gridMat.opacity = 0.13 * lit; rim.material.uniforms.k.value = 0.55 * lit;
+    frostMat.opacity = (0.12 + 0.55 * S.frost) * (1 - S.dim * 0.4); frost.rotation.y = REDUCED ? 0 : time * 0.02;
+    const pulse = REDUCED ? 1 : 1 + 0.18 * Math.sin(time * 3);
+    marks.forEach(m => m.scale.setScalar(Math.max(0.001, S.mark) * pulse));
+    hubMark.scale.setScalar(1.25 * Math.max(0.5, S.mark) * (REDUCED ? 1 : 1 + 0.2 * Math.sin(time * 2.4)));
+    arcs.forEach((a, i) => {
+      const t = Math.min(1, Math.max(0, S.arc * 1.35 - i * ARC_STEP));
+      a.g.setDrawRange(0, t > 0 ? Math.floor(t * SEG) + 1 : 0);
+      const moving = t >= 1 && !REDUCED;
+      a.head.visible = t > 0 && (t < 1 || moving);
+      if (a.head.visible) a.head.position.copy(a.pts[Math.min(SEG, Math.floor((t < 1 ? t : (time * 0.22 + i * 0.27) % 1) * SEG))]);
+    });
+    arcMat.opacity = 0.95 * lit;
+    group.updateMatrixWorld();
+    const place = (el, m, alpha, side = "t") => {
+      m.getWorldPosition(tmp);
+      camDir.copy(camera.position).sub(tmp).normalize();
+      const facing = nrm.copy(m.userData.normal).applyQuaternion(group.quaternion).dot(camDir);
+      tmp.project(camera);
+      const a = alpha * Math.min(1, Math.max(0, (facing - 0.05) / 0.25));   // fades out right at the edge; anything behind the globe stays hidden
+      el.style.opacity = a.toFixed(3);
+      el.style.transform = `translate(${((tmp.x + 1) / 2 * W).toFixed(1)}px, ${((1 - tmp.y) / 2 * H).toFixed(1)}px) translate(${LABEL_SIDE[side] || LABEL_SIDE.t})`;
+    };
+    labels.forEach((el, i) => place(el, marks[i], Math.min(1, S.mark) * lit, ORIGINS[i][3]));
+    place(hubLabel, hubMark, Math.min(1, Math.max(0, S.arc * 1.4 - 0.4)) * lit, HUB.side);
+    adaptQuality();
+    renderer.render(scene, camera);
+  }
+  function globeRect(){
+    group.getWorldPosition(tmp); tmp.project(camera);
+    const r = R / (view.d * tanHalf) * H / 2, x = (tmp.x + 1) / 2 * W, y = (1 - tmp.y) / 2 * H;
+    return { left: x - r, top: y - r, width: 2 * r, height: 2 * r };
+  }
+  resize();
+  return { render, resize, globeRect, group, fps: () => fpsAvg };
+}
+
+async function main(){
+  const hasGsap = !!(window.gsap && window.ScrollTrigger);
+  let THREE = null, globe = null;
+  try { THREE = await import("three"); } catch (e) { console.warn("3D library did not load", e); }
+  if (THREE) { try { globe = makeGlobe(THREE, $("#gl")); } catch (e) { console.warn("WebGL unavailable", e); } }
+  if (!globe) html.classList.add("no-gl");
+  const done = () => { const l = $("#loader"); l.classList.add("out"); setTimeout(() => l.remove(), 800); };
+  if (!hasGsap) { html.classList.add("static"); done(); return; }
+
+  const { gsap, ScrollTrigger } = window;
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.clearScrollMemory("manual");
+  window.scrollTo(0, 0);
+
+  // one state, one key view per chapter (filled in by the build from the chapter roles)
+  const KEYS = ["lon", "lat", "dist", "ox", "oy", "arc", "mark", "frost", "dim", "idle"];
+  const views = () => mqCompact.matches ? CFG.views.compact : CFG.views.wide;
+  const S = Object.assign({}, views()[0]);
+
+  // smooth scrolling (off for reduced motion)
+  let lenis = null;
+  if (!REDUCED && window.Lenis) {
+    lenis = new window.Lenis({ lerp: 0.09, smoothWheel: true });
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    lenis.stop();
+  }
+
+  const chaps = $$(".chap"), navBtns = $$("#chapters button"), bars = $$("#chapters button b");
+  let progress = 0, chapter = 0;
+  function onProgress(p){
+    progress = p;
+    const t = p * LAST; chapter = Math.min(LAST, Math.round(t));
+    navBtns.forEach((b, i) => { b.classList.toggle("on", i === chapter); b.setAttribute("aria-current", i === chapter ? "step" : "false"); });
+    bars.forEach((b, i) => { b.style.transform = `scaleX(${Math.min(1, Math.max(0, t - i + 1)).toFixed(3)})`; });
+    $("#hint").style.opacity = p < 0.04 ? "1" : "0";
+  }
+  const tl = gsap.timeline({ defaults: { duration: 1, ease: "power1.inOut" },
+    scrollTrigger: { trigger: "#track", start: "top top", end: "bottom bottom", scrub: REDUCED ? true : 0.7, invalidateOnRefresh: true,
+      onUpdate: self => onProgress(self.progress), onRefresh: self => onProgress(self.progress) } });
+  for (let i = 0; i < LAST; i++) {
+    const from = {}, to = { immediateRender: i === 0 };
+    KEYS.forEach(k => { from[k] = () => views()[i][k]; to[k] = () => views()[i + 1][k]; });
+    tl.fromTo(S, from, to, i);
+  }
+  chaps.forEach((el, i) => {
+    if (i > 0) tl.fromTo(el, { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out" }, i - 0.42);
+    if (i < LAST) tl.to(el, { autoAlpha: 0, y: -30, duration: 0.3, ease: "power2.in" }, i + 0.28);
+  });
+  tl.set({}, {}, LAST);   // the timeline is exactly LAST units long: chapter i sits at i
+
+  // chapter buttons
+  const chapterY = i => { const st = tl.scrollTrigger; return st.start + (st.end - st.start) * (i / LAST) + (i === LAST ? 2 : 0); };
+  function goto(i){
+    const y = chapterY(i);
+    if (lenis) lenis.scrollTo(y, { duration: 1.8 }); else window.scrollTo({ top: y, behavior: REDUCED ? "auto" : "smooth" });
+  }
+  navBtns.forEach(b => b.addEventListener("click", () => goto(+b.dataset.goto)));
+
+  // draw only while the story is on screen
+  let visible = true, startT = performance.now();
+  if (globe) {
+    const st = ScrollTrigger.create({ trigger: "#track", start: "top bottom", end: "bottom top", onToggle: self => { visible = self.isActive; } });
+    visible = st.isActive || window.scrollY < 10;
+    addEventListener("resize", () => globe.resize());
+    gsap.ticker.add(() => { if (visible && !document.hidden) globe.render(S, (performance.now() - startT) / 1000); });
+    globe.render(S, 0);
+  }
+
+  ScrollTrigger.create({ trigger: ".after", start: "top 72px", end: "bottom top", onToggle: self => $(".nav").classList.toggle("solid", self.isActive) });
+
+  if (DEBUG) window.__intro = { get progress(){ return progress; }, get chapter(){ return chapter; }, chapters: LAST + 1, goto, globeRect: () => globe ? globe.globeRect() : null, get fps(){ return globe ? Math.round(globe.fps()) : 0; } };
+
+  function startExperience(){
+    ScrollTrigger.clearScrollMemory("manual");
+    window.scrollTo(0, 0); if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+    ScrollTrigger.refresh();
+    done();
+    if (lenis) lenis.start();
+    if (!REDUCED) {
+      gsap.from("#c0 .rv", { y: 26, autoAlpha: 0, duration: 1.1, stagger: 0.09, ease: "power3.out", delay: 0.2 });
+      if (globe) gsap.from(globe.group.scale, { x: 0.82, y: 0.82, z: 0.82, duration: 1.8, ease: "power3.out" });
+    }
+  }
+  if (document.fonts && document.fonts.ready) await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]);
+  requestAnimationFrame(startExperience);
+}
+main();
+</script>
+</body>
+</html>

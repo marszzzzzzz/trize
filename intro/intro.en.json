@@ -1,0 +1,216 @@
+{
+ "introParam": "intro",
+ "keepParams": [],
+ "wordmark": "trize",
+ "palette": {
+  "ink": "#1E2328",
+  "ink2": "#2A3036",
+  "panel": "#14171A",
+  "lineDark": "#2F343A",
+  "paper": "#E8EBEE",
+  "line": "#C9CED4",
+  "accent": "#D5DAE0",
+  "accentText": "#4A535C",
+  "accentLight": "#AEB6BF",
+  "highlight": "#F2F4F6",
+  "stone": "#4A535C",
+  "stoneLight": "#8D96A0",
+  "mist": "#AEB6BF",
+  "warn": "#FF8A7A"
+ },
+ "globe": {
+  "particles": "#AEB6BF"
+ },
+ "_comment": "Trize Company globe intro (English). Build with ../intro/build.py.",
+ "lang": "en",
+ "title": "Trize, from Kickstarter to shelves across Asia",
+ "description": "Trize finds athletic-wellness hardware early, launches it on Kickstarter, then takes it to market from Hong Kong.",
+ "brandAria": "Trize: enter the site",
+ "canvasLabel": "3D globe: Los Angeles, South Korea, Japan, Taiwan, Singapore, Europe and the United States, connected to Trize's Hong Kong hub",
+ "enterUrl": "index.html",
+ "skipUrl": "index.html",
+ "fonts": {
+  "href": "fonts.css",
+  "sans": "\"Inter Tight\",system-ui,sans-serif",
+  "latin": "\"Noto Serif Display\",Georgia,serif"
+ },
+ "hub": {
+  "name": "Hong Kong",
+  "label": "Hong Kong",
+  "lat": 22.32,
+  "lon": 114.17,
+  "side": "l"
+ },
+ "origins": [
+  [
+   "Los Angeles",
+   34.05,
+   -118.24
+  ],
+  [
+   "South Korea",
+   36.5,
+   127.8,
+   "l"
+  ],
+  [
+   "Japan",
+   35.68,
+   139.69
+  ],
+  [
+   "Taiwan",
+   25.03,
+   121.56,
+   "r"
+  ],
+  [
+   "Singapore",
+   1.35,
+   103.82
+  ],
+  [
+   "Europe",
+   48.5,
+   9.0
+  ],
+  [
+   "United States",
+   39.8,
+   -98.6
+  ]
+ ],
+ "text": {
+  "loading": "Loading…",
+  "skip": "Enter site",
+  "skipLong": "Skip the intro, ",
+  "skipAria": "Skip the intro and enter the Trize site",
+  "hint": "Scroll",
+  "chaptersAria": "Intro chapters",
+  "chapterAria": "Chapter {n}: {name}",
+  "factsAria": "Key points",
+  "footerAria": "Footer"
+ },
+ "chapters": [
+  {
+   "role": "hero",
+   "nav": "Trize",
+   "status": "Now scaling: Wellscare IASO",
+   "title": "From a Kickstarter page\nto shelves across Asia.",
+   "body": "Trize finds athletic-wellness hardware early, launches it on Kickstarter, then takes it to market from Hong Kong.",
+   "facts": [
+    "Curation",
+    "Kickstarter launch",
+    "Hong Kong hub"
+   ]
+  },
+  {
+   "role": "origins",
+   "nav": "Places",
+   "title": "Made abroad,\nsold across Asia.",
+   "body": "IASO comes from Wellscare in Los Angeles and is made in South Korea. In phase 4, brands go on to Japan, South Korea, Taiwan, Singapore, Europe and the US.",
+   "facts": "@origins",
+   "factsAria": "Places"
+  },
+  {
+   "role": "routes",
+   "nav": "Routes",
+   "title": "Every route runs\nthrough Hong Kong.",
+   "body": "Stock lands in a duty-free Hong Kong warehouse first, then ships out by SF Express and DHL."
+  },
+  {
+   "role": "hub",
+   "nav": "Hong Kong",
+   "title": "The Hong Kong hub",
+   "body": "Bilingual packaging, compliance review and the brand's own online store, set up in three to four weeks.",
+   "facts": [
+    "Duty-free warehouse",
+    "SF Express and DHL",
+    "Bilingual packaging"
+   ],
+   "factsAria": "Hong Kong hub"
+  },
+  {
+   "role": "offer",
+   "nav": "Start",
+   "title": "Bring us a product,\nor meet IASO.",
+   "body": "Tell us what you've built and how far along it is; the form takes about two minutes. IASO, our current launch, has its own page.",
+   "brief": "The partner form takes about two minutes.",
+   "cta": {
+    "label": "Partner with us",
+    "url": "index.html#partner"
+   },
+   "secondary": {
+    "label": "See IASO",
+    "url": "index.html#iaso"
+   }
+  }
+ ],
+ "steps": {
+  "title": "From first call to shelves",
+  "lead": "Four phases, in order. Durations are typical.",
+  "items": [
+   {
+    "title": "Scout",
+    "body": "2–3 weeks. Hands-on testing, pricing for Hong Kong and Asia, and an agreement."
+   },
+   {
+    "title": "Launch",
+    "body": "6–8 weeks. Brand refresh, campaign film, pre-launch ads and a 30-day Kickstarter."
+   },
+   {
+    "title": "Localize",
+    "body": "3–4 weeks. Hong Kong warehousing, SF Express and DHL, bilingual packaging and an online store."
+   },
+   {
+    "title": "Scale",
+    "body": "3–12 months, then ongoing. Concept stores, athlete partnerships and cross-border sales."
+   }
+  ]
+ },
+ "faq": {
+  "title": "Questions",
+  "items": [
+   {
+    "q": "What stage should my product be at?",
+    "a": "Anything from a working prototype to a product already on sale. The partner form asks which."
+   },
+   {
+    "q": "How long until it's on sale in Hong Kong?",
+    "a": "Phases 1 to 3 usually add up to 11–15 weeks. It depends on the product."
+   },
+   {
+    "q": "Where do you sell?",
+    "a": "Hong Kong first. In phase 4, brands go on to Japan, South Korea, Taiwan, Singapore, Europe and the US."
+   },
+   {
+    "q": "Where does IASO come from?",
+    "a": "IASO is a Wellscare product from Los Angeles, made in South Korea."
+   }
+  ]
+ },
+ "end": {
+  "title": "Trize Company,\nHong Kong.",
+  "cta": {
+   "label": "Partner with us",
+   "url": "index.html#partner"
+  },
+  "secondary": {
+   "label": "See IASO",
+   "url": "index.html#iaso"
+  }
+ },
+ "footer": {
+  "text": "© 2026 Trize Company, Hong Kong. IASO is made by Wellscare.",
+  "links": [
+   {
+    "label": "Trize site",
+    "url": "index.html"
+   },
+   {
+    "label": "繁體中文",
+    "url": "intro-zh.html"
+   }
+  ]
+ }
+}

@@ -1,0 +1,217 @@
+{
+ "introParam": "intro",
+ "keepParams": [],
+ "wordmark": "trize",
+ "palette": {
+  "ink": "#1E2328",
+  "ink2": "#2A3036",
+  "panel": "#14171A",
+  "lineDark": "#2F343A",
+  "paper": "#E8EBEE",
+  "line": "#C9CED4",
+  "accent": "#D5DAE0",
+  "accentText": "#4A535C",
+  "accentLight": "#AEB6BF",
+  "highlight": "#F2F4F6",
+  "stone": "#4A535C",
+  "stoneLight": "#8D96A0",
+  "mist": "#AEB6BF",
+  "warn": "#FF8A7A"
+ },
+ "globe": {
+  "particles": "#AEB6BF"
+ },
+ "_comment": "Trize Company globe intro (Traditional Chinese). Build with ../intro/build.py.",
+ "lang": "zh-HK",
+ "title": "Trize｜由 Kickstarter 到亞洲貨架",
+ "brandName": "品牌孵化",
+ "description": "Trize 及早發掘運動健康硬件，主理 Kickstarter 上線，再以香港為基地推出市場。",
+ "brandAria": "Trize：進入網站",
+ "canvasLabel": "3D 地球：洛杉磯、南韓、日本、台灣、新加坡、歐洲及美國，連接 Trize 香港樞紐",
+ "enterUrl": "index.html?lang=zh",
+ "skipUrl": "index.html?lang=zh",
+ "fonts": {
+  "href": "fonts-zh.css",
+  "sans": "\"Inter Tight\",\"Noto Sans TC\",\"Noto Sans CJK HK\",\"PingFang HK\",\"Microsoft JhengHei\",sans-serif",
+  "latin": "\"Noto Serif Display\",\"Noto Serif TC\",\"Noto Serif CJK TC\",Georgia,serif"
+ },
+ "hub": {
+  "name": "香港",
+  "label": "香港樞紐",
+  "lat": 22.32,
+  "lon": 114.17,
+  "side": "l"
+ },
+ "origins": [
+  [
+   "洛杉磯",
+   34.05,
+   -118.24
+  ],
+  [
+   "南韓",
+   36.5,
+   127.8,
+   "l"
+  ],
+  [
+   "日本",
+   35.68,
+   139.69
+  ],
+  [
+   "台灣",
+   25.03,
+   121.56,
+   "r"
+  ],
+  [
+   "新加坡",
+   1.35,
+   103.82
+  ],
+  [
+   "歐洲",
+   48.5,
+   9.0
+  ],
+  [
+   "美國",
+   39.8,
+   -98.6
+  ]
+ ],
+ "text": {
+  "loading": "載入中…",
+  "skip": "進入網站",
+  "skipLong": "略過簡介，",
+  "skipAria": "略過簡介，進入 Trize 網站",
+  "hint": "向下捲動",
+  "chaptersAria": "簡介章節",
+  "chapterAria": "第 {n} 章：{name}",
+  "factsAria": "重點",
+  "footerAria": "頁尾"
+ },
+ "chapters": [
+  {
+   "role": "hero",
+   "nav": "開場",
+   "status": "現正擴展：Wellscare IASO",
+   "title": "由 Kickstarter 專頁，\n走到亞洲各地貨架。",
+   "body": "Trize 及早發掘運動健康硬件，主理 Kickstarter 上線，再以香港為基地推出市場。",
+   "facts": [
+    "全球策展",
+    "Kickstarter 上線",
+    "香港樞紐"
+   ]
+  },
+  {
+   "role": "origins",
+   "nav": "地點",
+   "title": "產自海外，\n銷售亞洲。",
+   "body": "IASO 來自洛杉磯的 Wellscare，於南韓製造。到第 4 階段，品牌會再推向日本、南韓、台灣、新加坡、歐洲及美國。",
+   "facts": "@origins",
+   "factsAria": "地點"
+  },
+  {
+   "role": "routes",
+   "nav": "路線",
+   "title": "每條路線\n都經過香港。",
+   "body": "貨品先入香港免稅倉，再經順豐及 DHL 寄出。"
+  },
+  {
+   "role": "hub",
+   "nav": "香港",
+   "title": "香港樞紐",
+   "body": "雙語包裝、合規審核及品牌自家網店，三至四星期內完成設置。",
+   "facts": [
+    "免稅倉儲",
+    "順豐及 DHL",
+    "雙語包裝"
+   ],
+   "factsAria": "香港樞紐"
+  },
+  {
+   "role": "offer",
+   "nav": "開始",
+   "title": "帶產品來找我們，\n或認識 IASO。",
+   "body": "告訴我們你的產品及目前進度，表格約需兩分鐘。IASO 是我們目前推出的產品，有專屬介紹頁。",
+   "brief": "合作申請表格約需兩分鐘。",
+   "cta": {
+    "label": "提交合作申請",
+    "url": "index.html?lang=zh#partner"
+   },
+   "secondary": {
+    "label": "查看 IASO",
+    "url": "index.html?lang=zh#iaso"
+   }
+  }
+ ],
+ "steps": {
+  "title": "由第一次會面到上架",
+  "lead": "四個階段依次進行，所需時間為一般情況。",
+  "items": [
+   {
+    "title": "發掘與評估",
+    "body": "2–3 星期。親身測試產品、制定香港及亞洲定價，並簽訂協議。"
+   },
+   {
+    "title": "眾籌上線",
+    "body": "6–8 星期。品牌重塑、宣傳影片、預熱廣告及 30 天 Kickstarter。"
+   },
+   {
+    "title": "香港落地",
+    "body": "3–4 星期。香港倉儲、順豐及 DHL、雙語包裝及品牌網店。"
+   },
+   {
+    "title": "全球擴展",
+    "body": "3–12 個月，之後持續進行。概念店、運動員合作及跨境銷售。"
+   }
+  ]
+ },
+ "faq": {
+  "title": "常見問題",
+  "items": [
+   {
+    "q": "產品要去到甚麼階段？",
+    "a": "由可運作原型到已在銷售都可以，合作申請表格會問你目前的階段。"
+   },
+   {
+    "q": "要多久才可以在香港開售？",
+    "a": "第 1 至第 3 階段一般合共 11 至 15 星期，視乎產品而定。"
+   },
+   {
+    "q": "會在哪些地方銷售？",
+    "a": "先在香港，到第 4 階段再推向日本、南韓、台灣、新加坡、歐洲及美國。"
+   },
+   {
+    "q": "IASO 從哪裡來？",
+    "a": "IASO 是洛杉磯 Wellscare 的產品，於南韓製造。"
+   }
+  ]
+ },
+ "end": {
+  "title": "Trize Company，\n香港。",
+  "cta": {
+   "label": "提交合作申請",
+   "url": "index.html?lang=zh#partner"
+  },
+  "secondary": {
+   "label": "查看 IASO",
+   "url": "index.html?lang=zh#iaso"
+  }
+ },
+ "footer": {
+  "text": "© 2026 Trize Company，香港。IASO 由 Wellscare 製造。",
+  "links": [
+   {
+    "label": "Trize 主頁",
+    "url": "index.html?lang=zh"
+   },
+   {
+    "label": "English",
+    "url": "intro.html"
+   }
+  ]
+ }
+}
