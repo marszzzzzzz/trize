@@ -15,8 +15,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trize, from Kickstarter to shelves across Asia</title>
 <meta name="description" content="Trize finds athletic-wellness hardware early, launches it on Kickstarter, then takes it to market from Hong Kong.">
-<meta name="theme-color" content="#1E2328">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 64 64&#x27;%3E%3Crect width=&#x27;64&#x27; height=&#x27;64&#x27; rx=&#x27;12&#x27; fill=&#x27;%2314171A&#x27;/%3E%3Ctext x=&#x27;32&#x27; y=&#x27;45&#x27; font-family=&#x27;Georgia%2Cserif&#x27; font-size=&#x27;38&#x27; text-anchor=&#x27;middle&#x27; fill=&#x27;%23D5DAE0&#x27;%3Et%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#E9EDF0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 64 64&#x27;%3E%3Crect width=&#x27;64&#x27; height=&#x27;64&#x27; rx=&#x27;12&#x27; fill=&#x27;%23111315&#x27;/%3E%3Ctext x=&#x27;32&#x27; y=&#x27;45&#x27; font-family=&#x27;Georgia%2Cserif&#x27; font-size=&#x27;38&#x27; text-anchor=&#x27;middle&#x27; fill=&#x27;%232A3036&#x27;%3Et%3C/text%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,35 +25,35 @@
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js" } }</script>
 <style>
 :root{
-  --ink:#1E2328;
-  --ink2:#2A3036;
-  --panel:#14171A;
-  --line-dark:#2F343A;
-  --paper:#E8EBEE;
-  --line:#C9CED4;
-  --accent:#D5DAE0;
-  --accent-text:#4A535C;
-  --accent-light:#AEB6BF;
-  --highlight:#F2F4F6;
-  --stone:#4A535C;
-  --stone-light:#8D96A0;
-  --mist:#AEB6BF;
-  --warn:#FF8A7A;
-  --accent-hover:#DADEE4;
-  --accent-line:rgba(174,182,191,0.55);
-  --accent-wash:rgba(213,218,224,0.16);
-  --label-bg:rgba(30,35,40,0.82);
-  --glow:#2E3237;
-  --shade-90:rgba(18,21,24,0.9);
-  --highlight-18:rgba(242,244,246,0.18);
-  --highlight-20:rgba(242,244,246,0.2);
-  --ink-55:rgba(30,35,40,0.55);
-  --ink-60:rgba(30,35,40,0.6);
-  --ink-78:rgba(30,35,40,0.78);
-  --ink-85:rgba(30,35,40,0.85);
-  --ink-86:rgba(30,35,40,0.86);
-  --ink-90:rgba(30,35,40,0.9);
-  --ink-94:rgba(30,35,40,0.94);
+  --ink:#E9EDF0;
+  --ink2:#DDE2E7;
+  --panel:#111315;
+  --line-dark:#C9CED4;
+  --paper:#EEF1F3;
+  --line:#CDD2D8;
+  --accent:#2A3036;
+  --accent-text:#3F4750;
+  --accent-light:#3F4750;
+  --highlight:#111315;
+  --stone:#3F4750;
+  --stone-light:#56606B;
+  --mist:#2E353C;
+  --warn:#B3261E;
+  --accent-hover:#44494E;
+  --accent-line:rgba(63,71,80,0.55);
+  --accent-wash:rgba(42,48,54,0.16);
+  --label-bg:rgba(233,237,240,0.82);
+  --glow:#FFFFFF;
+  --shade-90:rgba(140,142,144,0.9);
+  --highlight-18:rgba(17,19,21,0.18);
+  --highlight-20:rgba(17,19,21,0.2);
+  --ink-55:rgba(233,237,240,0.55);
+  --ink-60:rgba(233,237,240,0.6);
+  --ink-78:rgba(233,237,240,0.78);
+  --ink-85:rgba(233,237,240,0.85);
+  --ink-86:rgba(233,237,240,0.86);
+  --ink-90:rgba(233,237,240,0.9);
+  --ink-94:rgba(233,237,240,0.94);
   --sans:"Inter Tight",system-ui,sans-serif;
   --latin:"Noto Serif Display",Georgia,serif;
   --pad:clamp(20px,5vw,72px);
@@ -264,31 +264,66 @@ h1,h2,h3{margin:0;font-weight:500;text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){.hint i,.loader .bar i{animation:none}.btn{transition:none}}
 </style>
 <style id="trize-look">
-.chap h1,.chap h2,.how-h h2,.faq h2,.end h2{font-family:var(--latin);font-weight:560;font-stretch:78%;text-transform:uppercase;letter-spacing:-.005em;line-height:.98}
+/* ground: misty film photo under a silver veil, white halation behind the globe */
+html{background:linear-gradient(180deg,rgba(244,246,248,.78) 0%,rgba(226,231,236,.86) 100%),url(img/light-hero.webp) 70% 30%/cover fixed #E9EDF0}
+body{color:#111315;background:radial-gradient(52% 58% at 72% 44%,rgba(255,255,255,.92) 0%,rgba(255,255,255,.35) 45%,rgba(255,255,255,0) 72%)}
+.vlines{position:fixed;inset:0;z-index:1;pointer-events:none}
+.vlines div{position:relative;height:100%;width:min(100%,1752px);margin-inline:auto}
+.vlines i{position:absolute;top:0;bottom:0;width:1px;background:rgba(17,19,21,.07)}
+@media (max-width:719px){.vlines{display:none}}
+/* floating frosted pill nav, as on the site */
+.nav{top:14px;left:max(14px,calc((100% - 1460px)/2));right:max(14px,calc((100% - 1460px)/2));padding:8px 10px 8px 20px;border-radius:24px;background:rgba(240,243,246,.58);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);border:2px solid rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(17,19,21,.06),0 12px 32px rgba(17,19,21,.10),inset 0 1px 0 #fff}
+.nav.solid{background:rgba(240,243,246,.9)}
+.brand{align-items:center}
+.tlogo{height:34px;width:auto;filter:drop-shadow(0 1px 0 rgba(255,255,255,.7))}
+.loader .tlogo{height:48px}
+.brand .zh{color:#3F4750}
+.chapters button{color:#56606B}
+.chapters button.on{color:#111315}
+.chapters button i{background:rgba(17,19,21,.12)}
+.chapters button i b{background:#111315}
+/* type: condensed uppercase editorial serif, sans UI */
+.chap h1,.chap h2,.how-h h2,.faq h2,.end h2{font-family:var(--latin);font-weight:600;font-stretch:72%;text-transform:uppercase;letter-spacing:-.01em;line-height:.98;color:#0E1012}
 :lang(zh-HK) .chap h1,:lang(zh-HK) .chap h2,:lang(zh-HK) .how-h h2,:lang(zh-HK) .faq h2,:lang(zh-HK) .end h2{font-weight:600;font-stretch:100%;letter-spacing:.02em;line-height:1.24}
-.brand .wm,.loader .wm{font-family:var(--sans);font-weight:700;letter-spacing:-.03em;margin-right:0;color:var(--highlight);text-transform:none}
-.btn{border-radius:999px;text-transform:uppercase;letter-spacing:.02em;font-weight:600}
-.btn-main{background:linear-gradient(180deg,#FFFFFF 0%,#F4F6F8 45%,#E1E5EA 100%);color:#111315;box-shadow:0 0 0 1.5px rgba(17,19,21,.16),0 8px 20px rgba(0,0,0,.25),inset 0 2px 1px #fff,inset 0 -4px 8px rgba(17,19,21,.1)}
-.btn-main:hover{background:linear-gradient(180deg,#FFFFFF 0%,#EEF1F4 100%)}
-.btn-line{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
-.chapters button{text-transform:uppercase;letter-spacing:.06em}
-.mk{border-radius:999px;padding:3px 10px}
-.facts li{text-transform:uppercase;letter-spacing:.04em}
-.skip .long{margin-right:.32em}
 .chap h1{font-size:clamp(38px,4.9vw,70px)}
 .chap h2{font-size:clamp(32px,3.9vw,56px)}
 :lang(zh-HK) .chap h1{font-size:clamp(30px,3.9vw,54px)}
 :lang(zh-HK) .chap h2{font-size:clamp(28px,3.4vw,46px)}
+.chap p{color:#2E353C}
+.chap .ch-n{font-family:var(--sans);font-weight:600;font-size:15px;letter-spacing:.04em;color:#56606B}
+.facts li{text-transform:uppercase;letter-spacing:.04em;color:#111315}
+.facts li::before{background:#111315}
+.status{color:#111315}
+.status i{background:#18B866;box-shadow:none}
+/* globe labels: frosted pills */
+.mk{border-radius:999px;padding:3px 10px;background:rgba(255,255,255,.72);border-color:rgba(255,255,255,.95);color:#111315;box-shadow:0 2px 8px rgba(17,19,21,.10)}
+.mk.hub{background:#111315;border-color:#111315;color:#fff}
+/* buttons: white glossy pills / glass outline */
+.btn{border-radius:999px;text-transform:uppercase;letter-spacing:.02em;font-weight:600}
+.btn-main{background:linear-gradient(180deg,#FFFFFF 0%,#F4F6F8 45%,#E1E5EA 100%);color:#111315;box-shadow:0 0 0 1.5px rgba(17,19,21,.16),0 8px 20px rgba(17,19,21,.16),inset 0 2px 1px #fff,inset 0 -4px 8px rgba(17,19,21,.1)}
+.btn-main:hover{background:linear-gradient(180deg,#FFFFFF 0%,#EEF1F4 100%)}
+.btn-line{color:#111315;background:rgba(255,255,255,.4);box-shadow:inset 0 0 0 1.5px rgba(17,19,21,.22)}
+.btn-line:hover{background:rgba(255,255,255,.7)}
+.skip .long{margin-right:.32em}
+/* offer chapter: frosted glass panel */
+.chap-last .chap-in{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%);border:2px solid rgba(255,255,255,.9);border-radius:28px;box-shadow:0 0 0 1px rgba(17,19,21,.06),0 16px 40px rgba(17,19,21,.10),inset 0 2px 2px #fff}
+/* after section: light brand page with glass cards */
+.after{background:linear-gradient(180deg,#EEF1F3 0%,#E3E7EB 100%);color:#111315}
+.steps li,.faq-list>*{background:rgba(255,255,255,.55);border:2px solid rgba(255,255,255,.9);border-radius:24px;padding:22px 22px 24px;box-shadow:0 0 0 1px rgba(17,19,21,.06),0 12px 30px rgba(17,19,21,.07),inset 0 2px 2px #fff}
+.steps::before,.steps li::before{display:none}
+.steps{row-gap:16px}
+.sn{background:#fff;box-shadow:inset 0 0 0 1.5px #2A3036;color:#111315;font-family:var(--latin)}
+.steps h3,.faq h3{text-transform:uppercase;letter-spacing:.02em}
 </style>
 </head>
 <body>
-<canvas id="gl" role="img" aria-label="3D globe: Los Angeles, South Korea, Japan, Taiwan, Singapore, Europe and the United States, connected to Trize&#x27;s Hong Kong hub"></canvas>
+<canvas id="gl" role="img" aria-label="3D globe: Los Angeles, South Korea, Japan, Taiwan, Singapore, Europe and the United States, connected to Trize&#x27;s Hong Kong hub"></canvas><div class="vlines" aria-hidden="true"><div><i style="left:5.77%"></i><i style="left:27.86%"></i><i style="left:49.94%"></i><i style="left:72.09%"></i><i style="left:94.18%"></i></div></div>
 <div class="labels" id="labels" aria-hidden="true"></div>
 
-<div class="loader" id="loader" role="status"><span class="wm">trize</span><span class="bar"><i></i></span><p>Loading…</p></div>
+<div class="loader" id="loader" role="status"><svg class="tlogo" viewBox="0 0 196 56" aria-hidden="true"><defs><linearGradient id="tlA1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D0D7"/><stop offset=".45" stop-color="#7C8691"/><stop offset=".55" stop-color="#B3BBC4"/><stop offset="1" stop-color="#58626C"/></linearGradient><linearGradient id="tlB1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C2C9D0"/><stop offset=".5" stop-color="#6B7580"/><stop offset="1" stop-color="#AEB6BF"/></linearGradient></defs><rect x="3" y="5" width="46" height="46" rx="9" fill="none" stroke="url(#tlB1)" stroke-width="2.4"/><ellipse cx="19.5" cy="28" rx="10.5" ry="18.5" fill="none" stroke="url(#tlB1)" stroke-width="3"/><ellipse cx="32.5" cy="28" rx="10.5" ry="18.5" fill="none" stroke="url(#tlB1)" stroke-width="3"/><text x="60" y="43" font-family="Inter Tight,Inter,system-ui,sans-serif" font-weight="700" font-size="46" letter-spacing="-1.5" fill="url(#tlA1)" stroke="rgba(60,66,72,.35)" stroke-width=".8">trize</text></svg><span class="bar"><i></i></span><p>Loading…</p></div>
 
 <header class="nav">
-  <a class="brand" data-href="index.html" href="index.html" aria-label="Trize: enter the site"><span class="wm">trize</span></a>
+  <a class="brand" data-href="index.html" href="index.html" aria-label="Trize: enter the site"><svg class="tlogo" viewBox="0 0 196 56" aria-hidden="true"><defs><linearGradient id="tlA2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D0D7"/><stop offset=".45" stop-color="#7C8691"/><stop offset=".55" stop-color="#B3BBC4"/><stop offset="1" stop-color="#58626C"/></linearGradient><linearGradient id="tlB2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C2C9D0"/><stop offset=".5" stop-color="#6B7580"/><stop offset="1" stop-color="#AEB6BF"/></linearGradient></defs><rect x="3" y="5" width="46" height="46" rx="9" fill="none" stroke="url(#tlB2)" stroke-width="2.4"/><ellipse cx="19.5" cy="28" rx="10.5" ry="18.5" fill="none" stroke="url(#tlB2)" stroke-width="3"/><ellipse cx="32.5" cy="28" rx="10.5" ry="18.5" fill="none" stroke="url(#tlB2)" stroke-width="3"/><text x="60" y="43" font-family="Inter Tight,Inter,system-ui,sans-serif" font-weight="700" font-size="46" letter-spacing="-1.5" fill="url(#tlA2)" stroke="rgba(60,66,72,.35)" stroke-width=".8">trize</text></svg></a>
   <nav class="chapters" id="chapters" aria-label="Intro chapters">
     <button type="button" data-goto="0" aria-label="Chapter 1: Trize"><i><b></b></i>Trize</button>
     <button type="button" data-goto="1" aria-label="Chapter 2: Places"><i><b></b></i>Places</button>
@@ -311,7 +346,7 @@ h1,h2,h3{margin:0;font-weight:500;text-wrap:pretty}
   </section>
   <section class="chap" id="c1" aria-labelledby="c1h">
     <div class="chap-in">
-      <span class="ch-n" aria-hidden="true">01</span>
+      <span class="ch-n" aria-hidden="true">01 / 04</span>
       <h2 id="c1h">Made abroad,<br>sold across Asia.</h2>
       <p>IASO comes from Wellscare in Los Angeles and is made in South Korea. In phase 4, brands go on to Japan, South Korea, Taiwan, Singapore, Europe and the US.</p>
       <ul class="facts" aria-label="Places"><li>Los Angeles</li><li>South Korea</li><li>Japan</li><li>Taiwan</li><li>Singapore</li><li>Europe</li><li>United States</li></ul>
@@ -319,7 +354,7 @@ h1,h2,h3{margin:0;font-weight:500;text-wrap:pretty}
   </section>
   <section class="chap" id="c2" aria-labelledby="c2h">
     <div class="chap-in">
-      <span class="ch-n" aria-hidden="true">02</span>
+      <span class="ch-n" aria-hidden="true">02 / 04</span>
       <h2 id="c2h">Every route runs<br>through Hong Kong.</h2>
       <p>Stock lands in a duty-free Hong Kong warehouse first, then ships out by SF Express and DHL.</p>
       
@@ -327,7 +362,7 @@ h1,h2,h3{margin:0;font-weight:500;text-wrap:pretty}
   </section>
   <section class="chap" id="c3" aria-labelledby="c3h">
     <div class="chap-in">
-      <span class="ch-n" aria-hidden="true">03</span>
+      <span class="ch-n" aria-hidden="true">03 / 04</span>
       <h2 id="c3h">The Hong Kong hub</h2>
       <p>Bilingual packaging, compliance review and the brand&#x27;s own online store, set up in three to four weeks.</p>
       <ul class="facts" aria-label="Hong Kong hub"><li>Duty-free warehouse</li><li>SF Express and DHL</li><li>Bilingual packaging</li></ul>
@@ -336,7 +371,7 @@ h1,h2,h3{margin:0;font-weight:500;text-wrap:pretty}
   <section class="chap chap-last" id="c4" aria-labelledby="cLastH">
     <div class="chap-in no-tiles">
       <div>
-        <span class="ch-n" aria-hidden="true">04</span>
+        <span class="ch-n" aria-hidden="true">04 / 04</span>
         <h2 id="cLastH">Bring us a product,<br>or meet IASO.</h2>
         <p>Tell us what you&#x27;ve built and how far along it is; the form takes about two minutes. IASO, our current launch, has its own page.</p>
         <p class="brief">The partner form takes about two minutes.</p>
@@ -385,7 +420,7 @@ h1,h2,h3{margin:0;font-weight:500;text-wrap:pretty}
   </div>
 </main>
 
-<script type="application/json" id="intro-config">{"chapterCount":5,"origins":[["Los Angeles",34.05,-118.24],["South Korea",36.5,127.8,"l"],["Japan",35.68,139.69],["Taiwan",25.03,121.56,"r"],["Singapore",1.35,103.82],["Europe",48.5,9.0],["United States",39.8,-98.6]],"hub":{"lat":22.32,"lon":114.17,"label":"Hong Kong","side":"l"},"views":{"wide":[{"lon":96.17,"lat":14.0,"dist":3.2,"ox":0.36,"oy":0.0,"arc":0.0,"mark":0.0,"frost":0.35,"dim":0.0,"idle":1.0},{"lon":84.0,"lat":24.0,"dist":3.0,"ox":0.34,"oy":0.0,"arc":0.0,"mark":1.0,"frost":0.35,"dim":0.0,"idle":0.0},{"lon":124.17,"lat":-7.68,"dist":3.0,"ox":0.34,"oy":0.0,"arc":1.0,"mark":1.0,"frost":0.45,"dim":0.0,"idle":0.0},{"lon":114.17,"lat":22.32,"dist":2.45,"ox":0.3,"oy":0.0,"arc":1.0,"mark":1.0,"frost":1.0,"dim":0.0,"idle":0.0},{"lon":132.17,"lat":14.0,"dist":3.6,"ox":0.0,"oy":0.0,"arc":1.0,"mark":0.7,"frost":0.5,"dim":0.62,"idle":1.0}],"compact":[{"lon":96.17,"lat":14.0,"dist":3.9,"ox":0.0,"oy":0.2,"arc":0.0,"mark":0.0,"frost":0.35,"dim":0.0,"idle":1.0},{"lon":84.0,"lat":24.0,"dist":3.7,"ox":0.0,"oy":0.2,"arc":0.0,"mark":1.0,"frost":0.35,"dim":0.0,"idle":0.0},{"lon":124.17,"lat":-7.68,"dist":3.7,"ox":0.0,"oy":0.2,"arc":1.0,"mark":1.0,"frost":0.45,"dim":0.0,"idle":0.0},{"lon":114.17,"lat":22.32,"dist":2.55,"ox":0.0,"oy":0.14,"arc":1.0,"mark":1.0,"frost":1.0,"dim":0.0,"idle":0.0},{"lon":132.17,"lat":14.0,"dist":4.4,"ox":0.0,"oy":0.3,"arc":1.0,"mark":0.7,"frost":0.5,"dim":0.62,"idle":1.0}]},"colors":{"core":"#22272C","rim":"#D5DAE0","grid":"#D5DAE0","land":"#AEB6BF","marker":"#AEB6BF","route":"#AEB6BF","hub":"#F2F4F6","particles":"#AEB6BF"},"keepParams":[],"introParam":"intro","enterUrl":"index.html","contact":null,"text":{"tilesCount":"Swipe to see all {n}"}}</script>
+<script type="application/json" id="intro-config">{"chapterCount":5,"origins":[["Los Angeles",34.05,-118.24],["South Korea",36.5,127.8,"l"],["Japan",35.68,139.69],["Taiwan",25.03,121.56,"r"],["Singapore",1.35,103.82],["Europe",48.5,9.0],["United States",39.8,-98.6]],"hub":{"lat":22.32,"lon":114.17,"label":"Hong Kong","side":"l"},"views":{"wide":[{"lon":96.17,"lat":14.0,"dist":3.2,"ox":0.36,"oy":0.0,"arc":0.0,"mark":0.0,"frost":0.35,"dim":0.0,"idle":1.0},{"lon":84.0,"lat":24.0,"dist":3.0,"ox":0.34,"oy":0.0,"arc":0.0,"mark":1.0,"frost":0.35,"dim":0.0,"idle":0.0},{"lon":124.17,"lat":-7.68,"dist":3.0,"ox":0.34,"oy":0.0,"arc":1.0,"mark":1.0,"frost":0.45,"dim":0.0,"idle":0.0},{"lon":114.17,"lat":22.32,"dist":2.45,"ox":0.3,"oy":0.0,"arc":1.0,"mark":1.0,"frost":1.0,"dim":0.0,"idle":0.0},{"lon":132.17,"lat":14.0,"dist":3.6,"ox":0.0,"oy":0.0,"arc":1.0,"mark":0.7,"frost":0.5,"dim":0.62,"idle":1.0}],"compact":[{"lon":96.17,"lat":14.0,"dist":3.9,"ox":0.0,"oy":0.2,"arc":0.0,"mark":0.0,"frost":0.35,"dim":0.0,"idle":1.0},{"lon":84.0,"lat":24.0,"dist":3.7,"ox":0.0,"oy":0.2,"arc":0.0,"mark":1.0,"frost":0.35,"dim":0.0,"idle":0.0},{"lon":124.17,"lat":-7.68,"dist":3.7,"ox":0.0,"oy":0.2,"arc":1.0,"mark":1.0,"frost":0.45,"dim":0.0,"idle":0.0},{"lon":114.17,"lat":22.32,"dist":2.55,"ox":0.0,"oy":0.14,"arc":1.0,"mark":1.0,"frost":1.0,"dim":0.0,"idle":0.0},{"lon":132.17,"lat":14.0,"dist":4.4,"ox":0.0,"oy":0.3,"arc":1.0,"mark":0.7,"frost":0.5,"dim":0.62,"idle":1.0}]},"colors":{"core":"#DCE1E6","rim":"#FFFFFF","grid":"#7D8791","land":"#4A535C","marker":"#111315","route":"#2A3036","hub":"#111315","particles":"#FFFFFF"},"keepParams":[],"introParam":"intro","enterUrl":"index.html","contact":null,"text":{"tilesCount":"Swipe to see all {n}"}}</script>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
