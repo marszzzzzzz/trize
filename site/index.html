@@ -124,6 +124,17 @@ body[data-view=lab] .menu{background:rgba(30,34,40,.9)}
 .hero-b .ctas .pill{height:calc(var(--u)*64);padding:0 calc(var(--u)*26)}
 :lang(zh-HK) .hero-b h1{font-size:calc(var(--u)*76);line-height:1.22;letter-spacing:.02em;font-weight:600}
 :lang(zh-HK) .hero-b .lede{top:calc(var(--u)*690);line-height:1.7}
+.hero-b .incub{position:absolute;left:calc(var(--u)*146);top:calc(var(--u)*950);width:calc(var(--u)*1110);display:flex;align-items:center;gap:calc(var(--u)*34);margin:0}
+.incub .ilbl{flex:none;padding-right:calc(var(--u)*34);border-right:1.5px solid rgba(17,19,21,.16);font:600 max(11px,calc(var(--u)*17))/1.25 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.incub .rail{position:relative;flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.incub .track{display:flex;width:max-content;animation:incub 30s linear infinite}
+.incub ul{display:flex;align-items:center;margin:0;padding:0;list-style:none}
+.incub li{flex:none;padding:0 calc(var(--u)*46);font:700 max(19px,calc(var(--u)*32))/1.3 var(--sans);letter-spacing:-.01em;color:#6B747E;white-space:nowrap}
+.incub li a{color:inherit;text-decoration:none}
+.incub li img{display:block;height:max(28px,calc(var(--u)*46));width:auto}
+.incub:hover .track,.incub:focus-within .track{animation-play-state:paused}
+@keyframes incub{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.incub .rail{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.incub li:first-child{padding-left:0}}
 </style>
 <section class="hero hero-b" id="top" aria-labelledby="bH1">
   <div class="frame">
@@ -131,6 +142,15 @@ body[data-view=lab] .menu{background:rgba(30,34,40,.9)}
     <h1 id="bH1" data-t="b.h1">EMPOWERING GLOBAL INNOVATION.<br>ROOTED IN HONG KONG,<br>ACCELERATING THE FUTURE.</h1>
     <p class="lede" data-t="b.lede">Trize curates the world's most advanced athletic wellness &amp; lifestyle breakthroughs—incubating next-generation brands from global Kickstarter discovery to Asian and international markets from our hub in Hong Kong.</p>
     <div class="ctas"><a class="pill" href="#launch" data-t="b.cta1">EXPLORE OUR PORTFOLIO</a><a class="pill" href="#process" data-t="b.cta2">HOW WE INCUBATE →</a></div>
+    <!-- Brands in incubation. To add a logo and link, replace a name in ALL FOUR lists, e.g.
+         <li><a href="https://…" target="_blank" rel="noopener"><img src="img/brands/daydaynew.webp" alt="Daydaynew"></a></li>
+         The first list is the one screen readers hear; the other three only fill the loop. -->
+    <div class="incub" role="group" aria-labelledby="incubL">
+      <p class="ilbl" id="incubL" data-t="b.incub">NOW INCUBATING</p>
+      <div class="rail"><div class="track">
+        <ul><li>Daydaynew</li><li>伴你學</li><li>Chalotte Jewelry</li></ul><ul aria-hidden="true"><li>Daydaynew</li><li>伴你學</li><li>Chalotte Jewelry</li></ul><ul aria-hidden="true"><li>Daydaynew</li><li>伴你學</li><li>Chalotte Jewelry</li></ul><ul aria-hidden="true"><li>Daydaynew</li><li>伴你學</li><li>Chalotte Jewelry</li></ul>
+      </div></div>
+    </div>
   </div>
 </section>
 
@@ -524,6 +544,10 @@ body{font-size:16px}
 .hero-b .lede{font-size:16px;max-width:36em}
 .hero-b .ctas,.hero-l .ctas{flex-wrap:wrap;gap:12px}
 .hero-b .ctas .pill,.hero-l .ctas .pill{height:50px;width:auto;padding:0 22px;font-size:14px}
+.hero-b .incub{position:static;width:100%;flex-direction:column;align-items:flex-start;gap:8px;margin-top:10px}
+.incub .ilbl{padding-right:0;border-right:0;font-size:12px}
+.incub .rail{width:100%;flex:none}
+.incub li{padding:0 22px;font-size:19px}
 :lang(zh-HK) .hero-b h1{font-size:clamp(30px,7.2vw,54px)}
 .hero-l{background-position:46% 18%;height:auto}
 .hero-l::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,23,27,.25) 0,rgba(20,23,27,0) 30%,rgba(20,23,27,.72) 62%,#1E2328 100%)}
@@ -637,7 +661,7 @@ const IMG = {iaso: 'img/iaso.webp', ultra: 'img/ultra.webp'};
 const T = {
 en: {
  'a.skip':'Skip to content','nav.about':'ABOUT TRIZE','nav.curation':'GLOBAL CURATION','nav.incubation':'KICKSTARTER & INCUBATION','nav.hub':'HONG KONG HUB','nav.partner':'PARTNER WITH US →','nav.partner2':'PARTNER WITH US','nav.collection':'COLLECTION','nav.system':'THE IASO SYSTEM','nav.science':'SCIENCE & RECOVERY','nav.lab':'TRIZE LAB','nav.compare':'COMPARE THE SYSTEM','nav.how':'IASO IN 30 SECONDS','nav.back':'TRIZE COMPANY','nav.cart':'Cart','nav.menu':'Menu','nav.close':'Close','nav.home':'Trize home','lang.lbl':'Language:','lang.to':'切換至繁體中文',
- 'b.eyebrow1':'TRIZE COMPANY','b.eyebrow2':'GLOBAL CURATION & BRAND INCUBATOR','b.h1':'EMPOWERING GLOBAL INNOVATION.\nROOTED IN HONG KONG,\nACCELERATING THE FUTURE.','b.lede':"Trize curates the world's most advanced athletic wellness & lifestyle breakthroughs—incubating next-generation brands from global Kickstarter discovery to Asian and international markets from our hub in Hong Kong.",'b.cta1':'EXPLORE OUR PORTFOLIO','b.cta2':'HOW WE INCUBATE →',
+ 'b.eyebrow1':'TRIZE COMPANY','b.eyebrow2':'GLOBAL CURATION & BRAND INCUBATOR','b.h1':'EMPOWERING GLOBAL INNOVATION.\nROOTED IN HONG KONG,\nACCELERATING THE FUTURE.','b.lede':"Trize curates the world's most advanced athletic wellness & lifestyle breakthroughs—incubating next-generation brands from global Kickstarter discovery to Asian and international markets from our hub in Hong Kong.",'b.cta1':'EXPLORE OUR PORTFOLIO','b.cta2':'HOW WE INCUBATE →','b.incub':'NOW INCUBATING',
  'e.h':'THE TRIZE ECOSYSTEM','e.1t':'GLOBAL CURATION','e.1d':'Scouring the world for breakthrough athletic wellness & tech-forward innovations, from lab-tested prototypes to Kickstarter icons.','e.2t':'INCUBATION & CROWDFUNDING','e.2d':'Comprehensive incubation, market entry, global Kickstarter campaign mentorship, and localized brand engineering.','e.3t':'HONG KONG HUB TO THE WORLD','e.3d':'Using Hong Kong as our strategic springboard to scale, launch, and market cutting-edge brands across Asia and global markets.',
  'f.title':'FEATURED LAUNCH: IASO','f.tag':'NOW SCALING: Wellscare IASO Wearable Cold Laser','f.go':'ENTER TRIZE × IASO →',
  'p.h':'FROM KICKSTARTER TO GLOBAL SCALE','p.note':'Four phases, in order. Durations are typical and depend on the product.','p.doneLabel':'Milestone','p.weeks':'{a}–{b} WEEKS','p.open':'Ongoing',
@@ -660,7 +684,7 @@ en: {
 },
 zh: {
  'a.skip':'跳至主要內容','nav.about':'關於 TRIZE','nav.curation':'全球策展','nav.incubation':'眾籌與孵化','nav.hub':'香港樞紐','nav.partner':'合作申請 →','nav.partner2':'合作申請','nav.collection':'產品系列','nav.system':'IASO 系統','nav.science':'科學與修復','nav.lab':'TRIZE 主站','nav.compare':'規格比較','nav.how':'30 秒認識 IASO','nav.back':'TRIZE 主站','nav.cart':'購物車','nav.menu':'選單','nav.close':'關閉','nav.home':'Trize 主頁','lang.lbl':'語言：','lang.to':'Switch to English',
- 'b.eyebrow1':'TRIZE COMPANY','b.eyebrow2':'全球策展與品牌孵化','b.h1':'匯聚全球前沿創新。\n立足香港，\n加速未來品牌起飛。','b.lede':'Trize 策展全球領先的運動健康與生活科技突破，由 Kickstarter 全球發掘開始，以香港為樞紐，把新一代品牌孵化並推向亞洲及國際市場。','b.cta1':'探索策展品牌','b.cta2':'了解孵化流程 →',
+ 'b.eyebrow1':'TRIZE COMPANY','b.eyebrow2':'全球策展與品牌孵化','b.h1':'匯聚全球前沿創新。\n立足香港，\n加速未來品牌起飛。','b.lede':'Trize 策展全球領先的運動健康與生活科技突破，由 Kickstarter 全球發掘開始，以香港為樞紐，把新一代品牌孵化並推向亞洲及國際市場。','b.cta1':'探索策展品牌','b.cta2':'了解孵化流程 →','b.incub':'正在孕育品牌',
  'e.h':'TRIZE 生態系','e.1t':'全球策展','e.1d':'在全球搜羅運動健康與科技前沿的突破產品，由實驗室驗證原型到 Kickstarter 人氣之作。','e.2t':'孵化與眾籌','e.2d':'全面孵化、市場進入、全球 Kickstarter 眾籌指導，以及在地化品牌建構。','e.3t':'由香港走向世界','e.3d':'以香港為策略跳板，把前沿品牌推向亞洲及全球市場。',
  'f.title':'首發旗艦：IASO','f.tag':'現正擴展：Wellscare IASO 穿戴式冷激光','f.go':'進入 TRIZE × IASO →',
  'p.h':'由 KICKSTARTER 到全球規模','p.note':'四個階段依次進行。所需時間為一般情況，視乎產品而定。','p.doneLabel':'階段里程碑','p.weeks':'{a}–{b} 星期','p.open':'持續進行',
