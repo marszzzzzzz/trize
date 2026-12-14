@@ -1,6 +1,6 @@
 # Trize website: handoff
 
-Snapshot of 14 Dec 2026, git tag `v2.6-handoff`. Read this first; `README.md` has the short version.
+Snapshot of 14 Dec 2026, the commit on `main` that added this file. To mark it, tag that commit `v2.6-handoff` on GitHub (Releases → Draft a new release → Choose a tag → type `v2.6-handoff`, target `main`). Read this first; `README.md` has the short version.
 
 ## Where things are
 
