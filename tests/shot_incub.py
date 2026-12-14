@@ -6,7 +6,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
 srv=socketserver.TCPServer(('127.0.0.1',0),functools.partial(Q,directory=ROOT)); port=srv.server_address[1]
 threading.Thread(target=srv.serve_forever,daemon=True).start()
 with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    b=pw.chromium.launch(executable_path=os.environ.get('CHROME') or None,args=['--no-sandbox'])
     for name,w,h,lang in [('wide',1752,1100,'en'),('laptop',1280,800,'en'),('xga',1024,700,'zh'),('mobile',390,844,'zh'),('mobile-en',390,844,'en')]:
         p=b.new_page(viewport={'width':w,'height':h})
         errs=[]; p.on('pageerror',lambda e: errs.append(str(e)))

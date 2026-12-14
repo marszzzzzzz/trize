@@ -1,4 +1,6 @@
-# Trize Company website (MVP v1)
+# Trize Company website (MVP)
+
+Current state, open items and how to work on it: **[HANDOFF.md](HANDOFF.md)**.
 
 Static, dependency-free site for Trize Company (Hong Kong brand incubator) and its flagship launch, Wellscare IASO.
 
@@ -8,7 +10,7 @@ Static, dependency-free site for Trize Company (Hong Kong brand incubator) and i
 - `src/index.src.html`: page source. Sizes written as `<n>_u` are pixels of the 1752-px reference designs;
   run `python3 tools/build_site.py` to produce `site/index.html`.
 - `intro/`: globe-intro configs, built with the `globe-story-intro` skill (`python3 intro/build.py`).
-- `tests/`: Playwright loop tests (`run.py`), reference overlay (`compare.py`) and text-position measurement (`measure.py`).
+- `tests/`: Playwright loop tests (`run.py`, 358 checks), hero carousel screenshots (`shot_incub.py`), reference overlay (`compare.py`) and text-position measurement (`measure.py`).
 
 ## Settings to change before launch
 All in the `CONFIG` block near the top of the script in `src/index.src.html`:

@@ -2,9 +2,11 @@
 import sys, threading, functools, http.server, socketserver, json, re, os, shutil, tempfile
 from playwright.sync_api import sync_playwright
 
-SRC = '/home/claude/trize/src'
-AXE = '/home/claude/trize/fontpkgs/node_modules/axe-core/axe.min.js'
-SHOTS = '/home/claude/trize/shots'
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.environ.get('TRIZE_SITE', os.path.join(REPO, 'site'))      # the built site to test
+AXE = os.environ.get('AXE_JS', os.path.join(REPO, 'node_modules', 'axe-core', 'axe.min.js'))  # npm i axe-core@4.10.2
+SHOTS = os.environ.get('TRIZE_SHOTS', os.path.join(REPO, 'shots'))
+CHROME = os.environ.get('CHROME')  # e.g. /usr/bin/google-chrome; empty = Playwright's own Chromium
 TAKE_SHOTS = '--shots' in sys.argv
 
 # serve a temp copy so we can make sales-mode variants
@@ -56,7 +58,7 @@ def shot(p, name, full=True):
 VPS = {'wide': {'width': 1752, 'height': 1000}, 'desktop': {'width': 1440, 'height': 900}, 'laptop': {'width': 1280, 'height': 800}, 'small-laptop': {'width': 1200, 'height': 760}, 'panel': {'width': 1100, 'height': 760}, 'xga': {'width': 1024, 'height': 768}, 'tablet': {'width': 834, 'height': 1112}, 'mobile': {'width': 390, 'height': 844}, 'small': {'width': 360, 'height': 740}}
 
 with sync_playwright() as pw:
-    b = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+    b = pw.chromium.launch(executable_path=CHROME or None, args=['--no-sandbox'])
 
     # ---------- 1. Layout sweep: every viewport, both views, both languages ----------
     for vname, vp in VPS.items():
@@ -97,9 +99,10 @@ with sync_playwright() as pw:
         p.goto(URL); p.wait_for_load_state('networkidle')
         # brand page: cart hidden when empty
         check(not p.is_visible('#cartBtn'), f'{vname}: cart hidden on brand page when empty')
-        # featured launch → lab
-        p.click('#launch a.fcard'); p.wait_for_timeout(600)
-        check(p.evaluate('document.body.dataset.view') == 'lab', f'{vname}: featured launch opens IASO page')
+        # featured launch is parked as 'coming soon': not a link; IASO still opens by its address
+        check(p.evaluate("(()=>{const c=document.querySelector('#launch .fcard.soon');return !!c && c.tagName!=='A' && !c.querySelector('a')})()"), f'{vname}: coming-soon card is not a link')
+        p.evaluate("location.hash='#iaso'"); p.wait_for_timeout(600)
+        check(p.evaluate('document.body.dataset.view') == 'lab', f'{vname}: #iaso opens IASO page')
         check(p.evaluate('location.hash') == '#iaso', f'{vname}: hash #iaso')
         check('IASO' in p.title(), f'{vname}: lab title')
         check(p.is_visible('#cartBtn'), f'{vname}: cart visible on lab page')
@@ -271,7 +274,7 @@ with sync_playwright() as pw:
     # ---------- 6. Reduced motion ----------
     ctx, p = new_page(b, VPS['desktop'], reduced=True)
     p.goto(URL); p.wait_for_load_state('networkidle')
-    p.click('#launch a.fcard'); p.wait_for_timeout(100)
+    p.evaluate("location.hash='#iaso'"); p.wait_for_timeout(100)
     check(p.evaluate("getComputedStyle(document.getElementById('viewLab')).animationName") == 'none', 'reduced motion: no view fade')
     ctx.close()
     b.close()

@@ -181,6 +181,8 @@ body[data-view=lab] .dcard{--gline:rgba(255,255,255,.34)}
 @keyframes breathe{50%{box-shadow:0 0 3px rgba(34,229,132,.3)}}
 .fcard .go{position:absolute;right:calc(var(--u)*28);bottom:calc(var(--u)*26);display:inline-flex;align-items:center;height:calc(var(--u)*48);padding:0 calc(var(--u)*20);border-radius:999px;background:rgba(17,19,21,.82);color:#fff;font:600 max(12px,calc(var(--u)*17))/1 var(--sans);letter-spacing:.03em;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s var(--ease)}
 .fcard:hover .go,.fcard:focus-visible .go{opacity:1;transform:none}
+.fcard.soon{background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(220,225,231,.75)),#E9EDF0 url(img/light-hero.webp) center/cover no-repeat;cursor:default}
+.fcard.soon:hover{transform:none;box-shadow:0 calc(var(--u)*14) calc(var(--u)*40) rgba(17,19,21,.10)}
 </style>
 <section class="eco" id="ecosystem" aria-labelledby="ecoH">
   <div class="frame">
@@ -195,7 +197,9 @@ body[data-view=lab] .dcard{--gline:rgba(255,255,255,.34)}
 
 <section class="feat" id="launch" aria-label="Featured launch">
   <div class="frame">
-    <a class="fcard" href="#iaso"><span class="ft" data-t="f.title">FEATURED LAUNCH: IASO</span><span class="tag"><span class="led" aria-hidden="true"></span><span data-t="f.tag">NOW SCALING: Wellscare IASO Wearable Cold Laser</span></span><span class="go" data-t="f.go">ENTER TRIZE × IASO →</span></a>
+    <!-- IASO launch card is parked as "coming soon" (not a link). To bring it back, restore:
+         <a class="fcard" href="#iaso"><span class="ft" data-t="f.title">FEATURED LAUNCH: IASO</span><span class="tag"><span class="led" aria-hidden="true"></span><span data-t="f.tag">NOW SCALING: Wellscare IASO Wearable Cold Laser</span></span><span class="go" data-t="f.go">ENTER TRIZE × IASO →</span></a> -->
+    <div class="fcard soon"><span class="ft" data-t="f.soon">COMING SOON</span><span class="tag"><span class="led off" aria-hidden="true"></span><span data-t="f.soonTag">NEXT FEATURED LAUNCH • DETAILS TO BE ANNOUNCED</span></span></div>
   </div>
 </section>
 
@@ -666,7 +670,7 @@ en: {
  'a.skip':'Skip to content','nav.about':'ABOUT TRIZE','nav.curation':'GLOBAL CURATION','nav.incubation':'KICKSTARTER & INCUBATION','nav.hub':'HONG KONG HUB','nav.partner':'PARTNER WITH US →','nav.partner2':'PARTNER WITH US','nav.collection':'COLLECTION','nav.system':'THE IASO SYSTEM','nav.science':'SCIENCE & RECOVERY','nav.lab':'TRIZE LAB','nav.compare':'COMPARE THE SYSTEM','nav.how':'IASO IN 30 SECONDS','nav.back':'TRIZE COMPANY','nav.cart':'Cart','nav.menu':'Menu','nav.close':'Close','nav.home':'Trize home','lang.lbl':'Language:','lang.to':'切換至繁體中文',
  'b.eyebrow1':'TRIZE COMPANY','b.eyebrow2':'GLOBAL CURATION & BRAND INCUBATOR','b.h1':'EMPOWERING GLOBAL INNOVATION.\nROOTED IN HONG KONG,\nACCELERATING THE FUTURE.','b.lede':"Trize curates the world's most advanced athletic wellness & lifestyle breakthroughs—incubating next-generation brands from global Kickstarter discovery to Asian and international markets from our hub in Hong Kong.",'b.cta1':'EXPLORE OUR PORTFOLIO','b.cta2':'HOW WE INCUBATE →','b.incub':'NOW INCUBATING',
  'e.h':'THE TRIZE ECOSYSTEM','e.1t':'GLOBAL CURATION','e.1d':'Scouring the world for breakthrough athletic wellness & tech-forward innovations, from lab-tested prototypes to Kickstarter icons.','e.2t':'INCUBATION & CROWDFUNDING','e.2d':'Comprehensive incubation, market entry, global Kickstarter campaign mentorship, and localized brand engineering.','e.3t':'HONG KONG HUB TO THE WORLD','e.3d':'Using Hong Kong as our strategic springboard to scale, launch, and market cutting-edge brands across Asia and global markets.',
- 'f.title':'FEATURED LAUNCH: IASO','f.tag':'NOW SCALING: Wellscare IASO Wearable Cold Laser','f.go':'ENTER TRIZE × IASO →',
+ 'f.title':'FEATURED LAUNCH: IASO','f.tag':'NOW SCALING: Wellscare IASO Wearable Cold Laser','f.go':'ENTER TRIZE × IASO →','f.soon':'COMING SOON','f.soonTag':'NEXT FEATURED LAUNCH • DETAILS TO BE ANNOUNCED',
  'p.h':'FROM KICKSTARTER TO GLOBAL SCALE','p.note':'Four phases, in order. Durations are typical and depend on the product.','p.doneLabel':'Milestone','p.weeks':'{a}–{b} WEEKS','p.open':'Ongoing',
  'pf.h':'PARTNER WITH US','pf.h3':'BRING US\nA PRODUCT.','pf.p':"Tell us what you've built and how far along it is. It takes about two minutes.",
  'f.brand':'Brand or product name','f.name':'Your name','f.email':'Email','f.stage':'Stage','f.s1':'Working prototype','f.s2':'Ready to crowdfund','f.s3':'Funded, preparing to ship','f.s4':'Already selling','f.needs':'What do you need?','f.n1':'Kickstarter launch','f.n2':'Hong Kong distribution','f.n3':'Brand and visuals','f.n4':'Athlete and creator partnerships','f.link':'Link to deck or video','f.optional':'(optional)','f.pdpo':"We use these details only to reply about this application, under Hong Kong's Personal Data (Privacy) Ordinance.",'f.offline':"Online submission isn't switched on yet. Copy your application and email it to {email}.",'f.submit':'COPY APPLICATION','f.send':'SEND APPLICATION','f.sending':'SENDING…','f.sent':'Application sent to Trize.','f.sendFail':"Couldn't send. Copy your application and email it to {email}.",'f.copied':'Copied. Paste it into an email to {email}.','f.copyFail':"Copy didn't work in this browser. Select the text below and copy it, then email it to {email}.",'f.req':'Fill in {field}.','f.bad':'Enter an email address like name@brand.com.','f.textLabel':'Your application','f.subject':'Partner application',
@@ -689,7 +693,7 @@ zh: {
  'a.skip':'跳至主要內容','nav.about':'關於 TRIZE','nav.curation':'全球策展','nav.incubation':'眾籌與孵化','nav.hub':'香港樞紐','nav.partner':'合作申請 →','nav.partner2':'合作申請','nav.collection':'產品系列','nav.system':'IASO 系統','nav.science':'科學與修復','nav.lab':'TRIZE 主站','nav.compare':'規格比較','nav.how':'30 秒認識 IASO','nav.back':'TRIZE 主站','nav.cart':'購物車','nav.menu':'選單','nav.close':'關閉','nav.home':'Trize 主頁','lang.lbl':'語言：','lang.to':'Switch to English',
  'b.eyebrow1':'TRIZE COMPANY','b.eyebrow2':'全球策展與品牌孵化','b.h1':'匯聚全球前沿創新。\n立足香港，\n加速未來品牌起飛。','b.lede':'Trize 策展全球領先的運動健康與生活科技突破，由 Kickstarter 全球發掘開始，以香港為樞紐，把新一代品牌孵化並推向亞洲及國際市場。','b.cta1':'探索策展品牌','b.cta2':'了解孵化流程 →','b.incub':'正在孕育品牌',
  'e.h':'TRIZE 生態系','e.1t':'全球策展','e.1d':'在全球搜羅運動健康與科技前沿的突破產品，由實驗室驗證原型到 Kickstarter 人氣之作。','e.2t':'孵化與眾籌','e.2d':'全面孵化、市場進入、全球 Kickstarter 眾籌指導，以及在地化品牌建構。','e.3t':'由香港走向世界','e.3d':'以香港為策略跳板，把前沿品牌推向亞洲及全球市場。',
- 'f.title':'首發旗艦：IASO','f.tag':'現正擴展：Wellscare IASO 穿戴式冷激光','f.go':'進入 TRIZE × IASO →',
+ 'f.title':'首發旗艦：IASO','f.tag':'現正擴展：Wellscare IASO 穿戴式冷激光','f.go':'進入 TRIZE × IASO →','f.soon':'即將推出','f.soonTag':'下一個首發品牌 • 詳情稍後公佈',
  'p.h':'由 KICKSTARTER 到全球規模','p.note':'四個階段依次進行。所需時間為一般情況，視乎產品而定。','p.doneLabel':'階段里程碑','p.weeks':'{a}–{b} 星期','p.open':'持續進行',
  'pf.h':'合作申請','pf.h3':'帶產品\n來找我們。','pf.p':'告訴我們你的產品及目前進度，約需兩分鐘。',
  'f.brand':'品牌或產品名稱','f.name':'你的名字','f.email':'電郵','f.stage':'目前階段','f.s1':'可運作原型','f.s2':'準備眾籌','f.s3':'已完成眾籌，準備出貨','f.s4':'已在銷售','f.needs':'需要哪些支援？','f.n1':'Kickstarter 上線','f.n2':'香港分銷','f.n3':'品牌與視覺','f.n4':'運動員及創作人合作','f.link':'簡報或影片連結','f.optional':'（選填）','f.pdpo':'你的資料只會用作回覆是次申請，並按香港《個人資料（私隱）條例》處理。','f.offline':'網上提交功能尚未啟用。請複製申請內容，電郵至 {email}。','f.submit':'複製申請內容','f.send':'提交申請','f.sending':'提交中…','f.sent':'申請已送交 Trize。','f.sendFail':'未能提交。請複製申請內容，電郵至 {email}。','f.copied':'已複製。請貼上並電郵至 {email}。','f.copyFail':'此瀏覽器未能自動複製。請選取下方文字複製，再電郵至 {email}。','f.req':'請填寫{field}。','f.bad':'請輸入有效電郵，例如 name@brand.com。','f.textLabel':'你的申請內容','f.subject':'合作申請',
