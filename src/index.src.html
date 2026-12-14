@@ -544,7 +544,7 @@ body{font-size:16px}
 .hero-b::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(236,239,242,0) 30%,rgba(236,239,242,.9) 62%,#ECEFF2 100%)}
 .hero .frame{height:auto;width:100%;display:grid;gap:18px;justify-items:start;padding-top:120px}
 .eyebrow,.hero-b h1,.hero-b .lede,.hero-b .ctas,.hero-l .kicker,.hero-l h1,.hero-l .lede,.hero-l .ctas,.hero-l .pageidx{position:static;width:auto}
-.eyebrow{height:auto;min-height:34px;padding:8px 14px;font-size:clamp(9.5px,2.75vw,12px);letter-spacing:0;white-space:nowrap;gap:8px}
+.eyebrow{height:auto;min-height:34px;padding:8px 14px;font-size:clamp(11px,2.9vw,12px);letter-spacing:0;white-space:nowrap;gap:8px;max-width:100%}
 .eyebrow i{width:5px;height:5px}
 .hero-b h1{font-size:clamp(30px,7.4vw,58px);white-space:normal;line-height:.98}
 .hero-b .lede{font-size:16px;max-width:36em}
@@ -569,12 +569,12 @@ body{font-size:16px}
 .eco{padding-top:64px}
 .eco .idx{margin-bottom:20px}
 .cards3{grid-template-columns:1fr;gap:16px}
-.eco .gcard{height:auto;padding:0 22px 26px;display:grid}
-.eco .gcard img{position:static;height:170px;margin:0 auto}
+.eco .gcard{height:auto;padding:20px 22px 26px;display:grid}
+.eco .gcard img{position:static;height:128px;width:auto;max-width:100%;margin:0 auto}
 .eco .gcard img[style]{left:auto!important}
 .eco h3,.eco .gcard p{position:static}
-.eco h3{font-size:17px;margin-top:-6px}
-.eco .gcard p{font-size:15px;margin-top:8px}
+.eco h3{font-size:17px;margin-top:20px;white-space:normal}
+.eco .gcard p{font-size:15px;line-height:1.5;margin-top:8px;text-wrap:wrap}
 .feat{padding-top:24px}
 .fcard{height:auto;aspect-ratio:auto;min-height:250px;background-position:78% 50%;background-size:cover}
 .fcard .ft{left:20px;top:auto;bottom:74px;font-size:17px}
@@ -620,6 +620,48 @@ tbody th{font-size:11.5px}
 .lfoot{padding-bottom:130px}
 .pbar{bottom:14px;height:52px;padding:0 22px;font-size:13.5px;max-width:calc(100vw - 24px)}
 .toast{top:84px}
+/* Phone and tablet spacing. Desktop spacing is written in _u (pixels of the 1752px design), which shrinks to 1-5px here,
+   so every gap a reader can see is set in px on a 4px scale. */
+.tools{gap:4px}
+.pill{gap:8px}
+.idx{margin-bottom:12px}
+.fcard .tag{gap:8px;line-height:1.35;align-items:flex-start;padding:7px 12px}
+.fcard .tag .led{margin-top:.3em;flex:none}
+.phase{gap:10px}
+.phase .sub{margin-top:-6px}
+.phase .dur{margin-top:2px}
+.phase ul{margin-top:2px;gap:6px}
+.phase li{padding-left:16px}
+.phase li::before{width:8px}
+.phase .done{margin-top:6px;padding-top:12px}
+.phase .done b{margin-bottom:4px}
+.partner .intro{gap:14px;padding-top:0}
+.partner form{gap:20px}
+.checks{gap:4px 16px}
+.note2+.note2{margin-top:-8px}
+.bfoot p{display:flex;flex-wrap:wrap;gap:2px 16px;line-height:1.6}
+.bfoot p span{white-space:nowrap}
+.bfoot p i{display:none}
+.bfoot nav i{margin:0 8px}
+.status{gap:8px;padding:6px 12px}
+.dcard{gap:16px}
+.dcard .buy{gap:14px}
+.dcard .acts{gap:10px}
+.chip{gap:6px}
+.zright{gap:20px}
+.zdetail{gap:14px}
+.zdetail dt,.zdetail dd{padding:12px 0}
+.zdetail dt{padding-right:16px;padding-top:14px}
+.src{margin-top:12px}
+.lfoot .frame{gap:8px 20px}
+.lfoot nav{display:flex;flex-wrap:wrap;column-gap:20px}
+.lfoot a{margin-left:0}
+.pbar{gap:10px}
+body[data-view=lab] .idx span{color:#D9DEE3}
+}
+@media (max-width:399px){
+:lang(en) .eyebrow{display:grid;justify-items:start;gap:2px;white-space:normal;border-radius:16px;padding:8px 14px}
+:lang(en) .eyebrow i{display:none}
 }
 @media (max-width:639px){
 .pbar .long{display:none}.pbar .short{display:inline}

@@ -45,6 +45,7 @@ Snapshot of 14 Dec 2026, the commit on `main` that added this file. To mark it, 
   - free-shipping thresholds
   - SKU prices: IASO HK$1,899, ULTRA HK$5,999
 - All text is in the `T` dictionary, with `en` and `zh` side by side. Keep both languages in step.
+- Phones and tablets (up to 1023px) use their own layout block. `_u` sizes shrink to 1–5px at phone width, so any spacing a reader can see there is set in px, on a 4px scale. Add a px rule there for any new `_u` gap or padding.
 
 **Brand carousel**
 
@@ -88,6 +89,14 @@ python3 tests/run.py           # 358 checks; add --shots to save screenshots to 
   - the partner form
   - all three sales modes
   - reduced motion
+- `tests/collide.py` checks both views in both languages at 360, 370, 390, 834 and 1024 px for:
+  - text overlapping pictures or other text
+  - pictures closer than 12px to the heading under them
+  - short phrases split across lines
+  - stacked blocks in cards closer than 8px
+  - sideways scrolling
+
+  The only hits it should report are the process-card titles sitting 4–5px above their own subtitles, which is deliberate.
 - `tests/shot_incub.py` screenshots the hero carousel at five sizes.
 - `tests/compare.py` and `tests/measure.py` overlay the render on the reference designs. They need those images, which aren't in the repo.
 - Intro checks run with the skill's `scripts/check_intro.py site/ --page intro.html` (and `intro-zh.html`).
@@ -96,12 +105,12 @@ python3 tests/run.py           # 358 checks; add --shots to save screenshots to 
 
 - Site: 358/358.
 - Intro: 41/41 for each language (last run after the restyle; nothing in the intro has changed since).
-- impeccable:
-  - The rendered pages show no anti-patterns.
-  - Flags left by choice:
-    - The IASO green LED glow (from the design spec).
-    - "next-generation" in the hero copy (from the reference design).
-    - The intro's loading bar (a progress bar, not scrolling content).
+- impeccable (15 Dec 2026), rendered pages scanned at 1280×800 and 390×844:
+  - Homepage, brand and IASO views, EN and 繁中: one finding, the brand carousel (`marquee`). It's kept because Mars asked for a carousel. It pauses on hover and stays still for visitors who turn motion off.
+  - Intro 繁中: clean.
+  - Intro EN: one finding, `content-hidden-at-rest`. It's the scroll story by design: chapters fade in as you reach them, and the intro test checks each one.
+  - The intros need their CDN libraries (three.js, GSAP, Lenis) to render. Where the CDN is blocked, scan a copy that points at the same versions installed from npm.
+  - Source-only flags left by choice: the IASO green LED glow (from the design spec) and "next-generation" in the hero copy (from the reference design).
 - Lighthouse desktop: 100 / 100 / 100 / 100.
 - Lighthouse mobile: 92 performance (LCP 3.3 s). That was measured before the hero preload fix and hasn't been re-measured.
 
