@@ -129,9 +129,11 @@ body[data-view=lab] .menu{background:rgba(30,34,40,.9)}
 .incub .rail{position:relative;flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .incub .track{display:flex;width:max-content;animation:incub 30s linear infinite}
 .incub ul{display:flex;align-items:center;margin:0;padding:0;list-style:none}
-.incub li{flex:none;padding:0 46_u;font:700 max(19px,32_u)/1.3 var(--sans);letter-spacing:-.01em;color:#6B747E;white-space:nowrap}
-.incub li a{color:inherit;text-decoration:none}
-.incub li img{display:block;height:max(28px,46_u);width:auto}
+.incub li{flex:none;display:flex;align-items:center;padding:0 46_u;font:700 max(19px,32_u)/1.3 var(--sans);letter-spacing:-.01em;color:#6B747E;white-space:nowrap}
+.incub li a{display:block;color:inherit;text-decoration:none;border-radius:8px;transition:color .25s}
+.incub li a:hover,.incub li a:focus-visible{color:#111315}
+.incub li img{display:block;height:max(40px,72_u);width:auto;filter:grayscale(1) contrast(1.3) brightness(.82);opacity:.85;transition:filter .3s,opacity .3s}
+.incub li a:hover img,.incub li a:focus-visible img{filter:none;opacity:1}
 .incub:hover .track,.incub:focus-within .track{animation-play-state:paused}
 @keyframes incub{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.incub .rail{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.incub li:first-child{padding-left:0}}
@@ -142,13 +144,13 @@ body[data-view=lab] .menu{background:rgba(30,34,40,.9)}
     <h1 id="bH1" data-t="b.h1">EMPOWERING GLOBAL INNOVATION.<br>ROOTED IN HONG KONG,<br>ACCELERATING THE FUTURE.</h1>
     <p class="lede" data-t="b.lede">Trize curates the world's most advanced athletic wellness &amp; lifestyle breakthroughs—incubating next-generation brands from global Kickstarter discovery to Asian and international markets from our hub in Hong Kong.</p>
     <div class="ctas"><a class="pill" href="#launch" data-t="b.cta1">EXPLORE OUR PORTFOLIO</a><a class="pill" href="#process" data-t="b.cta2">HOW WE INCUBATE →</a></div>
-    <!-- Brands in incubation. To add a logo and link, replace a name in ALL FOUR lists, e.g.
-         <li><a href="https://…" target="_blank" rel="noopener"><img src="img/brands/daydaynew.webp" alt="Daydaynew"></a></li>
-         The first list is the one screen readers hear; the other three only fill the loop. -->
+    <!-- Brands in incubation. Change a brand in ALL FOUR lists. The first list is the one screen readers hear;
+         the other three only fill the loop (links tabindex="-1", images alt=""). Charlotte Jewellery has no logo yet:
+         to add one, swap its text for <img src="img/brands/charlotte.webp" alt="Charlotte Jewellery" width=".." height=".."> -->
     <div class="incub" role="group" aria-labelledby="incubL">
       <p class="ilbl" id="incubL" data-t="b.incub">NOW INCUBATING</p>
       <div class="rail"><div class="track">
-        <ul><li>Daydaynew</li><li>伴你學</li><li>Chalotte Jewelry</li></ul><ul aria-hidden="true"><li>Daydaynew</li><li>伴你學</li><li>Chalotte Jewelry</li></ul><ul aria-hidden="true"><li>Daydaynew</li><li>伴你學</li><li>Chalotte Jewelry</li></ul><ul aria-hidden="true"><li>Daydaynew</li><li>伴你學</li><li>Chalotte Jewelry</li></ul>
+        <ul><li><a href="https://daydaynew.trize.shop" target="_blank" rel="noopener"><img src="img/brands/daydaynew.webp" alt="Daydaynew" width="163" height="160"></a></li><li><a href="https://wa.me/85298614004" target="_blank" rel="noopener"><img src="img/brands/bannixue.webp" alt="伴你學 Learn with you" width="311" height="160"></a></li><li><a href="https://www.instagram.com/charlottejewelleryhk/" target="_blank" rel="noopener">Charlotte Jewellery</a></li></ul><ul aria-hidden="true"><li><a href="https://daydaynew.trize.shop" target="_blank" rel="noopener" tabindex="-1"><img src="img/brands/daydaynew.webp" alt="" width="163" height="160"></a></li><li><a href="https://wa.me/85298614004" target="_blank" rel="noopener" tabindex="-1"><img src="img/brands/bannixue.webp" alt="" width="311" height="160"></a></li><li><a href="https://www.instagram.com/charlottejewelleryhk/" target="_blank" rel="noopener" tabindex="-1">Charlotte Jewellery</a></li></ul><ul aria-hidden="true"><li><a href="https://daydaynew.trize.shop" target="_blank" rel="noopener" tabindex="-1"><img src="img/brands/daydaynew.webp" alt="" width="163" height="160"></a></li><li><a href="https://wa.me/85298614004" target="_blank" rel="noopener" tabindex="-1"><img src="img/brands/bannixue.webp" alt="" width="311" height="160"></a></li><li><a href="https://www.instagram.com/charlottejewelleryhk/" target="_blank" rel="noopener" tabindex="-1">Charlotte Jewellery</a></li></ul><ul aria-hidden="true"><li><a href="https://daydaynew.trize.shop" target="_blank" rel="noopener" tabindex="-1"><img src="img/brands/daydaynew.webp" alt="" width="163" height="160"></a></li><li><a href="https://wa.me/85298614004" target="_blank" rel="noopener" tabindex="-1"><img src="img/brands/bannixue.webp" alt="" width="311" height="160"></a></li><li><a href="https://www.instagram.com/charlottejewelleryhk/" target="_blank" rel="noopener" tabindex="-1">Charlotte Jewellery</a></li></ul>
       </div></div>
     </div>
   </div>
@@ -548,6 +550,7 @@ body{font-size:16px}
 .incub .ilbl{padding-right:0;border-right:0;font-size:12px}
 .incub .rail{width:100%;flex:none}
 .incub li{padding:0 22px;font-size:19px}
+.incub li img{height:44px}
 :lang(zh-HK) .hero-b h1{font-size:clamp(30px,7.2vw,54px)}
 .hero-l{background-position:46% 18%;height:auto}
 .hero-l::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,23,27,.25) 0,rgba(20,23,27,0) 30%,rgba(20,23,27,.72) 62%,#1E2328 100%)}
