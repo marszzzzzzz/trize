@@ -20,21 +20,28 @@
   "glow": "#FFFFFF"
  },
  "globe": {
-  "core": "#DCE1E6",
+  "core": "#E3E8EC",
   "rim": "#FFFFFF",
   "grid": "#7D8791",
   "land": "#4A535C",
   "marker": "#111315",
   "route": "#2A3036",
   "hub": "#111315",
-  "particles": "#FFFFFF"
+  "particles": "#FFFFFF",
+  "planet": "mars",
+  "tones": [
+   "#48525C",
+   "#A9B2BA",
+   "#F8FAFC"
+  ],
+  "map": "img/mars-2048.webp"
  },
  "_comment": "Trize Company globe intro (English). Build with ../intro/build.py.",
  "lang": "en",
  "title": "Trize, from Kickstarter to shelves across Asia",
  "description": "Trize finds athletic-wellness hardware early, launches it on Kickstarter, then takes it to market from Hong Kong.",
  "brandAria": "Trize: enter the site",
- "canvasLabel": "3D globe: Los Angeles, South Korea, Japan, Taiwan, Singapore, Europe and the United States, connected to Trize's Hong Kong hub",
+ "canvasLabel": "Silver 3D model of Mars marked with Los Angeles, South Korea, Japan, Taiwan, Singapore, Europe and the United States, connected to Trize's Hong Kong hub",
  "enterUrl": "index.html",
  "skipUrl": "index.html",
  "fonts": {

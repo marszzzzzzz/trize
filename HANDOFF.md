@@ -70,6 +70,11 @@ Snapshot of 14 Dec 2026, the commit on `main` that added this file. To mark it, 
 - `python3 tools/make_hero_mars.py <light-hero.png> <mars-2048.webp>` rebuilds both. `light-hero.png` comes from `tools/make_plates.py`. The Mars map is `textures/mars-2048.webp` from github.com/johnmorrisdotca/wakusei-planets (NASA / JPL / USGS Viking mosaic, public domain).
 - Images are cached for 7 days, so give a changed picture a new file name.
 
+**Intro on Mars**
+
+- Both intros use a silver 3D Mars (`globe.planet: "mars"` and `tones` in `intro/intro.*.json`), with one shared map, `site/img/mars-2048.webp` (NASA / JPL / USGS, public domain).
+- `intro/build.py` needs the Mars version of the `globe-story-intro` skill. The older version ignores the setting and builds the dotted Earth.
+
 **Background images** (`site/img/*.webp`)
 
 - `tools/make_plates.py` made these from the two reference designs.
