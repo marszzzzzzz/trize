@@ -64,6 +64,12 @@ Snapshot of 14 Dec 2026, the commit on `main` that added this file. To mark it, 
 - The build needs Mars's `globe-story-intro` Claude skill. Set `GLOBE_SKILL` to its folder if it isn't the default.
 - `intro/build.py` also adds the Trize look on top of the skill's template: CSS, logo, grid, chapter numbers, same-tab links.
 
+**Homepage hero** (26 Dec 2026: Mars replaced the man)
+
+- `site/img/hero-room.webp` is the empty studio; `site/img/hero-mars.webp` is a silver planet Mars with a transparent background. They are two CSS backgrounds on `.hero-b`, so the planet can be moved or resized without touching the photo. On phones and tablets its size is `--mars`, and the text starts at its lower edge.
+- `python3 tools/make_hero_mars.py <light-hero.png> <mars-2048.webp>` rebuilds both. `light-hero.png` comes from `tools/make_plates.py`. The Mars map is `textures/mars-2048.webp` from github.com/johnmorrisdotca/wakusei-planets (NASA / JPL / USGS Viking mosaic, public domain).
+- `site/img/share-mars.jpg` is the link-preview picture: a 1200×630 screenshot of the homepage. Images are cached for 7 days, so give a changed picture a new file name.
+
 **Background images** (`site/img/*.webp`)
 
 - `tools/make_plates.py` made these from the two reference designs.

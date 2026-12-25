@@ -12,7 +12,7 @@ LOGO = ('<svg class="tlogo" viewBox="0 0 196 56" aria-hidden="true"><defs><linea
         '<ellipse cx="32.5" cy="28" rx="10.5" ry="18.5" fill="none" stroke="url(#tchr2)" stroke-width="3"/><text x="60" y="43" font-family="Inter Tight,Inter,system-ui,sans-serif" font-weight="700" font-size="46" letter-spacing="-1.5" fill="url(#tchr)" stroke="rgba(60,66,72,.35)" stroke-width=".8">trize</text></svg>')
 LOOK = """<style id="trize-look">
 /* ground: misty film photo under a silver veil, white halation behind the globe */
-html{background:linear-gradient(180deg,rgba(244,246,248,.78) 0%,rgba(226,231,236,.86) 100%),url(img/light-hero.webp) 70% 30%/cover fixed #E9EDF0}
+html{background:linear-gradient(180deg,rgba(244,246,248,.78) 0%,rgba(226,231,236,.86) 100%),url(img/hero-room.webp) 70% 30%/cover fixed #E9EDF0}
 body{color:#111315;background:radial-gradient(52% 58% at 72% 44%,rgba(255,255,255,.92) 0%,rgba(255,255,255,.35) 45%,rgba(255,255,255,0) 72%)}
 .vlines{position:fixed;inset:0;z-index:1;pointer-events:none}
 .vlines div{position:relative;height:100%;width:min(100%,1752px);margin-inline:auto}
