@@ -64,6 +64,12 @@ Snapshot of 14 Dec 2026, the commit on `main` that added this file. To mark it, 
 - The build needs Mars's `globe-story-intro` Claude skill. Set `GLOBE_SKILL` to its folder if it isn't the default.
 - `intro/build.py` also adds the Trize look on top of the skill's template: CSS, logo, grid, chapter numbers, same-tab links.
 
+**Intro on phones** (26 Dec 2026)
+
+- The globe is sized from its canvas, not the window, so it stays round while Safari's address bar moves. All pages declare `color-scheme: only light`, so dark-mode tools leave them alone.
+- Both fixes are in the 26 Dec version of the `globe-story-intro` skill. Rebuilding the intros with the older version brings the oval globe back.
+- The intro globe is Earth. A Mars version was tried and dropped; its branch `mars-intro` is not used.
+
 **Homepage hero** (26 Dec 2026: Mars replaced the man)
 
 - `site/img/hero-room.webp` is the empty studio; `site/img/hero-mars.webp` is a silver planet Mars with a transparent background. They are two CSS backgrounds on `.hero-b`, so the planet can be moved or resized without touching the photo. On phones and tablets its size is `--mars`, and the text starts at its lower edge.
