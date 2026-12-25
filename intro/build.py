@@ -52,6 +52,9 @@ body{color:#111315;background:radial-gradient(52% 58% at 72% 44%,rgba(255,255,25
 .btn-line{color:#111315;background:rgba(255,255,255,.4);box-shadow:inset 0 0 0 1.5px rgba(17,19,21,.22)}
 .btn-line:hover{background:rgba(255,255,255,.7)}
 .skip .long{margin-right:.32em}
+@media (max-width:899px),(max-aspect-ratio:19/20){.chapters{gap:0}.chapters button{min-width:24px;min-height:24px;padding:14px 3px}}
+@media (max-width:479px){.brand .zh{display:none}.nav{gap:8px;padding-left:14px;padding-right:8px}.nav .skip{padding-left:12px;padding-right:12px}.tlogo{height:30px}}
+@media (max-width:379px){.chapters{visibility:hidden}}
 .chap h1,.chap h2,.how-h h2,.faq h2,.end h2,.qa h3,.steps h3{text-wrap:balance}
 .chap p,.steps p,.faq p,.end p{text-wrap:pretty}
 /* offer chapter: frosted glass panel */
@@ -75,7 +78,9 @@ for lang, out in (('en', 'intro.html'), ('zh', 'intro-zh.html')):
     if r.returncode: sys.exit(r.returncode)
     s = open(dst, encoding='utf-8').read()
     assert s.count('</head>') == 1
-    s = s.replace('</head>', LOOK)
+    links = f'<link rel="canonical" href="https://trize.shop/{out}">\n' + ''.join(
+        f'<link rel="alternate" hreflang="{h}" href="https://trize.shop/{f}">\n' for h, f in (('en', 'intro.html'), ('zh-Hant-HK', 'intro-zh.html'), ('x-default', 'intro.html')))
+    s = s.replace('</head>', links + LOOK)
     s = s.replace("fill=&#x27;%23111315&#x27;/%3E%3Ctext", "fill=&#x27;%23E9EDF0&#x27;/%3E%3Ctext").replace("fill=&#x27;%232A3036&#x27;%3Et%3C", "fill=&#x27;%23111315&#x27;%3Et%3C")  # light tab icon
     s, n1 = re.subn(r'<a href="((?:index|intro|intro-zh)\.html[^"]*)" target="_blank" rel="noopener">', r'<a data-href="\1" href="\1">', s)
     cnt = iter(range(1, 20))
